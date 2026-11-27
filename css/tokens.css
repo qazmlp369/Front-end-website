@@ -1,0 +1,88 @@
+/* ==========================================================================
+   SOLA · 素境 — 双高定设计令牌 (Design Tokens)
+   Theme 1: alabaster (默认 · 温石宣纸 / Warm Alabaster)
+   Theme 2: obsidian  (切换 · 曜石微光 / Obsidian Quiet)
+   ========================================================================== */
+
+:root,
+[data-theme="alabaster"] {
+  color-scheme: light;
+
+  /* 表面色阶 */
+  --bg-canvas: #F5F3EF;
+  --bg-elevated: #ECE8E0;
+  --bg-surface: rgba(255, 254, 251, 0.72);
+  --bg-surface-strong: rgba(248, 246, 241, 0.94);
+  --bg-glass: rgba(245, 243, 239, 0.78);
+  --bg-inverse: #171614;
+
+  /* 文字色阶 */
+  --text-primary: #171614;
+  --text-secondary: #5E5A53;
+  --text-muted: #8C867C;
+  --text-inverse: #F5F3EF;
+
+  /* 精密极细线与阴影 */
+  --border-hairline: rgba(23, 22, 20, 0.11);
+  --border-strong: rgba(23, 22, 20, 0.24);
+  --shadow-soft: 0 24px 60px -28px rgba(23, 22, 20, 0.14);
+  --shadow-drawer: -24px 0 80px rgba(23, 22, 20, 0.16);
+  --backdrop-scrim: rgba(23, 22, 20, 0.36);
+
+  /* 点缀与追光 */
+  --accent: #9E7B56;
+  --accent-soft: rgba(158, 123, 86, 0.14);
+  --accent-glow: rgba(158, 123, 86, 0.22);
+  --spotlight-color: rgba(158, 123, 86, 0.13);
+
+  /* 字体体系 */
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 尺度与留白 */
+  --container-max: 1360px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-space: clamp(88px, 11vw, 160px);
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 物理缓动曲线 */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-linear-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-theme: 520ms;
+}
+
+[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  /* 表面色阶 */
+  --bg-canvas: #0E0E10;
+  --bg-elevated: #161619;
+  --bg-surface: rgba(24, 24, 28, 0.72);
+  --bg-surface-strong: rgba(20, 20, 23, 0.95);
+  --bg-glass: rgba(14, 14, 16, 0.76);
+  --bg-inverse: #F2EFE9;
+
+  /* 文字色阶 */
+  --text-primary: #F2EFE9;
+  --text-secondary: #A19C93;
+  --text-muted: #6F6B64;
+  --text-inverse: #121214;
+
+  /* 精密极细线与阴影 */
+  --border-hairline: rgba(242, 239, 233, 0.11);
+  --border-strong: rgba(242, 239, 233, 0.26);
+  --shadow-soft: 0 28px 70px -24px rgba(0, 0, 0, 0.65);
+  --shadow-drawer: -32px 0 90px rgba(0, 0, 0, 0.72);
+  --backdrop-scrim: rgba(0, 0, 0, 0.62);
+
+  /* 点缀与追光 */
+  --accent: #C8A57E;
+  --accent-soft: rgba(200, 165, 126, 0.15);
+  --accent-glow: rgba(200, 165, 126, 0.26);
+  --spotlight-color: rgba(200, 165, 126, 0.16);
+}
