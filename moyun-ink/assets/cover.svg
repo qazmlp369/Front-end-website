@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECE7DB"/>
+      <stop offset="100%" stop-color="#F6F2E9"/>
+    </linearGradient>
+    <linearGradient id="mtnFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#607570" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#F3EFE6" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#354B4A" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#F3EFE6" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191E20" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#2A3133" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#paperBg)"/>
+
+  <!-- 素雅淡金日轮 -->
+  <circle cx="420" cy="280" r="96" fill="#D4B88C" opacity="0.45"/>
+
+  <!-- 三叠水墨远近山峦 -->
+  <path d="M0,560 Q280,410 560,510 T1160,440 T1600,520 L1600,1000 L0,1000 Z" fill="url(#mtnFar)"/>
+  <path d="M0,670 Q340,520 710,630 T1320,560 T1600,640 L1600,1000 L0,1000 Z" fill="url(#mtnMid)"/>
+  <path d="M0,790 Q420,660 880,760 T1600,720 L1600,1000 L0,1000 Z" fill="url(#mtnNear)"/>
+
+  <!-- 留白朱砂印章落款 -->
+  <rect x="1310" y="160" width="96" height="96" rx="10" fill="#B83B2A"/>
+  <rect x="1322" y="172" width="72" height="72" rx="6" fill="none" stroke="#F6F2E9" stroke-width="4" opacity="0.88"/>
+  <line x1="1358" y1="184" x2="1358" y2="232" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round"/>
+  <line x1="1338" y1="208" x2="1378" y2="208" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round"/>
+</svg>

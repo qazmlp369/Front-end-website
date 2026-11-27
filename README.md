@@ -11,6 +11,7 @@
 | `01` | **SOLA · 素境** | 现代建筑极简风 · 温石/曜石双高定切换、物理光影场、材质光感实验室、昼夜建筑对比滑块、Bento 策展抽屉 | [`sola-showcase/`](./sola-showcase/) | https://sola-atelier-2026.netlify.app |
 | `02` | **PIXEL ATELIER · 像素工坊** | 现代治愈像素风 · 暖阳/午夜/掌机三卡带换肤、可玩微缩天台、16×16 像素画板精灵联动、Hi-Bit 三联画廊 JRPG 展签、Web Audio 8-bit 音乐盒 | [`pixel-atelier/`](./pixel-atelier/) | https://pixel-atelier-2026.netlify.app |
 | `03` | **LUMA · 光境空间** | Apple 液态空间风 · 深空黑×陶瓷白交替、实时液态虹彩球、1:1 滚动逐字点亮、visionOS 3D 空间拆解、四幕丝滑光幕剧场与物理弹簧微交互 | [`luma-space/`](./luma-space/) | https://luma-space-2026.netlify.app |
+| `04` | **墨韵 · MÒYÙN** | 当代新中式水墨风 · 生宣素昼/松烟夜墨双境、挥毫水墨画布、四季视差长卷、朱砂篆刻落印与 PNG 导出、动态竹骨折扇与五声古琴丝弦 | [`moyun-ink/`](./moyun-ink/) | https://moyun-ink-2026.netlify.app |
 
 ---
 
@@ -24,7 +25,8 @@ front-end-website/
 ├── README.md           # 合集总览文档
 ├── sola-showcase/      # 网站 01：SOLA · 素境
 ├── pixel-atelier/      # 网站 02：PIXEL ATELIER · 像素工坊
-└── luma-space/         # 网站 03：LUMA · 光境空间
+├── luma-space/         # 网站 03：LUMA · 光境空间
+└── moyun-ink/          # 网站 04：墨韵 · MÒYÙN
 ```
 
 ---
@@ -42,6 +44,7 @@ node server.mjs
 - SOLA · 素境：http://127.0.0.1:4175/sola-showcase/
 - PIXEL ATELIER · 像素工坊：http://127.0.0.1:4175/pixel-atelier/
 - LUMA · 光境空间：http://127.0.0.1:4175/luma-space/
+- 墨韵 · MÒYÙN：http://127.0.0.1:4175/moyun-ink/
 
 ---
 
