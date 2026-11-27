@@ -1,0 +1,103 @@
+/* ==========================================================================
+   PIXEL ATELIER · 像素工坊 — 三卡带复古设计令牌 (Cartridge Design Tokens)
+   Cartridge 01: sunny    (默认 · 暖阳微光 / SUNNY COZY)
+   Cartridge 02: midnight (切换 · 午夜街机 / MIDNIGHT ARCADE)
+   Cartridge 03: dmg      (切换 · 掌机青绿 / POCKET DMG)
+   ========================================================================== */
+
+:root,
+[data-cartridge="sunny"] {
+  color-scheme: light;
+
+  /* 画布与积木表面 */
+  --bg-page: #F6EFE0;
+  --bg-grid: rgba(43, 33, 30, 0.045);
+  --bg-panel: #FFFDF7;
+  --bg-panel-alt: #EFE5CE;
+  --bg-inset: #E6DAC0;
+
+  /* 墨色与文字 */
+  --ink: #2B211E;
+  --ink-soft: #63534B;
+  --ink-muted: #8C7A6E;
+  --ink-inverse: #FFFDF7;
+
+  /* 点缀高审美复古色 */
+  --accent-primary: #E06A3B;   /* 暖陶橘 */
+  --accent-secondary: #4E8C5C; /* 苔藓绿 */
+  --accent-tertiary: #4A89B8;  /* 晴空蓝 */
+  --accent-gold: #E4A63A;      /* 星尘金 */
+
+  /* 像素边框与硬投影 */
+  --border-color: #2B211E;
+  --border-subtle: rgba(43, 33, 30, 0.18);
+  --shadow-color: rgba(43, 33, 30, 0.92);
+  --shadow-soft: rgba(43, 33, 30, 0.18);
+  --scrim: rgba(31, 22, 18, 0.56);
+
+  /* 字体分层：标题/标签用纯正像素字，正文用清晰易读无衬线 */
+  --font-pixel: "Silkscreen", "Press Start 2P", "ZCOOL QingKe HuangYou", monospace;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-mono: "Silkscreen", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 空间尺度 */
+  --container-max: 1240px;
+  --gutter: clamp(18px, 3.6vw, 44px);
+  --section-gap: clamp(68px, 8vw, 112px);
+  --px-border: 2px;
+  --px-shadow: 4px 4px 0 var(--shadow-color);
+  --px-shadow-sm: 3px 3px 0 var(--shadow-color);
+  --px-shadow-lg: 6px 6px 0 var(--shadow-color);
+}
+
+[data-cartridge="midnight"] {
+  color-scheme: dark;
+
+  --bg-page: #131122;
+  --bg-grid: rgba(244, 239, 250, 0.045);
+  --bg-panel: #1E1B34;
+  --bg-panel-alt: #282447;
+  --bg-inset: #161329;
+
+  --ink: #F4EFFA;
+  --ink-soft: #C2B8D8;
+  --ink-muted: #8C82A8;
+  --ink-inverse: #131122;
+
+  --accent-primary: #FF6B9D;   /* 樱粉 */
+  --accent-secondary: #5CE1E6; /* 薄荷青 */
+  --accent-tertiary: #A288FF;  /* 星云紫 */
+  --accent-gold: #FFD166;      /* 琥珀金 */
+
+  --border-color: #E7DDF8;
+  --border-subtle: rgba(231, 221, 248, 0.22);
+  --shadow-color: #070511;
+  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --scrim: rgba(7, 5, 17, 0.72);
+}
+
+[data-cartridge="dmg"] {
+  color-scheme: light;
+
+  --bg-page: #DCECC0;
+  --bg-grid: rgba(15, 56, 15, 0.075);
+  --bg-panel: #EBF5D7;
+  --bg-panel-alt: #C7DE9F;
+  --bg-inset: #B5D088;
+
+  --ink: #0F380F;
+  --ink-soft: #285628;
+  --ink-muted: #467346;
+  --ink-inverse: #EBF5D7;
+
+  --accent-primary: #306230;
+  --accent-secondary: #54832F;
+  --accent-tertiary: #1F4A1F;
+  --accent-gold: #6E9828;
+
+  --border-color: #0F380F;
+  --border-subtle: rgba(15, 56, 15, 0.24);
+  --shadow-color: #0F380F;
+  --shadow-soft: rgba(15, 56, 15, 0.22);
+  --scrim: rgba(15, 56, 15, 0.62);
+}
