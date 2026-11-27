@@ -1,0 +1,1292 @@
+/* ==========================================================================
+   LUMA · 光境空间 — Apple 旗舰液态玻璃与空间交互美学样式系统
+   特点：深空黑 #000000 × 陶瓷浅灰 #F5F5F7 双幕节奏、SF Pro 排印、
+   Liquid Glass 毛玻璃材质、3D 空间透视景深、弹性阻尼过渡动画。
+   ========================================================================== */
+
+:root {
+  /* 氛围光影动态变量（可由页面色球一键全局丝滑切换） */
+  --mood-a: #5E8BFF;
+  --mood-b: #A86BFF;
+  --mood-c: #38E4D8;
+  --mood-glow: rgba(94, 139, 255, 0.34);
+
+  /* Apple 标志性黑白体系 */
+  --dark-bg: #000000;
+  --dark-surface: #111114;
+  --dark-card: rgba(255, 255, 255, 0.055);
+  --dark-border: rgba(255, 255, 255, 0.11);
+  --dark-text: #F5F5F7;
+  --dark-sub: #A1A1A6;
+  --dark-muted: #6E6E73;
+
+  --light-bg: #F5F5F7;
+  --light-card: #FFFFFF;
+  --light-border: rgba(0, 0, 0, 0.06);
+  --light-text: #1D1D1F;
+  --light-sub: #6E6E73;
+
+  --apple-blue: #0071E3;
+  --apple-blue-hover: #0077ED;
+
+  /* Apple 原生无衬线字库优先 */
+  --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 丝滑苹果弹簧与指数曲线 */
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+
+  --container-max: 1180px;
+  --gutter: clamp(20px, 4.5vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+  font-family: var(--font-sf);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+canvas {
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   顶部 Apple 52px 吸顶液态毛玻璃导航栏
+   ========================================================================== */
+.apple-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: 52px;
+  background: rgba(12, 12, 14, 0.68);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 420ms var(--ease-apple), border-color 420ms ease, color 420ms ease;
+}
+
+.apple-nav.is-light {
+  background: rgba(251, 251, 253, 0.78);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+  color: var(--light-text);
+}
+
+.apple-nav__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav-brand__orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #FFFFFF 0%, var(--mood-c) 38%, var(--mood-a) 72%, var(--mood-b) 100%);
+  box-shadow: 0 0 12px var(--mood-glow);
+  transition: background 600ms ease, box-shadow 600ms ease;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-link {
+  font-size: 12.5px;
+  opacity: 0.76;
+  transition: opacity 220ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  opacity: 1;
+}
+
+.apple-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background-color: var(--apple-blue);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 200ms ease, transform 240ms var(--ease-spring), box-shadow 260ms ease;
+}
+
+.apple-pill-btn:hover {
+  background-color: var(--apple-blue-hover);
+  transform: scale(1.03);
+}
+
+.apple-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.apple-pill-btn--lg {
+  padding: 12px 26px;
+  font-size: 15px;
+}
+
+.apple-pill-btn--glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #FFFFFF;
+}
+
+.apple-pill-btn--glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   Section 1 · 首屏电影级暗幕 × 实时液态虹彩玻璃球 (Liquid Orb Hero)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--dark-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 76px;
+  padding-bottom: 44px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  cursor: pointer;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+}
+
+.hero__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--mood-c), var(--mood-a), var(--mood-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeSlideUp 900ms var(--ease-expo) both;
+}
+
+.hero__title {
+  margin-top: 14px;
+  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #FFFFFF 28%, rgba(245, 245, 247, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
+  animation: fadeSlideUp 1000ms var(--ease-expo) 90ms both;
+}
+
+.hero__sub {
+  margin-top: 18px;
+  max-width: 560px;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 400;
+  color: rgba(245, 245, 247, 0.72);
+  line-height: 1.6;
+  animation: fadeSlideUp 1000ms var(--ease-expo) 180ms both;
+}
+
+/* 中央预留给液态光球的视觉呼吸区 */
+.hero__orb-window {
+  height: clamp(210px, 28vh, 300px);
+  width: 100%;
+  pointer-events: none;
+}
+
+/* 首屏底部液态玻璃色域切换胶囊 */
+.hero__dock {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeSlideUp 1000ms var(--ease-expo) 260ms both;
+}
+
+.mood-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(28, 28, 32, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+}
+
+.mood-dock__label {
+  font-size: 12px;
+  color: var(--dark-sub);
+  padding-right: 8px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mood-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  position: relative;
+  border: 2px solid transparent;
+  transition: transform 280ms var(--ease-spring), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.mood-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  transition: border-color 260ms ease, transform 260ms var(--ease-spring);
+  transform: scale(0.86);
+}
+
+.mood-dot:hover {
+  transform: scale(1.14);
+}
+
+.mood-dot.is-active::after {
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: scale(1);
+}
+
+.hero__tip {
+  font-size: 12.5px;
+  color: var(--dark-muted);
+  letter-spacing: 0.02em;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   Section 2 · 1:1 滚动逐字点亮宣言舞台 (Scroll-Scrubbed Typography)
+   ========================================================================== */
+.kinetic-section {
+  position: relative;
+  height: 220vh;
+  background-color: var(--dark-bg);
+}
+
+.kinetic-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.kinetic-glow {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--mood-glow) 0%, transparent 68%);
+  filter: blur(50px);
+  opacity: 0.42;
+  pointer-events: none;
+  transition: background 600ms ease;
+}
+
+.kinetic-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.kinetic-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--mood-c);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.kinetic-text {
+  font-size: clamp(1.9rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+}
+
+.kinetic-char {
+  display: inline;
+  color: #FFFFFF;
+  opacity: 0.15;
+  transition: opacity 160ms linear, text-shadow 240ms ease;
+}
+
+.kinetic-char.is-lit {
+  opacity: 1;
+}
+
+.kinetic-char.is-accent.is-lit {
+  color: var(--mood-c);
+  text-shadow: 0 0 28px var(--mood-glow);
+}
+
+.kinetic-meter {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dark-muted);
+}
+
+.kinetic-meter__track {
+  width: 140px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.kinetic-meter__fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--mood-c), var(--mood-a));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   Section 3 · visionOS 3D 空间分层玻璃视窗 (Spatial Depth Stage)
+   ========================================================================== */
+.spatial-section {
+  position: relative;
+  background: linear-gradient(180deg, #000000 0%, #090A0F 100%);
+  padding-block: clamp(84px, 10vw, 136px);
+  overflow: hidden;
+}
+
+.section-intro {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.section-intro__kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mood-a);
+}
+
+.section-intro__title {
+  margin-top: 12px;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-intro__desc {
+  margin-top: 16px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  color: var(--dark-sub);
+  line-height: 1.65;
+}
+
+/* 3D 空间透视容器 */
+.spatial-stage-wrap {
+  perspective: 1280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(380px, 46vw, 490px);
+  cursor: grab;
+}
+
+.spatial-rig {
+  position: relative;
+  width: min(680px, 92%);
+  aspect-ratio: 16 / 10;
+  transform-style: preserve-3d;
+  transition: transform 760ms var(--ease-expo);
+  will-change: transform;
+}
+
+.spatial-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  transform-style: preserve-3d;
+  transition:
+    transform 820ms var(--ease-expo),
+    box-shadow 620ms ease,
+    border-color 420ms ease;
+}
+
+/* L0 底层深空极光画板 */
+.spatial-layer--0 {
+  background:
+    radial-gradient(circle at 24% 28%, var(--mood-a) 0%, transparent 56%),
+    radial-gradient(circle at 78% 72%, var(--mood-b) 0%, transparent 58%),
+    radial-gradient(circle at 52% 45%, var(--mood-c) 0%, transparent 52%),
+    #0E1017;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65);
+  transform: translateZ(0px);
+}
+
+/* L1 中层 visionOS 主玻璃视窗 */
+.spatial-layer--1 {
+  inset: 7%;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: saturate(160%) blur(20px);
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 24px 48px rgba(0, 0, 0, 0.34);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transform: translateZ(26px);
+}
+
+/* 随光标扫过的真实玻璃镜面高光 */
+.spatial-glare {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.24), transparent 46%);
+  pointer-events: none;
+}
+
+.spatial-win-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.spatial-dots {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.spatial-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.spatial-win-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  margin-block: auto;
+  padding-block: 16px;
+}
+
+.spatial-tile {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+}
+
+.spatial-tile__num {
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.spatial-tile__cap {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* L2 前景悬浮光学玻璃环 */
+.spatial-layer--2 {
+  inset: 22% 14%;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 18px 36px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: translateZ(56px);
+}
+
+.spatial-ring-visual {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 36px var(--mood-glow), inset 0 0 24px var(--mood-glow);
+  position: relative;
+}
+
+.spatial-ring-visual::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.45), transparent 70%);
+}
+
+/* L3 顶层悬浮操作胶囊 */
+.spatial-layer--3 {
+  inset: auto 24% -16px 24%;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  transform: translateZ(88px);
+}
+
+/* 分层标尺角标（仅在 Explode 分层拆解模式淡入） */
+.layer-badge {
+  position: absolute;
+  right: -18px;
+  top: 16px;
+  transform: translateX(100%);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mood-c);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 420ms ease;
+}
+
+.spatial-layer--2 .layer-badge {
+  top: auto;
+  bottom: 16px;
+}
+
+/* 空间三种状态：flat / tilt / explode */
+.spatial-rig[data-spatial-mode="flat"] .spatial-layer--1 { transform: translateZ(0px); }
+.spatial-rig[data-spatial-mode="flat"] .spatial-layer--2 { transform: translateZ(2px); opacity: 0.72; }
+.spatial-rig[data-spatial-mode="flat"] .spatial-layer--3 { transform: translateZ(4px); }
+
+.spatial-rig[data-spatial-mode="explode"] {
+  transform: rotateX(24deg) rotateY(-24deg) rotateZ(4deg) scale(0.88);
+}
+
+.spatial-rig[data-spatial-mode="explode"] .spatial-layer--0 { transform: translateZ(-50px); }
+.spatial-rig[data-spatial-mode="explode"] .spatial-layer--1 { transform: translateZ(28px); }
+.spatial-rig[data-spatial-mode="explode"] .spatial-layer--2 { transform: translateZ(106px); }
+.spatial-rig[data-spatial-mode="explode"] .spatial-layer--3 { transform: translateZ(168px); }
+.spatial-rig[data-spatial-mode="explode"] .layer-badge { opacity: 1; }
+
+/* 弹性滑块分段控制器 */
+.segmented-wrap {
+  margin-top: 42px;
+  display: flex;
+  justify-content: center;
+}
+
+.segmented-control {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+}
+
+.segmented-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 460ms var(--ease-spring);
+  pointer-events: none;
+}
+
+.segmented-btn {
+  position: relative;
+  z-index: 2;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 260ms ease;
+  white-space: nowrap;
+}
+
+.segmented-btn.is-active {
+  color: #1D1D1F;
+}
+
+/* ==========================================================================
+   Section 4 · 陶瓷白画廊 × 液态玻璃丝滑切换剧场 (Light Section Transition)
+   ========================================================================== */
+.light-chapter {
+  background-color: var(--light-bg);
+  color: var(--light-text);
+  padding-block: clamp(88px, 11vw, 148px);
+}
+
+.light-chapter .section-intro__desc {
+  color: var(--light-sub);
+}
+
+.theater-card {
+  position: relative;
+  width: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background-color: #08090D;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  box-shadow: 0 32px 70px -28px rgba(0, 0, 0, 0.24);
+  cursor: crosshair;
+}
+
+.theater-canvas {
+  width: 100%;
+  height: 100%;
+  transition: opacity 380ms var(--ease-apple), transform 520ms var(--ease-expo);
+}
+
+.theater-canvas.is-morphing {
+  opacity: 0.15;
+  transform: scale(0.965);
+}
+
+.theater-caption {
+  position: absolute;
+  left: clamp(22px, 3.6vw, 44px);
+  top: clamp(22px, 3.2vw, 38px);
+  max-width: 460px;
+  pointer-events: none;
+  color: #FFFFFF;
+  transition: opacity 360ms ease, transform 480ms var(--ease-expo);
+}
+
+.theater-caption.is-morphing {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.theater-caption__tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--mood-c);
+  text-transform: uppercase;
+}
+
+.theater-caption__title {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.theater-caption__desc {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.6;
+}
+
+/* Apple 标志性居中悬浮液态玻璃控制胶囊 */
+.theater-controls {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theater-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+  backdrop-filter: blur(18px);
+  gap: 4px;
+}
+
+.theater-tab {
+  position: relative;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--light-sub);
+  transition: color 240ms ease, background-color 260ms var(--ease-apple);
+}
+
+.theater-tab:hover {
+  color: var(--light-text);
+}
+
+.theater-tab.is-active {
+  background-color: var(--light-text);
+  color: #FFFFFF;
+}
+
+.theater-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+  color: var(--light-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: transform 240ms var(--ease-spring), background-color 200ms ease;
+}
+
+.theater-play-btn:hover {
+  transform: scale(1.07);
+  background: #FFFFFF;
+}
+
+/* ==========================================================================
+   Section 5 · Apple Bento 新奇微交互卡片矩阵 (4 个丝滑玩具)
+   ========================================================================== */
+.bento-section {
+  background-color: var(--light-bg);
+  color: var(--light-text);
+  padding-bottom: clamp(92px, 11vw, 148px);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.bento-card {
+  border-radius: 28px;
+  background-color: var(--light-card);
+  border: 1px solid var(--light-border);
+  padding: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 14px 36px -22px rgba(0, 0, 0, 0.12);
+  transition: transform 380ms var(--ease-expo), box-shadow 380ms ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 52px -24px rgba(0, 0, 0, 0.16);
+}
+
+.bento-card--dark {
+  background-color: #0D0E12;
+  color: #F5F5F7;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.bento-card--span-7 { grid-column: span 7; }
+.bento-card--span-5 { grid-column: span 5; }
+.bento-card--span-6 { grid-column: span 6; }
+
+.bento-card__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apple-blue);
+}
+
+.bento-card--dark .bento-card__eyebrow {
+  color: var(--mood-c);
+}
+
+.bento-card__title {
+  margin-top: 6px;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.bento-card__desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--light-sub);
+  line-height: 1.65;
+}
+
+.bento-card--dark .bento-card__desc {
+  color: var(--dark-sub);
+}
+
+/* 玩具 A：物理弹簧可拖拉玻璃片 */
+.spring-arena {
+  position: relative;
+  height: 210px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(0, 113, 227, 0.08), rgba(245, 245, 247, 0.9) 70%);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.spring-arena:active {
+  cursor: grabbing;
+}
+
+.spring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spring-puck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, var(--mood-a) 68%, var(--mood-b) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.8),
+    0 18px 34px -8px var(--mood-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  user-select: none;
+}
+
+/* 玩具 B：Apple Watch 极光呼吸花瓣 */
+.breathe-stage {
+  height: 210px;
+  border-radius: 20px;
+  background: radial-gradient(circle at center, rgba(94, 139, 255, 0.14), #050609 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.breathe-flower {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  animation: breatheSpin 8s ease-in-out infinite;
+}
+
+.breathe-stage.is-fast .breathe-flower {
+  animation-duration: 4.2s;
+}
+
+.breathe-petal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.42), var(--mood-c) 55%, var(--mood-a) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  transform-origin: center;
+  animation: petalBloom 8s ease-in-out infinite;
+}
+
+.breathe-stage.is-fast .breathe-petal {
+  animation-duration: 4.2s;
+}
+
+.breathe-petal:nth-child(1) { --rot: 0deg; }
+.breathe-petal:nth-child(2) { --rot: 60deg; }
+.breathe-petal:nth-child(3) { --rot: 120deg; }
+.breathe-petal:nth-child(4) { --rot: 180deg; }
+.breathe-petal:nth-child(5) { --rot: 240deg; }
+.breathe-petal:nth-child(6) { --rot: 300deg; }
+
+@keyframes breatheSpin {
+  0%, 100% { transform: rotate(0deg) scale(0.72); }
+  50% { transform: rotate(90deg) scale(1.1); }
+}
+
+@keyframes petalBloom {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--rot)) translateY(0px) scale(0.84); }
+  50% { transform: translate(-50%, -50%) rotate(var(--rot)) translateY(-26px) scale(1); }
+}
+
+.breathe-label {
+  position: absolute;
+  bottom: 14px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 玩具 C：实时光学玻璃放大透镜 */
+.loupe-arena {
+  position: relative;
+  height: 204px;
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(94, 139, 255, 0.24), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(168, 107, 255, 0.22), transparent 55%),
+    #111218;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: none;
+}
+
+.loupe-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.36) 1.2px, transparent 1.5px),
+    linear-gradient(125deg, transparent 42%, rgba(94, 139, 255, 0.18) 50%, transparent 58%);
+  background-size: 18px 18px, 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.22);
+  user-select: none;
+}
+
+.loupe-lens {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06) 60%, rgba(94, 139, 255, 0.18) 100%);
+  backdrop-filter: brightness(1.45) contrast(1.18) saturate(160%);
+  -webkit-backdrop-filter: brightness(1.45) contrast(1.18) saturate(160%);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.65),
+    0 14px 34px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loupe-lens__mag {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.12em;
+}
+
+/* 玩具 D：全站光影氛围色球控制台 */
+.palette-stage {
+  height: 204px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(245, 245, 247, 0.9), rgba(232, 232, 237, 0.7));
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.palette-orbs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.palette-orb-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.72);
+  transition: transform 320ms var(--ease-spring);
+}
+
+.palette-orb-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 260ms ease, transform 280ms var(--ease-spring);
+  transform: scale(0.88);
+}
+
+.palette-orb-btn:hover {
+  transform: scale(1.1);
+}
+
+.palette-orb-btn.is-active::after {
+  border-color: var(--apple-blue);
+  transform: scale(1);
+}
+
+.palette-active-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--light-text);
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   收尾暗幕尾声 (Quiet Closing)
+   ========================================================================== */
+.closing-section {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+  padding-block: clamp(92px, 12vw, 160px) 48px;
+  text-align: center;
+}
+
+.closing-title {
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  max-width: 780px;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.closing-desc {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--dark-sub);
+}
+
+.closing-actions {
+  margin-top: 34px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.closing-footer {
+  margin-top: clamp(72px, 10vw, 110px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--dark-muted);
+}
+
+/* 悬浮轻提示 */
+.apple-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px);
+  z-index: 200;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(29, 29, 31, 0.86);
+  color: #F5F5F7;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+  transition: opacity 240ms ease, transform 320ms var(--ease-expo);
+}
+
+.apple-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   响应式适配（在 850px 侧边预览窗格与 1440px 宽屏同样精致舒展）
+   ========================================================================== */
+@media (max-width: 820px) {
+  .nav-links {
+    display: none;
+  }
+
+  .bento-card--span-7,
+  .bento-card--span-5,
+  .bento-card--span-6 {
+    grid-column: span 12;
+  }
+
+  .spatial-win-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-badge {
+    display: none;
+  }
+
+  .theater-card {
+    aspect-ratio: 4 / 3;
+  }
+}
