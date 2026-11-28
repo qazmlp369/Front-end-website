@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瑞象 · RÙI — 东方非遗高定数字影展</title>
+  <meta
+    name="description"
+    content="瑞象 RÙI：以故宫大漆鎏金美学与电影级光影呈现五幕东方非遗艺术——南派醒狮献瑞、黑漆螺钿锦鲤、敦煌飞天长绫、故宫点翠凤冠与盛唐上元灯海。"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="cinema-app" id="cinema-app" data-act="0" data-tone="crimson">
+    <!-- 极细 1px 鎏金画廊内框 -->
+    <div class="hairline-frame" aria-hidden="true"></div>
+
+    <!-- 全屏电影级高定国风艺术画幅层（含 3D 视差漂移） -->
+    <div class="visual-stage" id="visual-stage">
+      <div class="visual-layer" id="visual-layer">
+        <img
+          src="./assets/images/act1-lion.jpg"
+          alt="醒狮献瑞 · 高定南派大醒狮"
+          class="scene-image is-active"
+          data-scene-img="0"
+        />
+        <img
+          src="./assets/images/act2-koi.jpg"
+          alt="螺钿锦鲤 · 黑漆荷塘游鲤"
+          class="scene-image"
+          data-scene-img="1"
+        />
+        <img
+          src="./assets/images/act3-dunhuang.jpg"
+          alt="敦煌飞天 · 盛唐矿彩长绫"
+          class="scene-image"
+          data-scene-img="2"
+        />
+        <img
+          src="./assets/images/act4-crown.jpg"
+          alt="点翠凤冠 · 故宫珍宝掐丝"
+          class="scene-image"
+          data-scene-img="3"
+        />
+        <img
+          src="./assets/images/act5-lantern.jpg"
+          alt="上元灯海 · 盛唐孔明灯夜"
+          class="scene-image"
+          data-scene-img="4"
+        />
+      </div>
+
+      <!-- 电影级柔墨暗角与左下呼吸护字层 -->
+      <div class="cinematic-vignette" aria-hidden="true"></div>
+
+      <!-- 60fps 实时光影、粒子、涟漪、飘带、烟火与放灯交互叠加层 -->
+      <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+      <!-- 第 壹 幕 醒狮点睛优雅竖排吉言浮帛 -->
+      <aside class="blessing-silk" id="blessing-silk" aria-live="polite">
+        <span class="blessing-silk__line" aria-hidden="true"></span>
+        <span class="blessing-silk__text" id="blessing-text">瑞气盈门</span>
+        <span class="blessing-silk__seal" aria-hidden="true">瑞</span>
+      </aside>
+    </div>
+
+    <!-- 精修保留：电影级「朱漆双开宫门流金转场」 -->
+    <div class="palace-doors" id="palace-doors" aria-hidden="true">
+      <div class="door door--left">
+        <div class="door__medallion"><span class="door__ring"></span></div>
+      </div>
+      <div class="door door--right">
+        <div class="door__medallion"><span class="door__ring"></span></div>
+      </div>
+      <div class="door__seam"></div>
+      <div class="door__intertitle" id="door-intertitle">
+        <span class="door__num" id="door-num">ACT I</span>
+        <span class="door__name" id="door-name">醒狮献瑞</span>
+      </div>
+    </div>
+
+    <!-- 顶部极简眉栏（零厚重底盒） -->
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-seal" aria-hidden="true">瑞</span>
+        <span class="brand-en">RÙI</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-zh">东方非遗数字影展</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="ghost-btn" id="btn-sound" title="开启或静音国风雅乐">
+          <span class="ghost-btn__dot" aria-hidden="true"></span>
+          <span id="sound-label">雅乐 · 静</span>
+        </button>
+        <div class="arrow-nav" aria-label="上下幕切换">
+          <button type="button" class="arrow-btn" id="btn-prev" aria-label="上一幕">←</button>
+          <button type="button" class="arrow-btn" id="btn-next" aria-label="下一幕">→</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 左下角：顶奢时尚大刊式落款标题与极简微交互触点 -->
+    <section class="editorial-overlay" id="editorial-overlay" aria-live="polite">
+      <div class="editorial__eyebrow" id="ed-eyebrow">ACT I · THE AWAKENING LION</div>
+      <h1 class="editorial__title" id="ed-title">醒狮献瑞</h1>
+      <p class="editorial__poem" id="ed-poem">佛山南派大漆金鳞，朱砂落眉心，一醒天下春。</p>
+
+      <!-- 各幕极简微交互区（每幕仅保留 1~2 个轻盈精致的鎏金触点，彻底杜绝杂乱工具栏） -->
+      <div class="editorial__actions">
+        <!-- 壹 · 醒狮 -->
+        <div class="act-bar is-active" data-bar="0">
+          <button type="button" class="gold-trigger" id="btn-lion-dot">
+            <span class="gold-trigger__ring" aria-hidden="true"></span>
+            <span>点睛 · 启瑞</span>
+          </button>
+          <div class="tone-swatches" role="group" aria-label="切换殿堂光色">
+            <button type="button" class="swatch is-active" data-tone="crimson" title="朱砂赤金光色" aria-label="朱砂赤金"></button>
+            <button type="button" class="swatch" data-tone="amber" title="鎏金古铜光色" aria-label="鎏金古铜"></button>
+            <button type="button" class="swatch" data-tone="jade" title="点翠玄夜光色" aria-label="点翠玄夜"></button>
+          </div>
+        </div>
+
+        <!-- 贰 · 锦鲤 -->
+        <div class="act-bar" data-bar="1">
+          <button type="button" class="gold-trigger" id="btn-koi-ripple">
+            <span class="gold-trigger__ring" aria-hidden="true"></span>
+            <span>落瓣 · 生波</span>
+          </button>
+          <span class="act-whisper">轻触池水，泛起鎏金螺钿涟漪</span>
+        </div>
+
+        <!-- 叁 · 敦煌 -->
+        <div class="act-bar" data-bar="2">
+          <button type="button" class="gold-trigger" id="btn-silk-flourish">
+            <span class="gold-trigger__ring" aria-hidden="true"></span>
+            <span>起舞 · 流金</span>
+          </button>
+          <span class="act-whisper">挥动指针，牵引盛唐飞天丝韵</span>
+        </div>
+
+        <!-- 肆 · 凤冠 -->
+        <div class="act-bar" data-bar="3">
+          <button type="button" class="gold-trigger" id="btn-crown-glint">
+            <span class="gold-trigger__ring" aria-hidden="true"></span>
+            <span>赏鉴 · 释光</span>
+          </button>
+          <span class="act-whisper" id="crown-note">花丝镶嵌配天然翠羽，移光可见珠辉流转</span>
+        </div>
+
+        <!-- 伍 · 灯海 -->
+        <div class="act-bar" data-bar="4">
+          <div class="wish-inline">
+            <input
+              type="text"
+              id="wish-input"
+              class="wish-line-input"
+              maxlength="6"
+              value="岁岁平安"
+              placeholder="题写心愿"
+              autocomplete="off"
+              aria-label="在祈愿孔明灯上题字"
+            />
+            <button type="button" class="gold-trigger" id="btn-wish-launch">
+              <span class="gold-trigger__ring" aria-hidden="true"></span>
+              <span>放飞天灯</span>
+            </button>
+            <button type="button" class="text-link-btn" id="btn-sky-firework">燃烟火</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最底部：单行极细金丝剧目轨（彻底告别厚重双层底框） -->
+    <nav class="imperial-rail" id="imperial-rail" aria-label="五幕东方非遗剧目导航">
+      <div class="rail-track">
+        <button type="button" class="rail-item is-active" data-act="0">
+          <span class="rail-item__num">01</span>
+          <span class="rail-item__label">醒狮</span>
+        </button>
+        <button type="button" class="rail-item" data-act="1">
+          <span class="rail-item__num">02</span>
+          <span class="rail-item__label">锦鲤</span>
+        </button>
+        <button type="button" class="rail-item" data-act="2">
+          <span class="rail-item__num">03</span>
+          <span class="rail-item__label">飞天</span>
+        </button>
+        <button type="button" class="rail-item" data-act="3">
+          <span class="rail-item__num">04</span>
+          <span class="rail-item__label">凤冠</span>
+        </button>
+        <button type="button" class="rail-item" data-act="4">
+          <span class="rail-item__num">05</span>
+          <span class="rail-item__label">灯海</span>
+        </button>
+        <span class="rail-indicator" id="rail-indicator" aria-hidden="true"></span>
+      </div>
+    </nav>
+  </div>
+
+  <script src="./js/sound.js"></script>
+  <script src="./js/effects.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
