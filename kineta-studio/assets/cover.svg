@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <pattern id="grid1" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#0B0B0D" stroke-width="2" />
+    </pattern>
+    <pattern id="dots4" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="8" fill="#232329" />
+    </pattern>
+  </defs>
+
+  <!-- 背景底色 -->
+  <rect width="1600" height="1000" fill="#0B0B0D" />
+
+  <!-- 左侧瑞士品牌书脊 -->
+  <rect x="0" y="0" width="90" height="1000" fill="#F3F1EC" />
+  <circle cx="45" cy="56" r="14" fill="#FF3B1D" />
+  <rect x="31" y="84" width="28" height="28" fill="#0038FF" />
+  <polygon points="45,126 60,152 30,152" fill="#0B0B0D" />
+  <text x="45" y="540" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" letter-spacing="8" text-anchor="middle" transform="rotate(-90 45 540)">KINETA · 动形展馆</text>
+  <line x1="90" y1="0" x2="90" y2="1000" stroke="#0B0B0D" stroke-width="4" />
+
+  <!-- 柱 01：国际朱橙 · 弹性网格 -->
+  <g transform="translate(92, 0)">
+    <rect width="300" height="1000" fill="#FF3B1D" />
+    <rect x="26" y="290" width="248" height="390" fill="url(#grid1)" opacity="0.92" />
+    <path d="M 26 420 Q 150 340 274 440 L 274 560 Q 150 480 26 550 Z" fill="#0B0B0D" />
+    <circle cx="150" cy="450" r="32" fill="#FF3B1D" stroke="#F3F1EC" stroke-width="5" />
+    <text x="26" y="130" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="112" font-weight="900" letter-spacing="-4">01</text>
+    <text x="26" y="850" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">ELASTIC</text>
+    <text x="26" y="892" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">GRID</text>
+    <text x="26" y="942" fill="#0B0B0D" font-family="sans-serif" font-size="22" font-weight="700">弹性张力网格</text>
+  </g>
+  <line x1="392" y1="0" x2="392" y2="1000" stroke="#0B0B0D" stroke-width="4" />
+
+  <!-- 柱 02：克莱因钴蓝 · 动态排印 -->
+  <g transform="translate(394, 0)">
+    <rect width="300" height="1000" fill="#0038FF" />
+    <text x="26" y="130" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="112" font-weight="900" letter-spacing="-4">02</text>
+    <text x="150" y="420" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="146" font-weight="900" text-anchor="middle" letter-spacing="-6">Aa</text>
+    <text x="160" y="535" fill="none" stroke="#D9FF00" stroke-width="4" font-family="Arial Black, sans-serif" font-size="146" font-weight="900" text-anchor="middle" letter-spacing="-6">Aa</text>
+    <rect x="26" y="595" width="248" height="14" fill="#FFFFFF" />
+    <rect x="26" y="625" width="180" height="14" fill="#D9FF00" />
+    <text x="26" y="850" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">KINETIC</text>
+    <text x="26" y="892" fill="#FFFFFF" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">TYPE</text>
+    <text x="26" y="942" fill="#D9FF00" font-family="sans-serif" font-size="22" font-weight="700">动力学排印</text>
+  </g>
+  <line x1="694" y1="0" x2="694" y2="1000" stroke="#0B0B0D" stroke-width="4" />
+
+  <!-- 柱 03：酸性荧柠 · 莫尔干涉 -->
+  <g transform="translate(696, 0)">
+    <rect width="300" height="1000" fill="#D9FF00" />
+    <text x="26" y="130" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="112" font-weight="900" letter-spacing="-4">03</text>
+    <g fill="none" stroke="#0B0B0D" stroke-width="4">
+      <circle cx="136" cy="480" r="24" /><circle cx="136" cy="480" r="46" /><circle cx="136" cy="480" r="68" />
+      <circle cx="136" cy="480" r="90" /><circle cx="136" cy="480" r="112" /><circle cx="136" cy="480" r="134" />
+      <circle cx="166" cy="495" r="24" /><circle cx="166" cy="495" r="46" /><circle cx="166" cy="495" r="68" />
+      <circle cx="166" cy="495" r="90" /><circle cx="166" cy="495" r="112" /><circle cx="166" cy="495" r="134" />
+    </g>
+    <text x="26" y="850" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">MOIRÉ</text>
+    <text x="26" y="892" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">OPTICS</text>
+    <text x="26" y="942" fill="#0B0B0D" font-family="sans-serif" font-size="22" font-weight="700">欧普莫尔干涉</text>
+  </g>
+  <line x1="996" y1="0" x2="996" y2="1000" stroke="#0B0B0D" stroke-width="4" />
+
+  <!-- 柱 04：丝绒碳黑 · 机械翻牌 -->
+  <g transform="translate(998, 0)">
+    <rect width="300" height="1000" fill="#0E0E11" />
+    <text x="26" y="130" fill="#F3F1EC" font-family="Arial Black, sans-serif" font-size="112" font-weight="900" letter-spacing="-4">04</text>
+    <rect x="26" y="310" width="248" height="340" fill="url(#dots4)" />
+    <!-- 点亮对角翻牌波浪 -->
+    <g fill="#F3F1EC">
+      <circle cx="68" cy="380" r="9" /><circle cx="96" cy="380" r="9" />
+      <circle cx="96" cy="408" r="9" /><circle cx="124" cy="408" r="9" /><circle cx="152" cy="408" r="9" />
+      <circle cx="124" cy="436" r="9" /><circle cx="152" cy="436" r="9" /><circle cx="180" cy="436" r="9" />
+      <circle cx="152" cy="464" r="9" /><circle cx="180" cy="464" r="9" /><circle cx="208" cy="464" r="9" />
+      <circle cx="180" cy="492" r="9" /><circle cx="208" cy="492" r="9" /><circle cx="236" cy="492" r="9" />
+      <circle cx="124" cy="520" r="9" /><circle cx="152" cy="520" r="9" /><circle cx="180" cy="520" r="9" />
+      <circle cx="96" cy="548" r="9" /><circle cx="124" cy="548" r="9" />
+    </g>
+    <circle cx="208" cy="436" r="9" fill="#D9FF00" />
+    <circle cx="96" cy="492" r="9" fill="#D9FF00" />
+    <text x="26" y="850" fill="#F3F1EC" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">FLIP-DOT</text>
+    <text x="26" y="892" fill="#F3F1EC" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">WALL</text>
+    <text x="26" y="942" fill="#D9FF00" font-family="sans-serif" font-size="22" font-weight="700">机械翻牌矩阵</text>
+  </g>
+  <line x1="1298" y1="0" x2="1298" y2="1000" stroke="#0B0B0D" stroke-width="4" />
+
+  <!-- 柱 05：孔版暖白 · RISO 丝网叠印 -->
+  <g transform="translate(1300, 0)">
+    <rect width="300" height="1000" fill="#F3F1EC" />
+    <text x="26" y="130" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="112" font-weight="900" letter-spacing="-4">05</text>
+    <g style="mix-blend-mode: multiply;">
+      <circle cx="124" cy="450" r="82" fill="#0078FF" opacity="0.88" />
+      <circle cx="180" cy="472" r="82" fill="#FF2E88" opacity="0.86" />
+      <rect x="86" y="495" width="144" height="130" fill="#FFD400" opacity="0.92" />
+    </g>
+    <text x="26" y="850" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">RISO</text>
+    <text x="26" y="892" fill="#0B0B0D" font-family="Arial Black, sans-serif" font-size="32" font-weight="900">PRINT</text>
+    <text x="26" y="942" fill="#FF2E88" font-family="sans-serif" font-size="22" font-weight="700">孔版丝网叠印</text>
+  </g>
+</svg>

@@ -1,0 +1,892 @@
+/* ==========================================================================
+   KINETA · 动形展馆
+   新瑞士国际主义 × 100vh 横向手风琴五幕动态平面艺术美术馆
+   零细衬线 · 零圆角毛玻璃 · 建筑级 2px 实线网格 × 物理弹簧横向展幕
+   ========================================================================== */
+
+:root {
+  --ink-black: #0B0B0D;
+  --paper-white: #F3F1EC;
+  --pure-white: #FFFFFF;
+
+  /* 五幕独立美术馆高定专色 */
+  --c1-bg: #FF3B1D;
+  --c1-fg: #0B0B0D;
+  --c1-accent: #F3F1EC;
+
+  --c2-bg: #0038FF;
+  --c2-fg: #FFFFFF;
+  --c2-accent: #D9FF00;
+
+  --c3-bg: #D9FF00;
+  --c3-fg: #0B0B0D;
+  --c3-accent: #0B0B0D;
+
+  --c4-bg: #0E0E11;
+  --c4-fg: #F3F1EC;
+  --c4-accent: #D9FF00;
+
+  --c5-bg: #F3F1EC;
+  --c5-fg: #0B0B0D;
+  --c5-accent: #FF2E88;
+
+  /* 瑞士建筑粗黑字体体系（彻底摒弃细衬线） */
+  --font-display: "Syne", "Noto Sans SC", "Arial Black", "PingFang SC", sans-serif;
+  --font-sans: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 物理弹簧缓动曲线 */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --rail-w: 58px;
+  --spine-w: 54px;
+  --border-w: 2px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink-black);
+  color: var(--ink-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   整体 100vh 锁屏应用容器
+   ========================================================================== */
+.kineta-app {
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  overflow: hidden;
+  background: var(--ink-black);
+}
+
+/* ==========================================================================
+   左侧 58px 固定瑞士品牌书脊 (Masthead Rail)
+   ========================================================================== */
+.rail {
+  width: var(--rail-w);
+  flex: 0 0 var(--rail-w);
+  height: 100%;
+  background: var(--paper-white);
+  color: var(--ink-black);
+  border-right: var(--border-w) solid var(--ink-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+
+.rail__home {
+  width: 100%;
+  padding: 16px 0 14px;
+  border-bottom: var(--border-w) solid var(--ink-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.rail__home:hover {
+  background: var(--ink-black);
+  color: var(--paper-white);
+}
+
+.bauhaus-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.bm {
+  display: block;
+}
+
+.bm--circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FF3B1D;
+}
+
+.bm--square {
+  width: 13px;
+  height: 13px;
+  background: #0038FF;
+}
+
+.bm--tri {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 13px solid currentColor;
+}
+
+.rail__home-tag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kineta-app[data-view="active"] .rail__home {
+  background: var(--ink-black);
+  color: #D9FF00;
+}
+
+.kineta-app[data-view="active"] .rail__home:hover {
+  background: #FF3B1D;
+  color: var(--ink-black);
+}
+
+.rail__brand {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.rail__brand-sep {
+  opacity: 0.35;
+}
+
+.rail__brand-zh {
+  font-family: "Noto Sans SC", sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+}
+
+.rail__footer {
+  width: 100%;
+  border-top: var(--border-w) solid var(--ink-black);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rail__counter {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.rail__keys {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.55;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   五幕横向手风琴主容器 (Accordion)
+   ========================================================================== */
+.accordion {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+  background: var(--ink-black);
+}
+
+/* 每一幕公共立柱结构 */
+.pillar {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  background: var(--p-bg);
+  color: var(--p-fg);
+  border-right: var(--border-w) solid var(--ink-black);
+  transition:
+    flex-grow 640ms var(--ease-spring),
+    flex-basis 640ms var(--ease-spring),
+    width 640ms var(--ease-spring);
+  will-change: flex-grow, flex-basis;
+}
+
+.pillar:last-child {
+  border-right: none;
+}
+
+/* 各幕专属色板变量绑定 */
+.pillar--01 {
+  --p-bg: var(--c1-bg);
+  --p-fg: var(--c1-fg);
+  --p-border: rgba(11, 11, 13, 0.92);
+  --p-soft: rgba(11, 11, 13, 0.72);
+  --p-inv-bg: #0B0B0D;
+  --p-inv-fg: #FF3B1D;
+}
+
+.pillar--02 {
+  --p-bg: var(--c2-bg);
+  --p-fg: var(--c2-fg);
+  --p-border: rgba(255, 255, 255, 0.85);
+  --p-soft: rgba(255, 255, 255, 0.8);
+  --p-inv-bg: #D9FF00;
+  --p-inv-fg: #0B0B0D;
+}
+
+.pillar--03 {
+  --p-bg: var(--c3-bg);
+  --p-fg: var(--c3-fg);
+  --p-border: rgba(11, 11, 13, 0.92);
+  --p-soft: rgba(11, 11, 13, 0.74);
+  --p-inv-bg: #0B0B0D;
+  --p-inv-fg: #D9FF00;
+}
+
+.pillar--04 {
+  --p-bg: var(--c4-bg);
+  --p-fg: var(--c4-fg);
+  --p-border: rgba(243, 241, 236, 0.34);
+  --p-soft: rgba(243, 241, 236, 0.72);
+  --p-inv-bg: #D9FF00;
+  --p-inv-fg: #0B0B0D;
+}
+
+.pillar--05 {
+  --p-bg: var(--c5-bg);
+  --p-fg: var(--c5-fg);
+  --p-border: rgba(11, 11, 13, 0.92);
+  --p-soft: rgba(11, 11, 13, 0.68);
+  --p-inv-bg: #0B0B0D;
+  --p-inv-fg: #F3F1EC;
+}
+
+/* ==========================================================================
+   手风琴三态几何比例：全景悬停呼吸 / 展开主幕 / 收折书脊
+   ========================================================================== */
+
+/* 1. 全景态悬停微扩张（弹簧呼吸感） */
+.kineta-app[data-view="overview"] .pillar {
+  cursor: pointer;
+}
+
+.kineta-app[data-view="overview"] .accordion:hover .pillar {
+  flex-grow: 0.88;
+}
+
+.kineta-app[data-view="overview"] .accordion:hover .pillar:hover {
+  flex-grow: 1.48;
+}
+
+/* 2. 展厅激活态：主幕横铺，其余四幕收折为彩色建筑书脊 */
+.kineta-app[data-view="active"] .pillar.is-collapsed {
+  flex: 0 0 var(--spine-w);
+  cursor: pointer;
+}
+
+.kineta-app[data-view="active"] .pillar.is-collapsed:hover {
+  flex-basis: 68px;
+}
+
+.kineta-app[data-view="active"] .pillar.is-active {
+  flex: 1 1 0%;
+  cursor: default;
+}
+
+/* ==========================================================================
+   形态 A：全景海报封面 (.pillar__cover)
+   ========================================================================== */
+.pillar__cover {
+  position: absolute;
+  inset: 0;
+  padding: clamp(16px, 1.9vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 240ms ease 140ms, transform 440ms var(--ease-spring) 80ms;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.kineta-app[data-view="active"] .pillar__cover {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 120ms ease 0ms, transform 200ms ease 0ms;
+  pointer-events: none;
+}
+
+.cover__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: var(--border-w) solid var(--p-border);
+  padding-bottom: 14px;
+}
+
+.cover__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 3.6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.cover__badge {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  border: 1.5px solid var(--p-border);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cover__visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.glyph-svg {
+  width: min(76%, 200px);
+  height: auto;
+  transition: transform 520ms var(--ease-spring);
+}
+
+.pillar:hover .glyph-svg {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+.pillar:hover .moire-shift {
+  transform: translate(8px, -6px);
+  transition: transform 600ms var(--ease-spring);
+}
+
+.cover__bottom {
+  border-top: var(--border-w) solid var(--p-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover__en {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.68vw, 1.65rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.cover__zh {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.cover__summary {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--p-soft);
+  max-width: 24ch;
+}
+
+.cover__cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: var(--border-w) solid var(--p-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background-color 220ms ease, color 220ms ease, transform 280ms var(--ease-spring);
+}
+
+.pillar:hover .cover__cta {
+  background: var(--p-inv-bg);
+  color: var(--p-inv-fg);
+  border-color: var(--p-inv-bg);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   形态 B：收折后的彩色建筑书脊 (.pillar__spine)
+   ========================================================================== */
+.pillar__spine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease 180ms;
+  z-index: 4;
+}
+
+.pillar.is-collapsed .pillar__spine {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spine__num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.spine__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.spine__dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  transition: background-color 200ms ease, transform 240ms var(--ease-spring);
+}
+
+.pillar.is-collapsed:hover .spine__dot {
+  background: currentColor;
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
+   形态 C：全屏交互展厅舞台 (.pillar__stage)
+   ========================================================================== */
+.pillar__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
+  transition:
+    opacity 120ms ease 0ms,
+    transform 220ms ease 0ms;
+  z-index: 3;
+}
+
+.pillar.is-active .pillar__stage {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition:
+    opacity 280ms ease 140ms,
+    transform 480ms var(--ease-spring) 120ms;
+}
+
+/* 顶部极简建筑标尺栏 */
+.stage-bar {
+  height: 52px;
+  flex: 0 0 52px;
+  padding: 0 18px 0 22px;
+  border-bottom: var(--border-w) solid var(--p-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stage-bar__left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.stage-bar__code {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.stage-bar__title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  opacity: 0.85;
+}
+
+.stage-bar__hint {
+  font-size: 12.5px;
+  color: var(--p-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.swiss-btn {
+  padding: 7px 14px;
+  border: var(--border-w) solid var(--p-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.swiss-btn:hover {
+  background: var(--p-inv-bg);
+  color: var(--p-inv-fg);
+  border-color: var(--p-inv-bg);
+}
+
+/* 中央满幅交互画布容器 */
+.stage-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#canvas-riso {
+  cursor: grab;
+}
+
+#canvas-riso:active {
+  cursor: grabbing;
+}
+
+/* 极简右上角瑞士坐标读数条 */
+.stage-hud {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--p-border);
+  background: var(--p-bg);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   底部瑞士水平分段工具带 (.stage-dock) —— 锐利直角建筑格，零圆角毛玻璃
+   ========================================================================== */
+.stage-dock {
+  height: 58px;
+  flex: 0 0 58px;
+  border-top: var(--border-w) solid var(--p-border);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--p-bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stage-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-group {
+  display: flex;
+  align-items: stretch;
+  border-right: var(--border-w) solid var(--p-border);
+}
+
+.dock-group--right {
+  margin-left: auto;
+  border-right: none;
+  border-left: var(--border-w) solid var(--p-border);
+}
+
+.dock-cell {
+  padding: 0 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-right: 1.5px solid var(--p-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 90ms ease, color 90ms ease;
+}
+
+.dock-cell:last-child {
+  border-right: none;
+}
+
+.dock-cell:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.dock-cell.is-active,
+.dock-cell.is-active:hover,
+.dock-cell--solid {
+  background: var(--p-inv-bg);
+  color: var(--p-inv-fg);
+}
+
+.dock-cell--solid:hover {
+  opacity: 0.88;
+}
+
+/* 第 2 幕：自定义海报词组输入框 */
+.dock-input-wrap {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  border-right: var(--border-w) solid var(--p-border);
+  min-width: 240px;
+}
+
+.dock-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.dock-input {
+  width: 155px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--p-border);
+  background: rgba(0, 0, 0, 0.18);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  user-select: text;
+}
+
+.dock-input::placeholder {
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.dock-input:focus {
+  border-color: #D9FF00;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+/* 第 2 幕反相模式切换 */
+.pillar--02.is-inverted {
+  --p-bg: #F3F1EC;
+  --p-fg: #0038FF;
+  --p-border: rgba(0, 56, 255, 0.85);
+  --p-soft: rgba(0, 56, 255, 0.74);
+  --p-inv-bg: #0038FF;
+  --p-inv-fg: #FFFFFF;
+}
+
+.pillar--02.is-inverted .dock-input {
+  background: rgba(0, 56, 255, 0.08);
+  color: #0038FF;
+}
+
+.pillar--02.is-inverted .dock-input::placeholder {
+  color: rgba(0, 56, 255, 0.45);
+}
+
+/* 第 5 幕：Risograph 三原色色版高亮指示 */
+.dock-cell--cyan.is-active {
+  background: #0078FF;
+  color: #FFFFFF;
+}
+
+.dock-cell--magenta.is-active {
+  background: #FF2E88;
+  color: #FFFFFF;
+}
+
+.dock-cell--yellow.is-active {
+  background: #FFD400;
+  color: #0B0B0D;
+}
+
+/* ==========================================================================
+   响应式适配（平板与移动端平滑转为纵向手风琴，确保交互丝滑不挤压）
+   ========================================================================== */
+@media (max-width: 960px) {
+  .kineta-app {
+    flex-direction: column;
+  }
+
+  .rail {
+    width: 100%;
+    height: 52px;
+    flex: 0 0 52px;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: var(--border-w) solid var(--ink-black);
+    padding: 0 14px;
+  }
+
+  .rail__home {
+    width: auto;
+    height: 100%;
+    flex-direction: row;
+    padding: 0 12px;
+    border-bottom: none;
+    border-right: var(--border-w) solid var(--ink-black);
+    margin-left: -14px;
+  }
+
+  .bauhaus-mark {
+    flex-direction: row;
+  }
+
+  .rail__brand {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 13px;
+  }
+
+  .rail__footer {
+    width: auto;
+    border-top: none;
+    padding: 0;
+    flex-direction: row;
+  }
+
+  .rail__keys {
+    display: none;
+  }
+
+  .accordion {
+    flex-direction: column;
+  }
+
+  .pillar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: var(--border-w) solid var(--ink-black);
+  }
+
+  .pillar:last-child {
+    border-bottom: none;
+  }
+
+  .pillar__cover {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 18px;
+  }
+
+  .cover__top {
+    border-bottom: none;
+    padding-bottom: 0;
+    flex-direction: column;
+  }
+
+  .cover__num {
+    font-size: 2.6rem;
+  }
+
+  .cover__visual,
+  .cover__summary {
+    display: none;
+  }
+
+  .cover__bottom {
+    border-top: none;
+    padding-top: 0;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .cover__en {
+    font-size: 1.25rem;
+  }
+
+  .kineta-app[data-view="active"] .pillar.is-collapsed {
+    flex: 0 0 42px;
+  }
+
+  .kineta-app[data-view="active"] .pillar.is-collapsed:hover {
+    flex-basis: 48px;
+  }
+
+  .pillar__spine {
+    flex-direction: row;
+    padding: 0 18px;
+  }
+
+  .spine__label {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .stage-bar__hint {
+    display: none;
+  }
+}

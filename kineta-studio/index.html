@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETA · 动形展馆 — 新瑞士动态平面与色彩动力学美术馆</title>
+  <meta
+    name="description"
+    content="KINETA 动形展馆：100vh 横向手风琴五幕撞色美术馆，融合弹性张力网格、可定制动力学排印、欧普莫尔干涉、3D 机械翻牌矩阵墙与 Risograph 三色孔版叠印台。"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="kineta-app" id="kineta-app" data-view="overview" data-active="-1">
+    <!-- 最左侧固定瑞士建筑品牌书脊 -->
+    <aside class="rail" aria-label="展馆主控书脊">
+      <button type="button" class="rail__home" id="btn-overview" title="返回五幕全景总览 (Esc)">
+        <span class="bauhaus-mark" aria-hidden="true">
+          <i class="bm bm--circle"></i>
+          <i class="bm bm--square"></i>
+          <i class="bm bm--tri"></i>
+        </span>
+        <span class="rail__home-tag" id="rail-status-tag">ALL</span>
+      </button>
+
+      <div class="rail__brand" aria-hidden="true">
+        <span class="rail__brand-en">KINETA</span>
+        <span class="rail__brand-sep">/</span>
+        <span class="rail__brand-zh">动形展馆</span>
+      </div>
+
+      <div class="rail__footer">
+        <div class="rail__counter" id="rail-counter">00/05</div>
+        <div class="rail__keys" title="支持键盘左右方向键、数字 1-5 切幕，Esc 回全景">← →</div>
+      </div>
+    </aside>
+
+    <!-- 五幕撞色手风琴主舞台 -->
+    <main class="accordion" id="accordion" role="tablist" aria-label="五幕动力学艺术装置">
+
+      <!-- ================================================================
+           幕 01 · 国际朱橙 · 弹性张力网格 (ELASTIC GRID)
+           ================================================================ -->
+      <section
+        class="pillar pillar--01"
+        id="pillar-0"
+        data-index="0"
+        data-slug="elastic-grid"
+        aria-label="01 弹性张力网格"
+      >
+        <!-- 全景态海报封面 -->
+        <div class="pillar__cover">
+          <div class="cover__top">
+            <span class="cover__num">01</span>
+            <span class="cover__badge">SPRING LATTICE</span>
+          </div>
+
+          <div class="cover__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="glyph-svg glyph-grid">
+              <g fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20,20 Q110,56 200,20" />
+                <path d="M20,65 Q110,104 200,65" />
+                <path d="M20,110 Q110,148 200,110" />
+                <path d="M20,155 Q110,190 200,155" />
+                <path d="M20,200 L200,200" />
+                <path d="M20,20 Q52,110 20,200" />
+                <path d="M65,20 Q96,110 65,200" />
+                <path d="M110,20 Q142,110 110,200" />
+                <path d="M155,20 Q180,110 155,200" />
+                <path d="M200,20 L200,200" />
+              </g>
+              <polygon points="65,78 122,94 128,142 69,131" fill="currentColor" />
+              <circle cx="110" cy="110" r="14" fill="#FF3B1D" stroke="#F3F1EC" stroke-width="3" />
+            </svg>
+          </div>
+
+          <div class="cover__bottom">
+            <h2 class="cover__en">ELASTIC<br />GRID</h2>
+            <p class="cover__zh">弹性张力网格</p>
+            <p class="cover__summary">弹簧质点建筑经纬，指针牵引形变与点击冲击波。</p>
+            <span class="cover__cta">展开装置 ↗</span>
+          </div>
+        </div>
+
+        <!-- 收折书脊态（其他幕展开时呈现） -->
+        <button type="button" class="pillar__spine" data-open="0" aria-label="切换到 01 弹性张力网格">
+          <span class="spine__num">01</span>
+          <span class="spine__label">ELASTIC GRID · 弹性网格</span>
+          <span class="spine__dot" aria-hidden="true"></span>
+        </button>
+
+        <!-- 全屏展厅交互态 -->
+        <div class="pillar__stage" aria-hidden="true">
+          <header class="stage-bar">
+            <div class="stage-bar__left">
+              <span class="stage-bar__code">01 / ELASTIC GRID</span>
+              <span class="stage-bar__title">弹性张力网格</span>
+            </div>
+            <p class="stage-bar__hint">移动指针牵引瑞士建筑网格 · 点击任意位置释放震荡冲击波</p>
+            <div class="stage-bar__right">
+              <button type="button" class="swiss-btn swiss-btn--close" data-action="overview">⊞ 全景</button>
+            </div>
+          </header>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="canvas-grid" class="stage-canvas"></canvas>
+            <div class="stage-hud stage-hud--top-right" id="grid-hud">NODES 256 · TENSION 1.00</div>
+          </div>
+
+          <footer class="stage-dock">
+            <div class="dock-group" role="group" aria-label="网格几何构图">
+              <button type="button" class="dock-cell is-active" data-grid-layout="ortho">正交建筑格</button>
+              <button type="button" class="dock-cell" data-grid-layout="radial">极坐标环格</button>
+              <button type="button" class="dock-cell" data-grid-layout="diagonal">瑞士斜交格</button>
+            </div>
+            <div class="dock-group" role="group" aria-label="指针力场模式">
+              <button type="button" class="dock-cell is-active" data-grid-force="attract">引力吸附</button>
+              <button type="button" class="dock-cell" data-grid-force="repel">斥力推开</button>
+            </div>
+            <div class="dock-group dock-group--right">
+              <button type="button" class="dock-cell" id="btn-grid-pulse">释放中心冲击波</button>
+              <button type="button" class="dock-cell" id="btn-grid-shuffle">重排建筑色块</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           幕 02 · 克莱因钴蓝 · 动力学排印海报 (KINETIC TYPE)
+           ================================================================ -->
+      <section
+        class="pillar pillar--02"
+        id="pillar-1"
+        data-index="1"
+        data-slug="kinetic-type"
+        aria-label="02 动力学排印海报"
+      >
+        <div class="pillar__cover">
+          <div class="cover__top">
+            <span class="cover__num">02</span>
+            <span class="cover__badge">LIVE POSTER</span>
+          </div>
+
+          <div class="cover__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="glyph-svg glyph-type">
+              <text x="110" y="102" text-anchor="middle" font-family="Syne, Arial Black, sans-serif" font-weight="800" font-size="92" fill="#FFFFFF" letter-spacing="-4">Aa</text>
+              <text x="118" y="168" text-anchor="middle" font-family="Syne, Arial Black, sans-serif" font-weight="800" font-size="92" fill="none" stroke="#D9FF00" stroke-width="3" letter-spacing="-4">Aa</text>
+              <rect x="26" y="190" width="168" height="8" fill="#FFFFFF" />
+              <rect x="26" y="204" width="108" height="8" fill="#D9FF00" />
+            </svg>
+          </div>
+
+          <div class="cover__bottom">
+            <h2 class="cover__en">KINETIC<br />TYPE</h2>
+            <p class="cover__zh">动力学排印海报</p>
+            <p class="cover__summary">键入任意中英文短语，即时生成先锋律动字体海报。</p>
+            <span class="cover__cta">展开装置 ↗</span>
+          </div>
+        </div>
+
+        <button type="button" class="pillar__spine" data-open="1" aria-label="切换到 02 动力学排印海报">
+          <span class="spine__num">02</span>
+          <span class="spine__label">KINETIC TYPE · 动态排印</span>
+          <span class="spine__dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="pillar__stage" aria-hidden="true">
+          <header class="stage-bar">
+            <div class="stage-bar__left">
+              <span class="stage-bar__code">02 / KINETIC TYPE</span>
+              <span class="stage-bar__title">动力学排印海报</span>
+            </div>
+            <p class="stage-bar__hint">移动指针扭曲字形声场 · 在下方键入任意词组实时生成专属海报</p>
+            <div class="stage-bar__right">
+              <button type="button" class="swiss-btn swiss-btn--close" data-action="overview">⊞ 全景</button>
+            </div>
+          </header>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="canvas-type" class="stage-canvas"></canvas>
+            <div class="stage-hud stage-hud--top-right" id="type-hud">MODE WAVE · LIVE POSTER</div>
+          </div>
+
+          <footer class="stage-dock">
+            <div class="dock-input-wrap">
+              <label for="type-input" class="dock-label">海报词组</label>
+              <input
+                type="text"
+                id="type-input"
+                class="dock-input"
+                value="KINETA 动形"
+                maxlength="18"
+                placeholder="输入中英文词组..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="dock-group" role="group" aria-label="排印动力学模式">
+              <button type="button" class="dock-cell is-active" data-type-mode="slice">透视挤压</button>
+              <button type="button" class="dock-cell" data-type-mode="wave">波浪切片</button>
+              <button type="button" class="dock-cell" data-type-mode="repel">磁力斥散</button>
+            </div>
+            <div class="dock-group dock-group--right">
+              <button type="button" class="dock-cell" id="btn-type-preset">换一句标语</button>
+              <button type="button" class="dock-cell" id="btn-type-invert">反相配色</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           幕 03 · 酸性荧柠 · 欧普莫尔干涉仪 (MOIRÉ OPTICS)
+           ================================================================ -->
+      <section
+        class="pillar pillar--03"
+        id="pillar-2"
+        data-index="2"
+        data-slug="moire-optics"
+        aria-label="03 欧普莫尔干涉仪"
+      >
+        <div class="pillar__cover">
+          <div class="cover__top">
+            <span class="cover__num">03</span>
+            <span class="cover__badge">OP-ART ENGINE</span>
+          </div>
+
+          <div class="cover__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="glyph-svg glyph-moire">
+              <g fill="none" stroke="currentColor" stroke-width="2.6">
+                <circle cx="98" cy="110" r="18" />
+                <circle cx="98" cy="110" r="36" />
+                <circle cx="98" cy="110" r="54" />
+                <circle cx="98" cy="110" r="72" />
+                <circle cx="98" cy="110" r="90" />
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="2.6" class="moire-shift">
+                <circle cx="122" cy="116" r="18" />
+                <circle cx="122" cy="116" r="36" />
+                <circle cx="122" cy="116" r="54" />
+                <circle cx="122" cy="116" r="72" />
+                <circle cx="122" cy="116" r="90" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cover__bottom">
+            <h2 class="cover__en">MOIRÉ<br />OPTICS</h2>
+            <p class="cover__zh">欧普莫尔干涉仪</p>
+            <p class="cover__summary">精密几何光栅交叠错位，涌现迷幻流动光学视错觉。</p>
+            <span class="cover__cta">展开装置 ↗</span>
+          </div>
+        </div>
+
+        <button type="button" class="pillar__spine" data-open="2" aria-label="切换到 03 欧普莫尔干涉仪">
+          <span class="spine__num">03</span>
+          <span class="spine__label">MOIRÉ OPTICS · 莫尔干涉</span>
+          <span class="spine__dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="pillar__stage" aria-hidden="true">
+          <header class="stage-bar">
+            <div class="stage-bar__left">
+              <span class="stage-bar__code">03 / MOIRÉ OPTICS</span>
+              <span class="stage-bar__title">欧普莫尔干涉仪</span>
+            </div>
+            <p class="stage-bar__hint">移动指针交错光栅产生干涉波纹 · 点击画布可钉住当前光栅叠加多重波场</p>
+            <div class="stage-bar__right">
+              <button type="button" class="swiss-btn swiss-btn--close" data-action="overview">⊞ 全景</button>
+            </div>
+          </header>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="canvas-moire" class="stage-canvas"></canvas>
+            <div class="stage-hud stage-hud--top-right" id="moire-hud">LAYERS 02 · PINS 00</div>
+          </div>
+
+          <footer class="stage-dock">
+            <div class="dock-group" role="group" aria-label="光栅几何类型">
+              <button type="button" class="dock-cell is-active" data-moire-type="rings">同心环栅</button>
+              <button type="button" class="dock-cell" data-moire-type="lines">平行线栅</button>
+              <button type="button" class="dock-cell" data-moire-type="rays">放射星芒</button>
+            </div>
+            <div class="dock-group" role="group" aria-label="光栅密度">
+              <button type="button" class="dock-cell" data-moire-density="low">疏</button>
+              <button type="button" class="dock-cell is-active" data-moire-density="mid">中</button>
+              <button type="button" class="dock-cell" data-moire-density="high">密</button>
+            </div>
+            <div class="dock-group dock-group--right">
+              <button type="button" class="dock-cell" id="btn-moire-pin">钉住当前层</button>
+              <button type="button" class="dock-cell" id="btn-moire-clear">清除钉层</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           幕 04 · 丝绒碳黑 · 3D 机械翻牌矩阵墙 (FLIP-DOT WALL)
+           ================================================================ -->
+      <section
+        class="pillar pillar--04"
+        id="pillar-3"
+        data-index="3"
+        data-slug="flip-dot"
+        aria-label="04 机械翻牌矩阵墙"
+      >
+        <div class="pillar__cover">
+          <div class="cover__top">
+            <span class="cover__num">04</span>
+            <span class="cover__badge">KINETIC MATRIX</span>
+          </div>
+
+          <div class="cover__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="glyph-svg glyph-flip">
+              <g fill="#26262E">
+                <circle cx="44" cy="44" r="14" /><circle cx="88" cy="44" r="14" /><circle cx="132" cy="44" r="14" /><circle cx="176" cy="44" r="14" />
+                <circle cx="44" cy="88" r="14" /><circle cx="88" cy="88" r="14" /><circle cx="132" cy="88" r="14" /><circle cx="176" cy="88" r="14" />
+                <circle cx="44" cy="132" r="14" /><circle cx="88" cy="132" r="14" /><circle cx="132" cy="132" r="14" /><circle cx="176" cy="132" r="14" />
+                <circle cx="44" cy="176" r="14" /><circle cx="88" cy="176" r="14" /><circle cx="132" cy="176" r="14" /><circle cx="176" cy="176" r="14" />
+              </g>
+              <g fill="#F3F1EC">
+                <circle cx="88" cy="44" r="14" />
+                <circle cx="132" cy="88" r="14" />
+                <circle cx="88" cy="132" r="14" />
+                <circle cx="176" cy="132" r="14" />
+                <circle cx="132" cy="176" r="14" />
+              </g>
+              <ellipse cx="132" cy="44" rx="14" ry="5" fill="#D9FF00" />
+              <ellipse cx="44" cy="132" rx="14" ry="6" fill="#D9FF00" />
+            </svg>
+          </div>
+
+          <div class="cover__bottom">
+            <h2 class="cover__en">FLIP-DOT<br />WALL</h2>
+            <p class="cover__zh">机械翻牌矩阵墙</p>
+            <p class="cover__summary">数百枚双面电磁圆片 3D 逐行翻转，支持实时钟与涂鸦。</p>
+            <span class="cover__cta">展开装置 ↗</span>
+          </div>
+        </div>
+
+        <button type="button" class="pillar__spine" data-open="3" aria-label="切换到 04 机械翻牌矩阵墙">
+          <span class="spine__num">04</span>
+          <span class="spine__label">FLIP-DOT · 翻牌矩阵</span>
+          <span class="spine__dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="pillar__stage" aria-hidden="true">
+          <header class="stage-bar">
+            <div class="stage-bar__left">
+              <span class="stage-bar__code">04 / FLIP-DOT WALL</span>
+              <span class="stage-bar__title">机械翻牌矩阵墙</span>
+            </div>
+            <p class="stage-bar__hint">指针掠过即拨动电磁翻片 · 可切实时机械时钟或涂鸦模式</p>
+            <div class="stage-bar__right">
+              <button type="button" class="swiss-btn swiss-btn--close" data-action="overview">⊞ 全景</button>
+            </div>
+          </header>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="canvas-flip" class="stage-canvas"></canvas>
+            <div class="stage-hud stage-hud--top-right" id="flip-hud">DISCS 640 · MODE CLOCK</div>
+          </div>
+
+          <footer class="stage-dock">
+            <div class="dock-group" role="group" aria-label="翻牌墙展演模式">
+              <button type="button" class="dock-cell is-active" data-flip-mode="clock">实时翻牌钟</button>
+              <button type="button" class="dock-cell" data-flip-mode="ripple">触控涟漪</button>
+              <button type="button" class="dock-cell" data-flip-mode="wave">机械浪潮</button>
+              <button type="button" class="dock-cell" data-flip-mode="draw">自由涂鸦</button>
+            </div>
+            <div class="dock-group dock-group--right">
+              <button type="button" class="dock-cell" id="btn-flip-sound">机械微声：关</button>
+              <button type="button" class="dock-cell" id="btn-flip-sweep">全屏扫翻</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           幕 05 · 孔版暖白 · Risograph 丝网叠印台 (RISO PRINT LAB)
+           ================================================================ -->
+      <section
+        class="pillar pillar--05"
+        id="pillar-4"
+        data-index="4"
+        data-slug="riso-print"
+        aria-label="05 孔版丝网叠印台"
+      >
+        <div class="pillar__cover">
+          <div class="cover__top">
+            <span class="cover__num">05</span>
+            <span class="cover__badge">HALFTONE STUDIO</span>
+          </div>
+
+          <div class="cover__visual" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="glyph-svg glyph-riso">
+              <g style="mix-blend-mode: multiply;">
+                <circle cx="88" cy="96" r="56" fill="#0078FF" />
+                <circle cx="132" cy="108" r="56" fill="#FF2E88" />
+                <rect x="64" y="114" width="96" height="72" fill="#FFD400" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="cover__bottom">
+            <h2 class="cover__en">RISO<br />PRINT</h2>
+            <p class="cover__zh">孔版丝网叠印台</p>
+            <p class="cover__summary">手拖青红黄三色半调油墨错位套印，一键导出高清 PNG。</p>
+            <span class="cover__cta">展开装置 ↗</span>
+          </div>
+        </div>
+
+        <button type="button" class="pillar__spine" data-open="4" aria-label="切换到 05 孔版丝网叠印台">
+          <span class="spine__num">05</span>
+          <span class="spine__label">RISO PRINT · 孔版叠印</span>
+          <span class="spine__dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="pillar__stage" aria-hidden="true">
+          <header class="stage-bar">
+            <div class="stage-bar__left">
+              <span class="stage-bar__code">05 / RISO PRINT LAB</span>
+              <span class="stage-bar__title">孔版丝网叠印台</span>
+            </div>
+            <p class="stage-bar__hint">在下方选中色版后直接在画布按住拖拽错位套印 · 体验真实油墨叠色</p>
+            <div class="stage-bar__right">
+              <button type="button" class="swiss-btn swiss-btn--close" data-action="overview">⊞ 全景</button>
+            </div>
+          </header>
+
+          <div class="stage-canvas-wrap">
+            <canvas id="canvas-riso" class="stage-canvas"></canvas>
+            <div class="stage-hud stage-hud--top-right" id="riso-hud">C 0,0 · M +16,-10 · Y -12,+14</div>
+          </div>
+
+          <footer class="stage-dock">
+            <div class="dock-group" role="group" aria-label="选择要拖拽的油墨色版">
+              <button type="button" class="dock-cell dock-cell--cyan is-active" data-riso-plate="cyan">● 钴青版 C</button>
+              <button type="button" class="dock-cell dock-cell--magenta" data-riso-plate="magenta">● 品红版 M</button>
+              <button type="button" class="dock-cell dock-cell--yellow" data-riso-plate="yellow">● 明黄版 Y</button>
+            </div>
+            <div class="dock-group" role="group" aria-label="选择原创版画母版">
+              <button type="button" class="dock-cell is-active" data-riso-edition="0">构图 I · 日蚀</button>
+              <button type="button" class="dock-cell" data-riso-edition="1">构图 II · 阶梯</button>
+              <button type="button" class="dock-cell" data-riso-edition="2">构图 III · 瞳环</button>
+            </div>
+            <div class="dock-group dock-group--right">
+              <button type="button" class="dock-cell" id="btn-riso-misalign">随机错版</button>
+              <button type="button" class="dock-cell" id="btn-riso-reset">精准套准</button>
+              <button type="button" class="dock-cell dock-cell--solid" id="btn-riso-export">导出高清 PNG ↓</button>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 模块化五幕物理与平面视觉引擎 -->
+  <script src="./js/elastic-grid.js"></script>
+  <script src="./js/kinetic-type.js"></script>
+  <script src="./js/moire-optics.js"></script>
+  <script src="./js/flip-dot.js"></script>
+  <script src="./js/riso-print.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
