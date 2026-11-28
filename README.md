@@ -12,6 +12,7 @@
 | `02` | **PIXEL ATELIER · 像素工坊** | 现代治愈像素风 · 暖阳/午夜/掌机三卡带换肤、可玩微缩天台、16×16 像素画板精灵联动、Hi-Bit 三联画廊 JRPG 展签、Web Audio 8-bit 音乐盒 | [`pixel-atelier/`](./pixel-atelier/) | https://pixel-atelier-2026.netlify.app |
 | `03` | **LUMA · 光境空间** | Apple 液态空间风 · 深空黑×陶瓷白交替、实时液态虹彩球、1:1 滚动逐字点亮、visionOS 3D 空间拆解、四幕丝滑光幕剧场与物理弹簧微交互 | [`luma-space/`](./luma-space/) | https://luma-space-2026.netlify.app |
 | `04` | **墨韵 · MÒYÙN** | 当代新中式水墨风 · 生宣素昼/松烟夜墨双境、挥毫水墨画布、四季视差长卷、朱砂篆刻落印与 PNG 导出、动态竹骨折扇与五声古琴丝弦 | [`moyun-ink/`](./moyun-ink/) | https://moyun-ink-2026.netlify.app |
+| `05` | **星穹 · ASTRA** | 当代天文台星图风 · 深空观星台/古典星象图双境、亲手连星成座、时间可逆黄铜星盘、真实日期月相仪与牛顿引力双星弹弓沙盒 | [`astra-cosmos/`](./astra-cosmos/) | https://astra-cosmos-2026.netlify.app |
 
 ---
 
@@ -26,7 +27,8 @@ front-end-website/
 ├── sola-showcase/      # 网站 01：SOLA · 素境
 ├── pixel-atelier/      # 网站 02：PIXEL ATELIER · 像素工坊
 ├── luma-space/         # 网站 03：LUMA · 光境空间
-└── moyun-ink/          # 网站 04：墨韵 · MÒYÙN
+├── moyun-ink/          # 网站 04：墨韵 · MÒYÙN
+└── astra-cosmos/       # 网站 05：星穹 · ASTRA
 ```
 
 ---
@@ -45,6 +47,7 @@ node server.mjs
 - PIXEL ATELIER · 像素工坊：http://127.0.0.1:4175/pixel-atelier/
 - LUMA · 光境空间：http://127.0.0.1:4175/luma-space/
 - 墨韵 · MÒYÙN：http://127.0.0.1:4175/moyun-ink/
+- 星穹 · ASTRA：http://127.0.0.1:4175/astra-cosmos/
 
 ---
 
