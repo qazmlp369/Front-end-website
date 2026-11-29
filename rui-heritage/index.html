@@ -6,7 +6,7 @@
   <title>瑞象 · RÙI — 国漫东方美学数字影院</title>
   <meta
     name="description"
-    content="瑞象 RÙI：致敬《雄狮少年》《大鱼海棠》《长安三万里》的 2D 唯美国漫电影互动影院，融合高桩醒狮、同机位瞬息四川川剧变脸、红棠游鲤、敦煌飞天与长安上元灯海。"
+    content="瑞象 RÙI：致敬《雄狮少年》《大鱼海棠》《长安三万里》的 2D 唯美国漫电影互动影院，具备长按蓄力破晓击鼓、按住拖拽实时水袖揭面川剧变脸、指尖引影双灵鲤、凌空手绘敦煌长绫与真实升空礼花倒影。"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,17 +19,27 @@
 </head>
 <body>
   <div class="film-app" id="film-app" data-act="0">
+    <!-- 东方磁吸流体自定义光标（随幕动态提示互动手势） -->
+    <div class="aura-cursor" id="aura-cursor" aria-hidden="true">
+      <div class="aura-cursor__ring" id="cursor-ring">
+        <span class="aura-cursor__label" id="cursor-label">长按蓄鼓</span>
+      </div>
+      <div class="aura-cursor__dot" id="cursor-dot"></div>
+    </div>
+
     <!-- 全屏 16:9 唯美国漫电影银幕层 -->
     <div class="screen-stage" id="screen-stage">
       <div class="camera-rig" id="camera-rig">
         <!-- 壹 · 雄狮逐日 -->
         <img src="./assets/images/act1-lion.jpg" alt="雄狮逐日 · 高桩醒狮国漫原画" class="film-still is-active" data-still="0" />
 
-        <!-- 贰 · 蜀韵变脸（三张同机位精绘脸谱无痕叠加，挥扇瞬间直接换脸！） -->
+        <!-- 贰 · 蜀韵变脸（三张同机位精绘脸谱 + 支持按住拖拽 clip-path 实时水袖揭面！） -->
         <div class="opera-stack film-still" data-still="1" id="opera-stack">
-          <img src="./assets/images/act2-opera-red.jpg" alt="蜀韵变脸 · 朱砂忠义红脸谱" class="opera-face is-shown" data-face="0" />
+          <img src="./assets/images/act2-opera-red.jpg" alt="蜀韵变脸 · 朱砂忠义红脸谱" class="opera-face is-base" data-face="0" />
           <img src="./assets/images/act2-opera-blue.jpg" alt="蜀韵变脸 · 沧澜青蓝秘纹脸谱" class="opera-face" data-face="1" />
           <img src="./assets/images/act2-opera-white.jpg" alt="蜀韵变脸 · 霜白赤金戏韵脸谱" class="opera-face" data-face="2" />
+          <!-- 拖拽揭面时跟随指尖的炽烈流金折扇刀锋线 -->
+          <div class="reveal-blade" id="reveal-blade" aria-hidden="true"></div>
         </div>
 
         <!-- 叁 · 红棠游鲤 -->
@@ -42,16 +52,19 @@
         <img src="./assets/images/act5-lantern.jpg" alt="长安上元 · 盛唐古桥孔明灯海" class="film-still" data-still="4" />
       </div>
 
-      <!-- 克制的电影级左侧/底侧暮岚护字渐变（完整保留画幅明丽色彩） -->
+      <!-- 电影级克制水墨暮岚护字层 -->
       <div class="film-veil" aria-hidden="true"></div>
 
-      <!-- 国漫风炽烈朱红水袖流金挥扇扫幕层（幕 02 变脸瞬间掠过） -->
+      <!-- 电影级瞬时环境光闪（击鼓破晓 / 烟火绽放时微妙照亮全幕） -->
+      <div class="cinema-flash" id="cinema-flash" aria-hidden="true"></div>
+
+      <!-- 国漫风炽烈朱红水袖流金挥扇扫幕层 -->
       <div class="sleeve-sweep" id="sleeve-sweep" aria-hidden="true"></div>
 
-      <!-- 60fps 电影级粒子光影交互画布 -->
+      <!-- 60fps 高阶物理电影交互画布 -->
       <canvas id="fx-canvas" class="fx-canvas"></canvas>
 
-      <!-- 幕 01 雄狮点睛专属：右上垂落竖排国漫电影吉言红笺 -->
+      <!-- 幕 01 雄狮点睛专属：右上垂落竖排电影吉言红笺 -->
       <aside class="poem-scroll" id="poem-scroll" aria-live="polite">
         <span class="poem-scroll__cord" aria-hidden="true"></span>
         <div class="poem-scroll__card">
@@ -82,7 +95,7 @@
         <span class="studio-chop" aria-hidden="true">瑞</span>
         <span class="studio-en">RÙI</span>
         <span class="studio-divider" aria-hidden="true"></span>
-        <span class="studio-zh">国漫东方画卷</span>
+        <span class="studio-zh">国漫东方画卷 · 滚轮可翻幕</span>
       </div>
 
       <div class="header-tools">
@@ -97,7 +110,7 @@
       </div>
     </header>
 
-    <!-- 左侧电影海报式竖排片名题跋 + 诗意台词字幕 + 克制触发印钮 -->
+    <!-- 左侧电影海报式竖排片名题跋 + 诗意台词字幕 + 极简高阶交互指引 -->
     <section class="film-poster-ui" id="film-poster-ui" aria-live="polite">
       <div class="title-lockup">
         <div class="title-meta-col">
@@ -112,18 +125,17 @@
         <div class="subtitle-en" id="subtitle-en">CHAPTER I · THE LION DANCE</div>
         <p class="subtitle-line" id="subtitle-line">落日熔金上高桩，红绸翻涌少年志。</p>
 
-        <!-- 五幕精简微交互触点 -->
         <div class="scene-actions">
-          <!-- 壹 · 雄狮逐日 -->
+          <!-- 壹 · 雄狮逐日：长按聚气破晓击鼓 -->
           <div class="scene-bar is-active" data-bar="0">
             <button type="button" class="cinnabar-btn" id="btn-lion-awaken">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>击鼓 · 点睛</span>
+              <span>长按蓄鼓 · 破晓</span>
             </button>
-            <span class="scene-hint">轻击画幅释放金霞花瓣与吉言题跋</span>
+            <span class="scene-hint">在画幅上长按聚气，松手爆发破晓霞光与镜头冲击</span>
           </div>
 
-          <!-- 贰 · 蜀韵变脸（真正同机位三面瞬息变脸！） -->
+          <!-- 贰 · 蜀韵变脸：亲手按住拖拽水袖实时揭面 -->
           <div class="scene-bar" data-bar="1">
             <button type="button" class="cinnabar-btn" id="btn-opera-flip">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
@@ -134,28 +146,28 @@
               <button type="button" class="face-dot" data-pick-face="1">沧澜</button>
               <button type="button" class="face-dot" data-pick-face="2">霜白</button>
             </div>
-            <span class="scene-hint">点击或快速横扫画面瞬息换面</span>
+            <span class="scene-hint">按住画面左右拖拽亲手「揭面」，滑过中线瞬息成变</span>
           </div>
 
-          <!-- 叁 · 红棠游鲤 -->
+          <!-- 叁 · 红棠游鲤：抚水引影双灵鲤太极环游 -->
           <div class="scene-bar" data-bar="2">
             <button type="button" class="cinnabar-btn" id="btn-koi-wave">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>落棠 · 惊波</span>
+              <span>唤鲤 · 太极阵</span>
             </button>
-            <span class="scene-hint">划过镜水泛起碧金涟漪与红棠花瓣</span>
+            <span class="scene-hint">轻抚或按住水面，双尾发光灵鲤将循指尖绕行成阵</span>
           </div>
 
-          <!-- 肆 · 飞天流霞 -->
+          <!-- 肆 · 飞天流霞：按住画布亲手凌空织绫 -->
           <div class="scene-bar" data-bar="3">
             <button type="button" class="cinnabar-btn" id="btn-feitian-flow">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>流霞 · 舞绫</span>
+              <span>织绫 · 满壁风</span>
             </button>
-            <span class="scene-hint">挥动指针牵引盛唐飞天彩绸流光</span>
+            <span class="scene-hint">按住画面凌空挥笔，亲手编织乘风飘飞的敦煌彩绸</span>
           </div>
 
-          <!-- 伍 · 长安上元 -->
+          <!-- 伍 · 长安上元：真实升空礼花倒影 + 题愿放灯 -->
           <div class="scene-bar" data-bar="4">
             <div class="wish-bar">
               <input
@@ -172,7 +184,7 @@
                 <span class="cinnabar-btn__dot" aria-hidden="true"></span>
                 <span>放飞天灯</span>
               </button>
-              <button type="button" class="minor-btn" id="btn-firework">燃烟火</button>
+              <button type="button" class="minor-btn" id="btn-firework">升空大礼花</button>
             </div>
           </div>
         </div>

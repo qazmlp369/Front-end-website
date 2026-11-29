@@ -1,7 +1,6 @@
 /* ==========================================================================
-   瑞象 · RÙI V4 — 国漫电影大银幕美学官网
-   对标《雄狮少年》《大鱼海棠》《长安三万里》《白蛇：缘起》
-   竖排电影片名题跋 × 宽银幕诗意字幕 × 同机位真·川剧变脸 × 红釉双开宫门
+   瑞象 · RÙI V4.5 — 国漫电影大银幕高阶交互美学
+   东方磁吸流体光标 × 镜头推进震颤 × 实时拖拽揭面变脸 × 红釉双开宫门
    ========================================================================== */
 
 :root {
@@ -11,7 +10,7 @@
   --gold-bright: #FFF3CC;
   --gold-line: rgba(236, 199, 118, 0.28);
   --ivory: #FDF8EE;
-  --ivory-soft: rgba(253, 248, 238, 0.84);
+  --ivory-soft: rgba(253, 248, 238, 0.86);
   --ivory-muted: rgba(253, 248, 238, 0.56);
 
   --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
@@ -50,7 +49,105 @@ button {
 }
 
 /* ==========================================================================
-   100vh 国漫宽银幕主舞台
+   东方磁吸流体自定义光标（桌面端启用，悬停按钮磁吸缩放、按住聚气发光）
+   ========================================================================== */
+@media (pointer: fine) {
+  .film-app,
+  .film-app .fx-canvas {
+    cursor: none;
+  }
+}
+
+.aura-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.aura-cursor.is-visible {
+  opacity: 1;
+}
+
+.aura-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold);
+  will-change: transform;
+}
+
+.aura-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 243, 204, 0.62);
+  background: radial-gradient(circle, rgba(236, 199, 118, 0.08), transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 240ms var(--ease-film),
+    height 240ms var(--ease-film),
+    margin 240ms var(--ease-film),
+    border-color 200ms ease,
+    background-color 200ms ease;
+  will-change: transform;
+}
+
+.aura-cursor__label {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  opacity: 0.92;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  transition: opacity 160ms ease;
+}
+
+/* 悬停可交互控件时：外环优雅收紧变亮，隐藏手势标签 */
+.aura-cursor.is-hover-ui .aura-cursor__ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-color: var(--gold-bright);
+  background: rgba(201, 50, 43, 0.25);
+}
+
+.aura-cursor.is-hover-ui .aura-cursor__label {
+  opacity: 0;
+}
+
+/* 按住画布蓄力/拖拽/织绫时：金环扩张发光 */
+.aura-cursor.is-pressing .aura-cursor__ring {
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-color: #FFF6D6;
+  border-width: 1.5px;
+  background: radial-gradient(circle, rgba(236, 199, 118, 0.22), transparent 68%);
+  box-shadow: 0 0 26px rgba(236, 199, 118, 0.45);
+}
+
+@media (pointer: coarse) {
+  .aura-cursor {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   100vh 国漫宽银幕主舞台 + 真实电影运镜层
    ========================================================================== */
 .film-app {
   position: relative;
@@ -69,10 +166,11 @@ button {
 
 .camera-rig {
   position: absolute;
-  inset: -2.8%;
-  width: 105.6%;
-  height: 105.6%;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
   will-change: transform;
+  transform-origin: center center;
 }
 
 .film-still {
@@ -93,7 +191,7 @@ button {
   transform: scale(1);
 }
 
-/* 幕 02 同机位三面川剧变脸堆叠容器（零跳变瞬间切谱） */
+/* 幕 02 同机位三面川剧变脸：支持 clip-path 亲手实时水袖揭面！ */
 .opera-stack {
   overflow: hidden;
 }
@@ -106,14 +204,49 @@ button {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 90ms linear;
+  z-index: 1;
+  clip-path: none;
 }
 
-.opera-face.is-shown {
+.opera-face.is-base {
+  opacity: 1;
+  z-index: 2;
+}
+
+.opera-face.is-incoming {
+  opacity: 1;
+  z-index: 4;
+}
+
+/* 拖拽揭面时跟随指尖的炽烈流金折扇刀锋光带 */
+.reveal-blade {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  width: 120px;
+  margin-left: -60px;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  transform: skewX(-9deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 50, 43, 0.78) 38%,
+    #FFF7D6 50%,
+    rgba(236, 199, 118, 0.85) 60%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  transition: opacity 140ms ease;
+}
+
+.reveal-blade.is-active {
   opacity: 1;
 }
 
-/* 极克制的电影水墨暮岚护字渐变（只轻护左下与极底，绝不压黑整幅彩漫！） */
+/* 克制水墨暮岚护字层 */
 .film-veil {
   position: absolute;
   inset: 0;
@@ -125,7 +258,19 @@ button {
   z-index: 2;
 }
 
-/* 幕 02 炽烈国漫水袖流金挥扇扫幕层 */
+/* 电影瞬时环境金光闪耀层（蓄力破晓 / 烟火绽放时同步提亮氛围） */
+.cinema-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(255, 232, 162, 0.55), rgba(201, 50, 43, 0.16) 52%, transparent 78%);
+  mix-blend-mode: screen;
+  transition: opacity 280ms ease;
+}
+
+/* 一键拂袖水袖流金扫幕 */
 .sleeve-sweep {
   position: absolute;
   inset: 0;
@@ -144,7 +289,7 @@ button {
 }
 
 .sleeve-sweep.is-sweeping {
-  animation: cinemaSleeveSweep 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cinemaSleeveSweep 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cinemaSleeveSweep {
@@ -160,7 +305,6 @@ button {
   height: 100%;
   display: block;
   z-index: 5;
-  cursor: pointer;
   touch-action: none;
 }
 
@@ -225,7 +369,7 @@ button {
 }
 
 /* ==========================================================================
-   保留王牌：故宫红釉暖金双开宫门流金转场
+   故宫红釉暖金双开宫门流金转场
    ========================================================================== */
 .palace-doors {
   position: absolute;
@@ -251,7 +395,7 @@ button {
     linear-gradient(180deg, #9F2022 0%, #741418 54%, #4D0B0F 100%);
   display: flex;
   align-items: center;
-  transition: transform 450ms var(--ease-door);
+  transition: transform 440ms var(--ease-door);
   will-change: transform;
 }
 
@@ -349,7 +493,7 @@ button {
 }
 
 /* ==========================================================================
-   顶部极简国漫电影厂牌栏
+   顶部极简电影厂牌与左侧海报排印
    ========================================================================== */
 .cinema-header {
   position: absolute;
@@ -370,9 +514,7 @@ button {
   pointer-events: auto;
 }
 
-.studio-mark {
-  gap: 11px;
-}
+.studio-mark { gap: 11px; }
 
 .studio-chop {
   width: 28px;
@@ -405,15 +547,12 @@ button {
 
 .studio-zh {
   font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   color: var(--ivory-soft);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-.header-tools {
-  gap: 20px;
-}
+.header-tools { gap: 20px; }
 
 .silk-toggle {
   display: inline-flex;
@@ -427,9 +566,7 @@ button {
 }
 
 .silk-toggle:hover,
-.silk-toggle.is-on {
-  color: var(--gold-bright);
-}
+.silk-toggle.is-on { color: var(--gold-bright); }
 
 .silk-toggle__dot {
   width: 7px;
@@ -444,10 +581,7 @@ button {
   box-shadow: 0 0 10px var(--gold);
 }
 
-.chapter-arrows {
-  display: inline-flex;
-  gap: 8px;
-}
+.chapter-arrows { display: inline-flex; gap: 8px; }
 
 .arrow-circle {
   width: 34px;
@@ -470,9 +604,6 @@ button {
   transform: scale(1.06);
 }
 
-/* ==========================================================================
-   左侧：纯正国漫电影海报式「竖排片名题跋 + 横排宽幕台词字幕」
-   ========================================================================== */
 .film-poster-ui {
   position: absolute;
   left: 52px;
@@ -485,12 +616,7 @@ button {
   pointer-events: none;
 }
 
-/* 竖排大气电影片名组合 */
-.title-lockup {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
+.title-lockup { display: flex; align-items: flex-start; gap: 14px; }
 
 .title-meta-col {
   display: flex;
@@ -503,7 +629,6 @@ button {
 .chapter-tag {
   writing-mode: vertical-rl;
   font-size: 12.5px;
-  font-weight: 400;
   letter-spacing: 0.28em;
   color: var(--gold-bright);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
@@ -543,12 +668,11 @@ button {
   background: linear-gradient(180deg, var(--gold-bright), rgba(236, 199, 118, 0));
 }
 
-/* 下方宽银幕电影诗意字幕与克制触点 */
 .subtitle-block {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 520px;
+  max-width: 560px;
 }
 
 .subtitle-en {
@@ -562,7 +686,6 @@ button {
 
 .subtitle-line {
   font-size: 15.5px;
-  font-weight: 400;
   letter-spacing: 0.16em;
   line-height: 1.75;
   color: var(--ivory);
@@ -570,9 +693,7 @@ button {
   margin-bottom: 6px;
 }
 
-.scene-actions {
-  pointer-events: auto;
-}
+.scene-actions { pointer-events: auto; }
 
 .scene-bar {
   display: none;
@@ -581,11 +702,8 @@ button {
   gap: 14px;
 }
 
-.scene-bar.is-active {
-  display: inline-flex;
-}
+.scene-bar.is-active { display: inline-flex; }
 
-/* 朱砂鎏金国漫电影触发印钮 */
 .cinnabar-btn {
   display: inline-flex;
   align-items: center;
@@ -596,9 +714,9 @@ button {
   color: var(--gold-bright);
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-  transition: transform 240ms var(--ease-film), background-color 220ms ease, box-shadow 220ms ease;
+  transition: transform 220ms var(--ease-film), box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .cinnabar-btn:hover {
@@ -607,9 +725,7 @@ button {
   border-color: var(--gold-bright);
 }
 
-.cinnabar-btn:active {
-  transform: scale(0.97);
-}
+.cinnabar-btn:active { transform: scale(0.96); }
 
 .cinnabar-btn__dot {
   width: 7px;
@@ -623,15 +739,14 @@ button {
   font-size: 12.5px;
   letter-spacing: 0.12em;
   color: var(--ivory-soft);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
-/* 幕 02 川剧三面直选微签 */
 .face-dots {
   display: inline-flex;
   align-items: center;
   border: 1px solid rgba(255, 243, 204, 0.34);
-  background: rgba(18, 12, 16, 0.46);
+  background: rgba(18, 12, 16, 0.5);
   backdrop-filter: blur(8px);
 }
 
@@ -644,26 +759,15 @@ button {
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-.face-dot:last-child {
-  border-right: none;
-}
-
-.face-dot:hover {
-  color: var(--gold-bright);
-}
-
+.face-dot:last-child { border-right: none; }
+.face-dot:hover { color: var(--gold-bright); }
 .face-dot.is-active {
-  background: rgba(236, 199, 118, 0.25);
+  background: rgba(236, 199, 118, 0.28);
   color: var(--gold-bright);
   font-weight: 600;
 }
 
-/* 幕 05 上元题愿 */
-.wish-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
+.wish-bar { display: inline-flex; align-items: center; gap: 14px; }
 
 .wish-underline {
   width: 112px;
@@ -677,14 +781,12 @@ button {
   user-select: text;
 }
 
-.wish-underline:focus {
-  border-bottom-color: var(--gold-bright);
-}
+.wish-underline:focus { border-bottom-color: var(--gold-bright); }
 
 .minor-btn {
   padding: 8px 14px;
   border: 1px solid rgba(255, 243, 204, 0.42);
-  background: rgba(18, 12, 16, 0.36);
+  background: rgba(18, 12, 16, 0.38);
   backdrop-filter: blur(8px);
   font-size: 13px;
   letter-spacing: 0.16em;
@@ -698,7 +800,7 @@ button {
 }
 
 /* ==========================================================================
-   底部极简：国漫电影五幕朱砂细轴片单轨 (.scroll-rail)
+   底部极简：国漫电影五幕朱砂细轴片单轨
    ========================================================================== */
 .scroll-rail {
   position: absolute;
@@ -738,13 +840,8 @@ button {
   transition: color 240ms ease;
 }
 
-.rail-btn:hover {
-  color: var(--ivory-soft);
-}
-
-.rail-btn.is-active {
-  color: var(--gold-bright);
-}
+.rail-btn:hover { color: var(--ivory-soft); }
+.rail-btn.is-active { color: var(--gold-bright); }
 
 .rail-btn__num {
   width: 22px;
@@ -772,50 +869,13 @@ button {
   letter-spacing: 0.2em;
 }
 
-/* ==========================================================================
-   响应式适配
-   ========================================================================== */
 @media (max-width: 820px) {
-  .cinema-header {
-    top: 20px;
-    left: 22px;
-    right: 22px;
-  }
-
-  .studio-divider,
-  .studio-zh {
-    display: none;
-  }
-
-  .film-poster-ui {
-    left: 24px;
-    right: 24px;
-    bottom: 92px;
-    gap: 16px;
-  }
-
-  .vertical-title {
-    writing-mode: horizontal-tb;
-    font-size: 2.2rem;
-  }
-
-  .title-meta-col,
-  .title-rule {
-    display: none;
-  }
-
-  .scroll-rail {
-    left: 22px;
-    right: 22px;
-    bottom: 20px;
-  }
-
-  .rail-btn__name {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-  }
-
-  .rail-btn__num {
-    display: none;
-  }
+  .cinema-header { top: 20px; left: 22px; right: 22px; }
+  .studio-divider, .studio-zh { display: none; }
+  .film-poster-ui { left: 24px; right: 24px; bottom: 92px; gap: 16px; }
+  .vertical-title { writing-mode: horizontal-tb; font-size: 2.2rem; }
+  .title-meta-col, .title-rule { display: none; }
+  .scroll-rail { left: 22px; right: 22px; bottom: 20px; }
+  .rail-btn__name { font-size: 12px; letter-spacing: 0.06em; }
+  .rail-btn__num { display: none; }
 }
