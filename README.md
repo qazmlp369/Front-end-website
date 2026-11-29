@@ -13,7 +13,7 @@
 | `03` | **LUMA · 光境空间** | Apple 液态空间风 · 深空黑×陶瓷白交替、实时液态虹彩球、1:1 滚动逐字点亮、visionOS 3D 空间拆解、四幕丝滑光幕剧场与物理弹簧微交互 | [`luma-space/`](./luma-space/) | https://luma-space-2026.netlify.app |
 | `04` | **墨韵 · MÒYÙN** | 当代新中式水墨风 · 生宣素昼/松烟夜墨双境、挥毫水墨画布、四季视差长卷、朱砂篆刻落印与 PNG 导出、动态竹骨折扇与五声古琴丝弦 | [`moyun-ink/`](./moyun-ink/) | https://moyun-ink-2026.netlify.app |
 | `05` | **KINETA · 动形展馆** | 新瑞士国际主义动态平面风 · 100vh 五幕撞色手风琴推拉转场、弹性张力网格、可自定义动力学排印、欧普莫尔干涉仪、3D 机械翻牌矩阵墙与可导出 PNG 的 Risograph 三色孔版叠印台 | [`kineta-studio/`](./kineta-studio/) | https://kineta-studio-2026.netlify.app |
-| `06` | **瑞象 · RÙI** | 顶奢电影级东方非遗影展 · 朱漆双开宫门流金转场、宋刻细宋体极简单轨排版、南派高定醒狮点睛、黑漆螺钿锦鲤、敦煌飞天长绫、故宫点翠凤冠与盛唐上元放灯 | [`rui-heritage/`](./rui-heritage/) | https://rui-heritage-2026.netlify.app |
+| `06` | **瑞象 · RÙI** | 2D 唯美国漫电影互动影院 · 故宫红釉双开宫门转场、竖排片名题跋与电影字幕、高桩雄狮逐日、同机位三面四川川剧瞬息变脸、红棠游鲤、敦煌飞天流霞与长安上元灯海 | [`rui-heritage/`](./rui-heritage/) | https://rui-heritage-2026.netlify.app |
 
 ---
 

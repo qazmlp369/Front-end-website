@@ -3,75 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>瑞象 · RÙI — 东方非遗高定数字影展</title>
+  <title>瑞象 · RÙI — 国漫东方美学数字影院</title>
   <meta
     name="description"
-    content="瑞象 RÙI：以故宫大漆鎏金美学与电影级光影呈现五幕东方非遗艺术——南派醒狮献瑞、黑漆螺钿锦鲤、敦煌飞天长绫、故宫点翠凤冠与盛唐上元灯海。"
+    content="瑞象 RÙI：致敬《雄狮少年》《大鱼海棠》《长安三万里》的 2D 唯美国漫电影互动影院，融合高桩醒狮、同机位瞬息四川川剧变脸、红棠游鲤、敦煌飞天与长安上元灯海。"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <div class="cinema-app" id="cinema-app" data-act="0" data-tone="crimson">
-    <!-- 极细 1px 鎏金画廊内框 -->
-    <div class="hairline-frame" aria-hidden="true"></div>
+  <div class="film-app" id="film-app" data-act="0">
+    <!-- 全屏 16:9 唯美国漫电影银幕层 -->
+    <div class="screen-stage" id="screen-stage">
+      <div class="camera-rig" id="camera-rig">
+        <!-- 壹 · 雄狮逐日 -->
+        <img src="./assets/images/act1-lion.jpg" alt="雄狮逐日 · 高桩醒狮国漫原画" class="film-still is-active" data-still="0" />
 
-    <!-- 全屏电影级高定国风艺术画幅层（含 3D 视差漂移） -->
-    <div class="visual-stage" id="visual-stage">
-      <div class="visual-layer" id="visual-layer">
-        <img
-          src="./assets/images/act1-lion.jpg"
-          alt="醒狮献瑞 · 高定南派大醒狮"
-          class="scene-image is-active"
-          data-scene-img="0"
-        />
-        <img
-          src="./assets/images/act2-koi.jpg"
-          alt="螺钿锦鲤 · 黑漆荷塘游鲤"
-          class="scene-image"
-          data-scene-img="1"
-        />
-        <img
-          src="./assets/images/act3-dunhuang.jpg"
-          alt="敦煌飞天 · 盛唐矿彩长绫"
-          class="scene-image"
-          data-scene-img="2"
-        />
-        <img
-          src="./assets/images/act4-crown.jpg"
-          alt="点翠凤冠 · 故宫珍宝掐丝"
-          class="scene-image"
-          data-scene-img="3"
-        />
-        <img
-          src="./assets/images/act5-lantern.jpg"
-          alt="上元灯海 · 盛唐孔明灯夜"
-          class="scene-image"
-          data-scene-img="4"
-        />
+        <!-- 贰 · 蜀韵变脸（三张同机位精绘脸谱无痕叠加，挥扇瞬间直接换脸！） -->
+        <div class="opera-stack film-still" data-still="1" id="opera-stack">
+          <img src="./assets/images/act2-opera-red.jpg" alt="蜀韵变脸 · 朱砂忠义红脸谱" class="opera-face is-shown" data-face="0" />
+          <img src="./assets/images/act2-opera-blue.jpg" alt="蜀韵变脸 · 沧澜青蓝秘纹脸谱" class="opera-face" data-face="1" />
+          <img src="./assets/images/act2-opera-white.jpg" alt="蜀韵变脸 · 霜白赤金戏韵脸谱" class="opera-face" data-face="2" />
+        </div>
+
+        <!-- 叁 · 红棠游鲤 -->
+        <img src="./assets/images/act3-koi.jpg" alt="红棠游鲤 · 大鱼海棠意境原画" class="film-still" data-still="2" />
+
+        <!-- 肆 · 飞天流霞 -->
+        <img src="./assets/images/act4-feitian.jpg" alt="飞天流霞 · 敦煌仙境国漫原画" class="film-still" data-still="3" />
+
+        <!-- 伍 · 长安上元 -->
+        <img src="./assets/images/act5-lantern.jpg" alt="长安上元 · 盛唐古桥孔明灯海" class="film-still" data-still="4" />
       </div>
 
-      <!-- 电影级柔墨暗角与左下呼吸护字层 -->
-      <div class="cinematic-vignette" aria-hidden="true"></div>
+      <!-- 克制的电影级左侧/底侧暮岚护字渐变（完整保留画幅明丽色彩） -->
+      <div class="film-veil" aria-hidden="true"></div>
 
-      <!-- 60fps 实时光影、粒子、涟漪、飘带、烟火与放灯交互叠加层 -->
+      <!-- 国漫风炽烈朱红水袖流金挥扇扫幕层（幕 02 变脸瞬间掠过） -->
+      <div class="sleeve-sweep" id="sleeve-sweep" aria-hidden="true"></div>
+
+      <!-- 60fps 电影级粒子光影交互画布 -->
       <canvas id="fx-canvas" class="fx-canvas"></canvas>
 
-      <!-- 第 壹 幕 醒狮点睛优雅竖排吉言浮帛 -->
-      <aside class="blessing-silk" id="blessing-silk" aria-live="polite">
-        <span class="blessing-silk__line" aria-hidden="true"></span>
-        <span class="blessing-silk__text" id="blessing-text">瑞气盈门</span>
-        <span class="blessing-silk__seal" aria-hidden="true">瑞</span>
+      <!-- 幕 01 雄狮点睛专属：右上垂落竖排国漫电影吉言红笺 -->
+      <aside class="poem-scroll" id="poem-scroll" aria-live="polite">
+        <span class="poem-scroll__cord" aria-hidden="true"></span>
+        <div class="poem-scroll__card">
+          <span class="poem-scroll__text" id="scroll-text">雄狮破晓</span>
+          <span class="poem-scroll__chop" aria-hidden="true">瑞</span>
+        </div>
       </aside>
     </div>
 
-    <!-- 精修保留：电影级「朱漆双开宫门流金转场」 -->
+    <!-- 保留并精修王牌转场：故宫红釉暖金双开宫门流金转场 -->
     <div class="palace-doors" id="palace-doors" aria-hidden="true">
       <div class="door door--left">
         <div class="door__medallion"><span class="door__ring"></span></div>
@@ -80,128 +70,139 @@
         <div class="door__medallion"><span class="door__ring"></span></div>
       </div>
       <div class="door__seam"></div>
-      <div class="door__intertitle" id="door-intertitle">
-        <span class="door__num" id="door-num">ACT I</span>
-        <span class="door__name" id="door-name">醒狮献瑞</span>
+      <div class="door__intertitle">
+        <span class="door__en" id="door-num">CHAPTER I</span>
+        <span class="door__zh" id="door-name">雄狮逐日</span>
       </div>
     </div>
 
-    <!-- 顶部极简眉栏（零厚重底盒） -->
-    <header class="top-bar">
-      <div class="brand-mark">
-        <span class="brand-seal" aria-hidden="true">瑞</span>
-        <span class="brand-en">RÙI</span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-zh">东方非遗数字影展</span>
+    <!-- 顶部极简电影厂牌与微控 -->
+    <header class="cinema-header">
+      <div class="studio-mark">
+        <span class="studio-chop" aria-hidden="true">瑞</span>
+        <span class="studio-en">RÙI</span>
+        <span class="studio-divider" aria-hidden="true"></span>
+        <span class="studio-zh">国漫东方画卷</span>
       </div>
 
-      <div class="top-actions">
-        <button type="button" class="ghost-btn" id="btn-sound" title="开启或静音国风雅乐">
-          <span class="ghost-btn__dot" aria-hidden="true"></span>
+      <div class="header-tools">
+        <button type="button" class="silk-toggle" id="btn-sound" title="开启或关闭国风鼓点与编钟配乐">
+          <span class="silk-toggle__dot" aria-hidden="true"></span>
           <span id="sound-label">雅乐 · 静</span>
         </button>
-        <div class="arrow-nav" aria-label="上下幕切换">
-          <button type="button" class="arrow-btn" id="btn-prev" aria-label="上一幕">←</button>
-          <button type="button" class="arrow-btn" id="btn-next" aria-label="下一幕">→</button>
+        <div class="chapter-arrows">
+          <button type="button" class="arrow-circle" id="btn-prev" aria-label="上一幕">‹</button>
+          <button type="button" class="arrow-circle" id="btn-next" aria-label="下一幕">›</button>
         </div>
       </div>
     </header>
 
-    <!-- 左下角：顶奢时尚大刊式落款标题与极简微交互触点 -->
-    <section class="editorial-overlay" id="editorial-overlay" aria-live="polite">
-      <div class="editorial__eyebrow" id="ed-eyebrow">ACT I · THE AWAKENING LION</div>
-      <h1 class="editorial__title" id="ed-title">醒狮献瑞</h1>
-      <p class="editorial__poem" id="ed-poem">佛山南派大漆金鳞，朱砂落眉心，一醒天下春。</p>
-
-      <!-- 各幕极简微交互区（每幕仅保留 1~2 个轻盈精致的鎏金触点，彻底杜绝杂乱工具栏） -->
-      <div class="editorial__actions">
-        <!-- 壹 · 醒狮 -->
-        <div class="act-bar is-active" data-bar="0">
-          <button type="button" class="gold-trigger" id="btn-lion-dot">
-            <span class="gold-trigger__ring" aria-hidden="true"></span>
-            <span>点睛 · 启瑞</span>
-          </button>
-          <div class="tone-swatches" role="group" aria-label="切换殿堂光色">
-            <button type="button" class="swatch is-active" data-tone="crimson" title="朱砂赤金光色" aria-label="朱砂赤金"></button>
-            <button type="button" class="swatch" data-tone="amber" title="鎏金古铜光色" aria-label="鎏金古铜"></button>
-            <button type="button" class="swatch" data-tone="jade" title="点翠玄夜光色" aria-label="点翠玄夜"></button>
-          </div>
+    <!-- 左侧电影海报式竖排片名题跋 + 诗意台词字幕 + 克制触发印钮 -->
+    <section class="film-poster-ui" id="film-poster-ui" aria-live="polite">
+      <div class="title-lockup">
+        <div class="title-meta-col">
+          <span class="chapter-tag" id="chapter-tag">第 壹 幕</span>
+          <span class="chapter-chop" id="chapter-chop" aria-hidden="true">狮</span>
         </div>
+        <h1 class="vertical-title" id="vertical-title">雄狮逐日</h1>
+        <div class="title-rule" aria-hidden="true"></div>
+      </div>
 
-        <!-- 贰 · 锦鲤 -->
-        <div class="act-bar" data-bar="1">
-          <button type="button" class="gold-trigger" id="btn-koi-ripple">
-            <span class="gold-trigger__ring" aria-hidden="true"></span>
-            <span>落瓣 · 生波</span>
-          </button>
-          <span class="act-whisper">轻触池水，泛起鎏金螺钿涟漪</span>
-        </div>
+      <div class="subtitle-block">
+        <div class="subtitle-en" id="subtitle-en">CHAPTER I · THE LION DANCE</div>
+        <p class="subtitle-line" id="subtitle-line">落日熔金上高桩，红绸翻涌少年志。</p>
 
-        <!-- 叁 · 敦煌 -->
-        <div class="act-bar" data-bar="2">
-          <button type="button" class="gold-trigger" id="btn-silk-flourish">
-            <span class="gold-trigger__ring" aria-hidden="true"></span>
-            <span>起舞 · 流金</span>
-          </button>
-          <span class="act-whisper">挥动指针，牵引盛唐飞天丝韵</span>
-        </div>
-
-        <!-- 肆 · 凤冠 -->
-        <div class="act-bar" data-bar="3">
-          <button type="button" class="gold-trigger" id="btn-crown-glint">
-            <span class="gold-trigger__ring" aria-hidden="true"></span>
-            <span>赏鉴 · 释光</span>
-          </button>
-          <span class="act-whisper" id="crown-note">花丝镶嵌配天然翠羽，移光可见珠辉流转</span>
-        </div>
-
-        <!-- 伍 · 灯海 -->
-        <div class="act-bar" data-bar="4">
-          <div class="wish-inline">
-            <input
-              type="text"
-              id="wish-input"
-              class="wish-line-input"
-              maxlength="6"
-              value="岁岁平安"
-              placeholder="题写心愿"
-              autocomplete="off"
-              aria-label="在祈愿孔明灯上题字"
-            />
-            <button type="button" class="gold-trigger" id="btn-wish-launch">
-              <span class="gold-trigger__ring" aria-hidden="true"></span>
-              <span>放飞天灯</span>
+        <!-- 五幕精简微交互触点 -->
+        <div class="scene-actions">
+          <!-- 壹 · 雄狮逐日 -->
+          <div class="scene-bar is-active" data-bar="0">
+            <button type="button" class="cinnabar-btn" id="btn-lion-awaken">
+              <span class="cinnabar-btn__dot" aria-hidden="true"></span>
+              <span>击鼓 · 点睛</span>
             </button>
-            <button type="button" class="text-link-btn" id="btn-sky-firework">燃烟火</button>
+            <span class="scene-hint">轻击画幅释放金霞花瓣与吉言题跋</span>
+          </div>
+
+          <!-- 贰 · 蜀韵变脸（真正同机位三面瞬息变脸！） -->
+          <div class="scene-bar" data-bar="1">
+            <button type="button" class="cinnabar-btn" id="btn-opera-flip">
+              <span class="cinnabar-btn__dot" aria-hidden="true"></span>
+              <span>拂袖 · 变脸</span>
+            </button>
+            <div class="face-dots" role="group" aria-label="直选川剧脸谱">
+              <button type="button" class="face-dot is-active" data-pick-face="0">赤红</button>
+              <button type="button" class="face-dot" data-pick-face="1">沧澜</button>
+              <button type="button" class="face-dot" data-pick-face="2">霜白</button>
+            </div>
+            <span class="scene-hint">点击或快速横扫画面瞬息换面</span>
+          </div>
+
+          <!-- 叁 · 红棠游鲤 -->
+          <div class="scene-bar" data-bar="2">
+            <button type="button" class="cinnabar-btn" id="btn-koi-wave">
+              <span class="cinnabar-btn__dot" aria-hidden="true"></span>
+              <span>落棠 · 惊波</span>
+            </button>
+            <span class="scene-hint">划过镜水泛起碧金涟漪与红棠花瓣</span>
+          </div>
+
+          <!-- 肆 · 飞天流霞 -->
+          <div class="scene-bar" data-bar="3">
+            <button type="button" class="cinnabar-btn" id="btn-feitian-flow">
+              <span class="cinnabar-btn__dot" aria-hidden="true"></span>
+              <span>流霞 · 舞绫</span>
+            </button>
+            <span class="scene-hint">挥动指针牵引盛唐飞天彩绸流光</span>
+          </div>
+
+          <!-- 伍 · 长安上元 -->
+          <div class="scene-bar" data-bar="4">
+            <div class="wish-bar">
+              <input
+                type="text"
+                id="wish-input"
+                class="wish-underline"
+                maxlength="6"
+                value="岁岁长安"
+                placeholder="题写心愿"
+                autocomplete="off"
+                aria-label="在天灯上题写心愿"
+              />
+              <button type="button" class="cinnabar-btn" id="btn-wish-sky">
+                <span class="cinnabar-btn__dot" aria-hidden="true"></span>
+                <span>放飞天灯</span>
+              </button>
+              <button type="button" class="minor-btn" id="btn-firework">燃烟火</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 最底部：单行极细金丝剧目轨（彻底告别厚重双层底框） -->
-    <nav class="imperial-rail" id="imperial-rail" aria-label="五幕东方非遗剧目导航">
-      <div class="rail-track">
-        <button type="button" class="rail-item is-active" data-act="0">
-          <span class="rail-item__num">01</span>
-          <span class="rail-item__label">醒狮</span>
+    <!-- 底部极简：国漫电影五幕朱砂细轴片单轨 -->
+    <nav class="scroll-rail" id="scroll-rail" aria-label="五幕国漫电影剧目切换">
+      <div class="rail-inner">
+        <span class="rail-glow" id="rail-glow" aria-hidden="true"></span>
+        <button type="button" class="rail-btn is-active" data-act="0">
+          <span class="rail-btn__num">壹</span>
+          <span class="rail-btn__name">雄狮逐日</span>
         </button>
-        <button type="button" class="rail-item" data-act="1">
-          <span class="rail-item__num">02</span>
-          <span class="rail-item__label">锦鲤</span>
+        <button type="button" class="rail-btn" data-act="1">
+          <span class="rail-btn__num">贰</span>
+          <span class="rail-btn__name">蜀韵变脸</span>
         </button>
-        <button type="button" class="rail-item" data-act="2">
-          <span class="rail-item__num">03</span>
-          <span class="rail-item__label">飞天</span>
+        <button type="button" class="rail-btn" data-act="2">
+          <span class="rail-btn__num">叁</span>
+          <span class="rail-btn__name">红棠游鲤</span>
         </button>
-        <button type="button" class="rail-item" data-act="3">
-          <span class="rail-item__num">04</span>
-          <span class="rail-item__label">凤冠</span>
+        <button type="button" class="rail-btn" data-act="3">
+          <span class="rail-btn__num">肆</span>
+          <span class="rail-btn__name">飞天流霞</span>
         </button>
-        <button type="button" class="rail-item" data-act="4">
-          <span class="rail-item__num">05</span>
-          <span class="rail-item__label">灯海</span>
+        <button type="button" class="rail-btn" data-act="4">
+          <span class="rail-btn__num">伍</span>
+          <span class="rail-btn__name">长安上元</span>
         </button>
-        <span class="rail-indicator" id="rail-indicator" aria-hidden="true"></span>
       </div>
     </nav>
   </div>

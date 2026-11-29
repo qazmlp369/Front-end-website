@@ -1,15 +1,13 @@
 /**
- * 瑞象 · RÙI V2 电影级实时光影与互动叠加引擎
- * 在高定博物馆实拍级国风大片之上叠加克制、丝滑的 60fps 交互特效：
- * - 全局：柔暖聚光灯追踪 + 极细缓飘金箔微尘
- * - 幕 0（醒狮）：点睛赤金爆发粒子、冲击光环与流金余韵
- * - 幕 1（锦鲤）：划水多层鎏金液态涟漪 + 落瓣金花
- * - 幕 2（敦煌）：指针牵引 3 缕轻盈半透明流金与石青柔体丝韵飘带 + 飞天花雨
- * - 幕 3（凤冠）：Cartier 珠宝级十字星芒掠光 + 掐丝金波
- * - 幕 4（灯海）：亲笔题字暖光孔明灯真实升空 + 晚风微拂 + 鎏金垂柳烟火
+ * 瑞象 · RÙI V4 国漫电影大银幕光影与粒子交互引擎
+ * - 幕 0（雄狮逐日）：逆光金尘 + 击鼓点睛爆出绯红花瓣与金霞波纹
+ * - 幕 1（蜀韵变脸）：古戏台浮尘星火 + 拂袖变脸瞬间迸发赤金/沧澜/霜白对应色流光星火
+ * - 幕 2（红棠游鲤）：落水海棠花瓣 + 镜面水波金涟漪
+ * - 幕 3（飞天流霞）：指针牵引 3 缕轻盈国漫敦煌彩绸流光 + 金莲瓣雨
+ * - 幕 4（长安上元）：国漫风竖排题字孔明灯缓缓升入灯海 + 垂柳鎏金烟火
  */
 (function () {
-  class RuiCinemaEffects {
+  class RuiAnimeEffects {
     constructor(canvas) {
       this.canvas = canvas;
       this.ctx = canvas.getContext('2d');
@@ -19,38 +17,35 @@
 
       this.act = 0;
       this.time = 0;
-
-      // 平滑追踪指针（兼顾聚光灯与 3D 视差输出）
       this.pointer = { x: 0, y: 0, tx: 0, ty: 0, inside: false };
 
-      // 通用缓飘细金尘（克制雅致）
-      this.dust = Array.from({ length: 34 }, () => ({
+      this.ambient = Array.from({ length: 30 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: 0.7 + Math.random() * 1.5,
-        vy: -0.00025 - Math.random() * 0.00045,
+        size: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 1.2,
+        speed: 0.018 + Math.random() * 0.028,
         phase: Math.random() * Math.PI * 2,
       }));
 
-      // 通用瞬态粒子：波纹、金箔/烟火粒子、珠宝星芒、敦煌飘带、祈愿孔明灯
+      this.particles = [];
       this.ripples = [];
-      this.sparks = [];
-      this.glints = [];
-      this.wishLanterns = [];
-      this.lastMoveFx = 0;
+      this.lanterns = [];
+      this.lastMoveAt = 0;
 
-      // 敦煌 3 缕轻盈半透明丝绸流光链
+      // 幕 3 飞天流霞半透明国漫长绫
       this.ribbons = [
-        { color: 'rgba(223, 190, 116, 0.32)', edge: 'rgba(251, 240, 206, 0.68)', w: 18, phase: 0, pts: [] },
-        { color: 'rgba(196, 43, 40, 0.28)', edge: 'rgba(255, 224, 168, 0.52)', w: 14, phase: 2.1, pts: [] },
-        { color: 'rgba(31, 154, 138, 0.26)', edge: 'rgba(223, 190, 116, 0.48)', w: 11, phase: 4.2, pts: [] },
+        { color: 'rgba(218, 68, 52, 0.34)', edge: 'rgba(255, 240, 198, 0.78)', w: 16, phase: 0, pts: [] },
+        { color: 'rgba(42, 168, 152, 0.3)', edge: 'rgba(255, 236, 184, 0.7)', w: 13, phase: 2.1, pts: [] },
+        { color: 'rgba(236, 199, 118, 0.34)', edge: 'rgba(255, 248, 224, 0.85)', w: 10, phase: 4.2, pts: [] },
       ];
-      this.resetRibbons(720, 420);
+      this.resetRibbons(760, 420);
     }
 
     resetRibbons(cx, cy) {
       for (const rb of this.ribbons) {
-        rb.pts = Array.from({ length: 34 }, (_, i) => ({ x: cx - i * 8, y: cy }));
+        rb.pts = Array.from({ length: 32 }, (_, i) => ({ x: cx - i * 8, y: cy }));
       }
     }
 
@@ -64,19 +59,18 @@
       this.canvas.height = Math.round(rect.height * this.dpr);
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       if (first) {
-        this.pointer.x = this.pointer.tx = this.width * 0.56;
+        this.pointer.x = this.pointer.tx = this.width * 0.6;
         this.pointer.y = this.pointer.ty = this.height * 0.45;
-        this.resetRibbons(this.width * 0.56, this.height * 0.45);
+        this.resetRibbons(this.width * 0.6, this.height * 0.45);
       }
     }
 
     setAct(idx) {
       this.act = idx;
+      this.particles = [];
       this.ripples = [];
-      this.sparks = [];
-      this.glints = [];
-      if (idx === 2 && this.width) {
-        this.resetRibbons(this.width * 0.56, this.height * 0.45);
+      if (idx === 3 && this.width) {
+        this.resetRibbons(this.width * 0.6, this.height * 0.45);
       }
     }
 
@@ -86,18 +80,9 @@
       this.pointer.inside = true;
 
       const now = performance.now();
-      if (this.act === 1 && now - this.lastMoveFx > 130) {
-        this.lastMoveFx = now;
-        this.ripples.push({ x, y, r: 8, maxR: 96, alpha: 0.52, thin: true });
-      } else if (this.act === 3 && now - this.lastMoveFx > 110) {
-        this.lastMoveFx = now;
-        // 聚光灯扫过凤冠区域时激发 Cartier 珠宝星芒
-        this.glints.push({
-          x: x + (Math.random() - 0.5) * 90,
-          y: y + (Math.random() - 0.5) * 90,
-          size: 8 + Math.random() * 14,
-          life: 1,
-        });
+      if (this.act === 2 && now - this.lastMoveAt > 130) {
+        this.lastMoveAt = now;
+        this.ripples.push({ x, y, r: 8, maxR: 96, alpha: 0.56, thin: true });
       }
     }
 
@@ -105,168 +90,180 @@
       this.pointer.inside = false;
     }
 
-    /** 幕 0：醒狮点睛流金爆发 */
-    burstGold(x = this.width * 0.56, y = this.height * 0.44) {
-      this.ripples.push({ x, y, r: 16, maxR: 260, alpha: 0.85, thin: false });
-      this.ripples.push({ x, y, r: 6, maxR: 180, alpha: 0.65, thin: true });
-      for (let i = 0; i < 42; i++) {
+    /** 幕 0：雄狮逐日击鼓点睛爆发 */
+    burstLionPetals(x = this.width * 0.62, y = this.height * 0.36) {
+      this.ripples.push({ x, y, r: 16, maxR: 250, alpha: 0.85, thin: false });
+      const colors = ['#FFF3CC', '#ECC776', '#FF9AA2', '#E04438'];
+      for (let i = 0; i < 40; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spd = 1.6 + Math.random() * 5.8;
-        this.sparks.push({
+        const spd = 1.8 + Math.random() * 5.8;
+        this.particles.push({
+          kind: i % 2 === 0 ? 'petal' : 'spark',
           x,
           y,
           vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd - 1.2,
-          life: 1,
-          size: 1.8 + Math.random() * 3.2,
-          gravity: 0.055,
-          color: i % 3 === 0 ? '#FBF0CE' : (i % 3 === 1 ? '#DFBE74' : '#E04838'),
+          vy: Math.sin(a) * spd - 1.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.14,
+          size: i % 2 === 0 ? (5 + Math.random() * 5) : (2 + Math.random() * 2.5),
+          gravity: 0.045,
+          life: 1.2 + Math.random() * 0.4,
+          color: colors[i % colors.length],
         });
       }
     }
 
-    /** 幕 1：锦鲤池落瓣生波 */
-    dropLotusRipple(x = this.width * 0.56, y = this.height * 0.46) {
-      this.ripples.push({ x, y, r: 10, maxR: 210, alpha: 0.82, thin: false });
-      this.ripples.push({ x, y, r: 2, maxR: 145, alpha: 0.55, thin: true });
-      for (let i = 0; i < 16; i++) {
+    /** 幕 1：川剧变脸瞬息爆发（按新脸谱主色定制星火色彩！） */
+    burstOperaSparks(faceIdx = 0, x = this.width * 0.63, y = this.height * 0.38) {
+      const palettes = [
+        ['#FFF2C2', '#ECC776', '#E03B2C', '#FF8566'], // 0 赤红忠义
+        ['#E0FCFF', '#62E6DA', '#3A9BFF', '#FFF2C2'], // 1 沧澜青蓝
+        ['#FFFFFF', '#FFF3CC', '#ECC776', '#FF9EA8'], // 2 霜白赤金
+      ];
+      const pal = palettes[faceIdx % palettes.length];
+      this.ripples.push({ x, y, r: 14, maxR: 240, alpha: 0.82, thin: false });
+      for (let i = 0; i < 46; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spd = 0.8 + Math.random() * 2.4;
-        this.sparks.push({
+        const spd = 2.0 + Math.random() * 6.4;
+        this.particles.push({
+          kind: 'trail',
           x,
           y,
+          px: x,
+          py: y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd,
-          life: 1,
-          size: 1.6 + Math.random() * 2.2,
-          gravity: 0.008,
-          color: '#FBF0CE',
+          size: 1.8 + Math.random() * 2.2,
+          gravity: 0.036,
+          life: 1.05 + Math.random() * 0.35,
+          color: pal[i % pal.length],
         });
       }
     }
 
-    /** 幕 2：敦煌飞天旋舞起势 */
-    flourishSilk() {
-      const cx = this.width * 0.56;
-      const cy = this.height * 0.44;
-      for (let i = 0; i < 24; i++) {
-        this.sparks.push({
-          x: cx + (Math.random() - 0.5) * 320,
-          y: cy + (Math.random() - 0.5) * 180,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: 0.4 + Math.random() * 1.1,
-          life: 1,
-          size: 2.5 + Math.random() * 3,
-          gravity: 0.01,
-          color: i % 2 === 0 ? '#FBF0CE' : '#DFBE74',
+    /** 幕 2：红棠游鲤落花惊波 */
+    dropBegoniaRipple(x = this.width * 0.62, y = this.height * 0.56) {
+      this.ripples.push({ x, y, r: 10, maxR: 200, alpha: 0.82, thin: false });
+      this.ripples.push({ x, y, r: 2, maxR: 135, alpha: 0.56, thin: true });
+      for (let i = 0; i < 18; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 0.8 + Math.random() * 2.6;
+        this.particles.push({
+          kind: 'petal',
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 0.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.1,
+          size: 4.5 + Math.random() * 4.5,
+          gravity: 0.015,
+          life: 1.4,
+          color: i % 3 === 0 ? '#FFF3CC' : '#F25C54',
         });
       }
     }
 
-    /** 幕 3：凤冠释光珠宝星芒雨 */
-    burstCrownGlints() {
-      const cx = this.width * 0.57;
-      const cy = this.height * 0.45;
-      this.ripples.push({ x: cx, y: cy, r: 24, maxR: 280, alpha: 0.7, thin: true });
-      for (let i = 0; i < 14; i++) {
-        this.glints.push({
-          x: cx + (Math.random() - 0.5) * 300,
-          y: cy + (Math.random() - 0.5) * 240,
-          size: 12 + Math.random() * 18,
-          life: 1 + Math.random() * 0.35,
+    /** 幕 3：敦煌飞天撒金莲瓣雨 */
+    showerFeitianPetals() {
+      const colors = ['#FFF2C2', '#ECC776', '#F48C72', '#6FD6C2'];
+      for (let i = 0; i < 34; i++) {
+        this.particles.push({
+          kind: i % 3 === 0 ? 'spark' : 'petal',
+          x: this.width * (0.28 + Math.random() * 0.64),
+          y: this.height * (0.06 + Math.random() * 0.34),
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 0.6 + Math.random() * 1.3,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.1,
+          size: 4.5 + Math.random() * 5,
+          gravity: 0.012,
+          life: 1.5,
+          color: colors[i % colors.length],
         });
       }
     }
 
-    /** 幕 4：放飞亲笔题字祈愿孔明灯 */
+    /** 幕 4：放飞题字孔明灯 */
     launchWishLantern(text) {
-      const clean = (text || '').trim() || '岁岁平安';
-      this.wishLanterns.push({
+      const clean = (text || '').trim() || '岁岁长安';
+      this.lanterns.push({
         x: this.width * (0.46 + Math.random() * 0.24),
         y: this.height * 0.84,
-        vy: 0.55 + Math.random() * 0.22,
+        vy: 0.54 + Math.random() * 0.2,
         phase: Math.random() * Math.PI * 2,
         scale: 1.05,
         text: clean,
         alpha: 0,
       });
-      if (this.wishLanterns.length > 8) this.wishLanterns.shift();
+      if (this.lanterns.length > 8) this.lanterns.shift();
     }
 
-    /** 幕 4：夜空细腻鎏金垂柳烟火（带丝滑拖尾光丝与双环绽放） */
-    burstFirework(x = this.width * 0.56, y = this.height * 0.28) {
-      this.ripples.push({ x, y, r: 8, maxR: 150, alpha: 0.6, thin: true });
+    /** 幕 4：长安夜空饱满双环鎏金菊花烟火 */
+    burstFirework(x = this.width * 0.52, y = this.height * 0.26) {
+      this.ripples.push({ x, y, r: 10, maxR: 185, alpha: 0.78, thin: false });
+      this.ripples.push({ x, y, r: 4, maxR: 120, alpha: 0.6, thin: true });
       const rings = [
-        { count: 44, minSpd: 2.6, maxSpd: 5.4, colorA: '#FBF0CE', colorB: '#DFBE74' },
-        { count: 24, minSpd: 1.1, maxSpd: 2.6, colorA: '#FFFFFF', colorB: '#FF9E5E' },
+        { count: 52, spdMin: 3.4, spdMax: 6.2, colors: ['#FFF6D6', '#ECC776', '#FFB068'] },
+        { count: 32, spdMin: 1.5, spdMax: 3.1, colors: ['#FFFFFF', '#FF8E9E', '#FFF3CC'] },
       ];
       for (const ring of rings) {
         for (let i = 0; i < ring.count; i++) {
-          const a = (i / ring.count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
-          const spd = ring.minSpd + Math.random() * (ring.maxSpd - ring.minSpd);
-          this.sparks.push({
+          const a = (i / ring.count) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+          const spd = ring.spdMin + Math.random() * (ring.spdMax - ring.spdMin);
+          this.particles.push({
+            kind: 'trail',
             x,
             y,
             px: x,
             py: y,
             vx: Math.cos(a) * spd,
             vy: Math.sin(a) * spd,
-            life: 1.15 + Math.random() * 0.35,
-            size: 1.6 + Math.random() * 1.8,
-            gravity: 0.042,
-            trail: true,
-            color: i % 2 === 0 ? ring.colorA : ring.colorB,
+            size: 2.0 + Math.random() * 1.8,
+            gravity: 0.026,
+            life: 1.25 + Math.random() * 0.35,
+            color: ring.colors[i % ring.colors.length],
           });
         }
       }
     }
 
-    drawStarGlint(ctx, g) {
-      const s = g.size * Math.sin(Math.min(1, g.life) * Math.PI);
-      if (s < 1) return;
+    drawPetal(ctx, x, y, size, rot, color, alpha) {
       ctx.save();
-      ctx.translate(g.x, g.y);
-      ctx.globalAlpha = Math.min(1, g.life) * 0.92;
-      ctx.fillStyle = '#FBF0CE';
-      ctx.shadowColor = '#DFBE74';
-      ctx.shadowBlur = 14;
-
-      // 纤细高级四芒星
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.moveTo(0, -s);
-      ctx.quadraticCurveTo(s * 0.08, -s * 0.08, s, 0);
-      ctx.quadraticCurveTo(s * 0.08, s * 0.08, 0, s);
-      ctx.quadraticCurveTo(-s * 0.08, s * 0.08, -s, 0);
-      ctx.quadraticCurveTo(-s * 0.08, -s * 0.08, 0, -s);
-      ctx.closePath();
+      ctx.moveTo(0, -size);
+      ctx.bezierCurveTo(size * 0.8, -size * 0.45, size * 0.72, size * 0.65, 0, size);
+      ctx.bezierCurveTo(-size * 0.72, size * 0.65, -size * 0.8, -size * 0.45, 0, -size);
       ctx.fill();
       ctx.restore();
     }
 
-    drawWishLantern(ctx, l) {
-      const lw = 44 * l.scale;
+    drawLantern(ctx, l) {
+      const lw = 46 * l.scale;
       const lh = 72 * l.scale;
-      const sway = Math.sin(this.time * 1.4 + l.phase) * 0.055;
+      const sway = Math.sin(this.time * 1.45 + l.phase) * 0.055;
 
       ctx.save();
       ctx.translate(l.x, l.y);
       ctx.rotate(sway);
       ctx.globalAlpha = Math.min(1, l.alpha);
 
-      // 柔和电影烛光外晕
-      const halo = ctx.createRadialGradient(0, 0, 6, 0, 0, lw * 2.5);
-      halo.addColorStop(0, 'rgba(255, 198, 108, 0.44)');
+      const halo = ctx.createRadialGradient(0, 0, 6, 0, 0, lw * 2.4);
+      halo.addColorStop(0, 'rgba(255, 200, 112, 0.46)');
       halo.addColorStop(1, 'rgba(255, 120, 48, 0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(0, 0, lw * 2.5, 0, Math.PI * 2);
+      ctx.arc(0, 0, lw * 2.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // 孔明灯修长弧形宣纸灯体
       const grad = ctx.createLinearGradient(0, -lh * 0.5, 0, lh * 0.5);
-      grad.addColorStop(0, 'rgba(182, 42, 32, 0.92)');
-      grad.addColorStop(0.58, 'rgba(228, 108, 50, 0.92)');
-      grad.addColorStop(1, 'rgba(255, 240, 188, 0.96)');
+      grad.addColorStop(0, 'rgba(186, 44, 34, 0.94)');
+      grad.addColorStop(0.58, 'rgba(232, 112, 52, 0.94)');
+      grad.addColorStop(1, 'rgba(255, 240, 192, 0.96)');
       ctx.beginPath();
       ctx.moveTo(-lw * 0.42, -lh * 0.5);
       ctx.quadraticCurveTo(0, -lh * 0.6, lw * 0.42, -lh * 0.5);
@@ -276,26 +273,25 @@
       ctx.closePath();
       ctx.fillStyle = grad;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(251, 240, 206, 0.65)';
+      ctx.strokeStyle = 'rgba(255, 243, 204, 0.72)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // 底部暖光烛芯
-      ctx.fillStyle = '#FFFBEA';
+      ctx.fillStyle = '#FFFDF0';
       ctx.beginPath();
       ctx.arc(0, lh * 0.43, lw * 0.13, 0, Math.PI * 2);
       ctx.fill();
 
-      // 疏朗清晰的纤细竖排宋刻题字（杜绝重叠）
+      // 疏朗清晰竖排四字心愿
       const chars = Array.from(l.text).slice(0, 4);
       const count = Math.max(1, chars.length);
-      const fontSize = Math.max(9.5, Math.round(10.5 * l.scale));
+      const fontSize = Math.max(9.5, Math.round(11 * l.scale));
       const spanH = lh * 0.68;
       const stepY = spanH / count;
       const startY = -lh * 0.36 + stepY * 0.5;
 
-      ctx.font = `400 ${fontSize}px "Noto Serif SC", "Songti SC", serif`;
-      ctx.fillStyle = '#FFF9E6';
+      ctx.font = `600 ${fontSize}px "Noto Serif SC", "Songti SC", serif`;
+      ctx.fillStyle = '#FFF9E8';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       chars.forEach((ch, idx) => {
@@ -310,90 +306,72 @@
       const ctx = this.ctx;
       this.time += dt;
 
-      // 平滑指针追踪
       if (!this.pointer.inside) {
-        this.pointer.tx = this.width * 0.56 + Math.cos(this.time * 0.55) * 70;
-        this.pointer.ty = this.height * 0.45 + Math.sin(this.time * 0.72) * 45;
+        this.pointer.tx = this.width * 0.6 + Math.cos(this.time * 0.55) * 65;
+        this.pointer.ty = this.height * 0.45 + Math.sin(this.time * 0.72) * 40;
       }
-      this.pointer.x += (this.pointer.tx - this.pointer.x) * 0.09;
-      this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.09;
+      this.pointer.x += (this.pointer.tx - this.pointer.x) * 0.1;
+      this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.1;
 
       ctx.clearRect(0, 0, this.width, this.height);
 
-      // 1. 柔暖美术馆聚光灯微晕（随指针流转提亮画面肌理）
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      const spotR = Math.min(this.width, this.height) * 0.44;
-      const spot = ctx.createRadialGradient(
-        this.pointer.x,
-        this.pointer.y,
-        0,
-        this.pointer.x,
-        this.pointer.y,
-        spotR
-      );
-      spot.addColorStop(0, 'rgba(245, 214, 146, 0.13)');
-      spot.addColorStop(0.55, 'rgba(223, 190, 116, 0.04)');
-      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = spot;
-      ctx.fillRect(0, 0, this.width, this.height);
-      ctx.restore();
-
-      // 2. 极细腻缓飘赤金微尘
-      for (const d of this.dust) {
-        d.y += d.vy;
-        if (d.y < -0.02) {
-          d.y = 1.02;
-          d.x = Math.random();
+      // 1. 各幕专属电影氛围缓飘微粒
+      for (const a of this.ambient) {
+        if (this.act === 0 || this.act === 2 || this.act === 3) {
+          a.y += a.speed * dt;
+          a.x += Math.sin(this.time + a.phase) * 0.01 * dt;
+          a.rot += a.vrot * dt;
+          if (a.y > 1.05) { a.y = -0.05; a.x = Math.random(); }
+          const pColor = this.act === 2 ? '#F46E66' : (this.act === 0 ? '#FFB5BC' : '#FFE8A8');
+          this.drawPetal(ctx, a.x * this.width, a.y * this.height, a.size, a.rot, pColor, 0.58);
+        } else {
+          // 幕 1 戏台金火星尘 / 幕 4 上元夜星
+          a.y -= a.speed * 0.55 * dt;
+          if (a.y < -0.04) { a.y = 1.04; a.x = Math.random(); }
+          const alpha = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(this.time * 2.2 + a.phase));
+          ctx.fillStyle = `rgba(255, 232, 168, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc((a.x + Math.sin(this.time + a.phase) * 0.008) * this.width, a.y * this.height, a.size * 0.36, 0, Math.PI * 2);
+          ctx.fill();
         }
-        const a = 0.18 + 0.42 * (0.5 + 0.5 * Math.sin(this.time * 1.8 + d.phase));
-        ctx.fillStyle = `rgba(251, 240, 206, ${a})`;
-        ctx.beginPath();
-        ctx.arc((d.x + Math.sin(this.time * 0.5 + d.phase) * 0.006) * this.width, d.y * this.height, d.r, 0, Math.PI * 2);
-        ctx.fill();
       }
 
-      // 3. 第 2 幕专属：敦煌流光柔体飘带叠加
-      if (this.act === 2) {
+      // 2. 幕 3 飞天流霞半透明国漫长绫
+      if (this.act === 3) {
         ctx.save();
-        ctx.globalCompositeOperation = 'screen';
         for (const rb of this.ribbons) {
-          const ang = this.time * 1.8 + rb.phase;
-          const hx = this.pointer.x + Math.cos(ang) * 28;
-          const hy = this.pointer.y + Math.sin(ang * 1.2) * 20;
+          const ang = this.time * 1.85 + rb.phase;
+          const hx = this.pointer.x + Math.cos(ang) * 26;
+          const hy = this.pointer.y + Math.sin(ang * 1.25) * 18;
           rb.pts[0].x += (hx - rb.pts[0].x) * 0.24;
           rb.pts[0].y += (hy - rb.pts[0].y) * 0.24;
-
           for (let i = 1; i < rb.pts.length; i++) {
-            const prev = rb.pts[i - 1];
-            const cur = rb.pts[i];
-            cur.x += (prev.x - cur.x) * 0.34;
-            cur.y += (prev.y - cur.y) * 0.34 - 0.18;
+            rb.pts[i].x += (rb.pts[i - 1].x - rb.pts[i].x) * 0.34;
+            rb.pts[i].y += (rb.pts[i - 1].y - rb.pts[i].y) * 0.34 - 0.16;
           }
-
-          ctx.strokeStyle = rb.edge;
-          ctx.lineWidth = 1.3;
+          ctx.strokeStyle = rb.color;
+          ctx.lineWidth = rb.w;
+          ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(rb.pts[0].x, rb.pts[0].y);
           for (let i = 1; i < rb.pts.length; i++) ctx.lineTo(rb.pts[i].x, rb.pts[i].y);
           ctx.stroke();
 
-          ctx.strokeStyle = rb.color;
-          ctx.lineWidth = rb.w;
-          ctx.lineCap = 'round';
+          ctx.strokeStyle = rb.edge;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // 4. 鎏金涟漪光环（醒狮点睛 / 锦鲤水波 / 凤冠释光）
+      // 3. 鎏金涟漪波环
       for (let i = this.ripples.length - 1; i >= 0; i--) {
         const rp = this.ripples[i];
         rp.r += rp.thin ? 2.4 : 3.2;
-        rp.alpha = Math.max(0, 1 - rp.r / rp.maxR) * (rp.thin ? 0.55 : 0.8);
+        rp.alpha = Math.max(0, 1 - rp.r / rp.maxR) * (rp.thin ? 0.56 : 0.82);
         ctx.save();
-        ctx.strokeStyle = `rgba(251, 240, 206, ${rp.alpha})`;
-        ctx.lineWidth = rp.thin ? 1 : 1.8;
+        ctx.strokeStyle = `rgba(255, 243, 204, ${rp.alpha})`;
+        ctx.lineWidth = rp.thin ? 1.1 : 1.9;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.stroke();
@@ -401,66 +379,62 @@
         if (rp.r >= rp.maxR) this.ripples.splice(i, 1);
       }
 
-      // 5. 流金火花与垂柳拖尾烟火粒子
-      for (let i = this.sparks.length - 1; i >= 0; i--) {
-        const sp = this.sparks[i];
-        sp.px = sp.x;
-        sp.py = sp.y;
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vy += sp.gravity;
-        sp.vx *= 0.972;
-        sp.life -= dt * (sp.trail ? 0.62 : 0.78);
-        if (sp.life <= 0) {
-          this.sparks.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, sp.life));
-        ctx.shadowColor = sp.color;
-        ctx.shadowBlur = sp.trail ? 12 : 8;
-        if (sp.trail) {
-          ctx.strokeStyle = sp.color;
-          ctx.lineWidth = sp.size * 0.95;
+      // 4. 爆发粒子与垂柳拖尾光丝
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.974;
+        if (p.rot !== undefined) p.rot += p.vrot;
+        p.life -= dt * (p.kind === 'trail' ? 0.65 : 0.62);
+        if (p.life <= 0) { this.particles.splice(i, 1); continue; }
+
+        if (p.kind === 'petal') {
+          this.drawPetal(ctx, p.x, p.y, p.size, p.rot, p.color, p.life);
+        } else if (p.kind === 'trail') {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.size;
           ctx.lineCap = 'round';
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 11;
           ctx.beginPath();
-          ctx.moveTo(sp.px - sp.vx * 2.2, sp.py - sp.vy * 2.2);
-          ctx.lineTo(sp.x, sp.y);
+          ctx.moveTo(p.px - p.vx * 2.3, p.py - p.vy * 2.3);
+          ctx.lineTo(p.x, p.y);
           ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 9;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
-        ctx.fillStyle = sp.color;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
       }
 
-      // 6. 第 3 幕专属：珠宝四芒星辉
-      for (let i = this.glints.length - 1; i >= 0; i--) {
-        const g = this.glints[i];
-        g.life -= dt * 1.15;
-        if (g.life <= 0) {
-          this.glints.splice(i, 1);
-          continue;
-        }
-        this.drawStarGlint(ctx, g);
-      }
-
-      // 7. 第 4 幕专属：亲笔题字孔明灯缓缓升入电影灯海
+      // 5. 幕 4 长安上元祈愿天灯升空
       if (this.act === 4) {
-        const wind = ((this.pointer.x / this.width) - 0.5) * 0.7;
-        for (let i = this.wishLanterns.length - 1; i >= 0; i--) {
-          const l = this.wishLanterns[i];
+        const wind = ((this.pointer.x / this.width) - 0.5) * 0.65;
+        for (let i = this.lanterns.length - 1; i >= 0; i--) {
+          const l = this.lanterns[i];
           l.y -= l.vy;
           l.x += wind + Math.sin(this.time + l.phase) * 0.25;
-          l.alpha = Math.min(1, l.alpha + dt * 1.4);
-          l.scale = Math.max(0.55, 0.55 + (l.y / this.height) * 0.65);
-          this.drawWishLantern(ctx, l);
-          if (l.y < -80) this.wishLanterns.splice(i, 1);
+          l.alpha = Math.min(1, l.alpha + dt * 1.5);
+          l.scale = Math.max(0.56, 0.56 + (l.y / this.height) * 0.64);
+          this.drawLantern(ctx, l);
+          if (l.y < -85) this.lanterns.splice(i, 1);
         }
       }
     }
   }
 
-  window.RuiCinemaEffects = RuiCinemaEffects;
+  window.RuiAnimeEffects = RuiAnimeEffects;
 })();
