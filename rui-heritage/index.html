@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600;700;900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./css/styles.css" />
@@ -31,25 +31,25 @@
     <div class="screen-stage" id="screen-stage">
       <div class="camera-rig" id="camera-rig">
         <!-- 壹 · 雄狮逐日 -->
-        <img src="./assets/images/act1-lion.jpg" alt="雄狮逐日 · 高桩醒狮国漫原画" class="film-still is-active" data-still="0" />
+        <img src="./assets/images/act1-lion.jpg" alt="雄狮逐日 · 高桩醒狮国漫原画" data-i18n-attr="alt:stills.act0" class="film-still is-active" data-still="0" />
 
         <!-- 贰 · 蜀韵变脸（三张同机位精绘脸谱 + 支持按住拖拽 clip-path 实时水袖揭面！） -->
         <div class="opera-stack film-still" data-still="1" id="opera-stack">
-          <img src="./assets/images/act2-opera-red.jpg" alt="蜀韵变脸 · 朱砂忠义红脸谱" class="opera-face is-base" data-face="0" />
-          <img src="./assets/images/act2-opera-blue.jpg" alt="蜀韵变脸 · 沧澜青蓝秘纹脸谱" class="opera-face" data-face="1" />
-          <img src="./assets/images/act2-opera-white.jpg" alt="蜀韵变脸 · 霜白赤金戏韵脸谱" class="opera-face" data-face="2" />
+          <img src="./assets/images/act2-opera-red.jpg" alt="蜀韵变脸 · 朱砂忠义红脸谱" data-i18n-attr="alt:stills.face0" class="opera-face is-base" data-face="0" />
+          <img src="./assets/images/act2-opera-blue.jpg" alt="蜀韵变脸 · 沧澜青蓝秘纹脸谱" data-i18n-attr="alt:stills.face1" class="opera-face" data-face="1" />
+          <img src="./assets/images/act2-opera-white.jpg" alt="蜀韵变脸 · 霜白赤金戏韵脸谱" data-i18n-attr="alt:stills.face2" class="opera-face" data-face="2" />
           <!-- 拖拽揭面时跟随指尖的炽烈流金折扇刀锋线 -->
           <div class="reveal-blade" id="reveal-blade" aria-hidden="true"></div>
         </div>
 
         <!-- 叁 · 红棠游鲤 -->
-        <img src="./assets/images/act3-koi.jpg" alt="红棠游鲤 · 大鱼海棠意境原画" class="film-still" data-still="2" />
+        <img src="./assets/images/act3-koi.jpg" alt="红棠游鲤 · 大鱼海棠意境原画" data-i18n-attr="alt:stills.act2" class="film-still" data-still="2" />
 
         <!-- 肆 · 飞天流霞 -->
-        <img src="./assets/images/act4-feitian.jpg" alt="飞天流霞 · 敦煌仙境国漫原画" class="film-still" data-still="3" />
+        <img src="./assets/images/act4-feitian.jpg" alt="飞天流霞 · 敦煌仙境国漫原画" data-i18n-attr="alt:stills.act3" class="film-still" data-still="3" />
 
         <!-- 伍 · 长安上元 -->
-        <img src="./assets/images/act5-lantern.jpg" alt="长安上元 · 盛唐古桥孔明灯海" class="film-still" data-still="4" />
+        <img src="./assets/images/act5-lantern.jpg" alt="长安上元 · 盛唐古桥孔明灯海" data-i18n-attr="alt:stills.act4" class="film-still" data-still="4" />
       </div>
 
       <!-- 电影级克制水墨暮岚护字层 -->
@@ -95,17 +95,18 @@
         <span class="studio-chop" aria-hidden="true">瑞</span>
         <span class="studio-en">RÙI</span>
         <span class="studio-divider" aria-hidden="true"></span>
-        <span class="studio-zh">国漫东方画卷 · 滚轮可翻幕</span>
+        <span class="studio-zh" data-i18n="header.tagline">国漫东方画卷 · 滚轮可翻幕</span>
       </div>
 
       <div class="header-tools">
-        <button type="button" class="silk-toggle" id="btn-sound" title="开启或关闭国风鼓点与编钟配乐">
+        <button type="button" class="silk-toggle" id="btn-sound" title="开启或关闭国风鼓点与编钟配乐" data-i18n-attr="title:header.soundTitle">
           <span class="silk-toggle__dot" aria-hidden="true"></span>
           <span id="sound-label">雅乐 · 静</span>
         </button>
+        <button type="button" class="lang-pill" id="lang-toggle" aria-label="Switch to English">EN</button>
         <div class="chapter-arrows">
-          <button type="button" class="arrow-circle" id="btn-prev" aria-label="上一幕">‹</button>
-          <button type="button" class="arrow-circle" id="btn-next" aria-label="下一幕">›</button>
+          <button type="button" class="arrow-circle" id="btn-prev" aria-label="上一幕" data-i18n-attr="aria-label:header.prevAct">‹</button>
+          <button type="button" class="arrow-circle" id="btn-next" aria-label="下一幕" data-i18n-attr="aria-label:header.nextAct">›</button>
         </div>
       </div>
     </header>
@@ -130,41 +131,41 @@
           <div class="scene-bar is-active" data-bar="0">
             <button type="button" class="cinnabar-btn" id="btn-lion-awaken">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>长按蓄鼓 · 破晓</span>
+              <span data-i18n="actions.lionBtn">长按蓄鼓 · 破晓</span>
             </button>
-            <span class="scene-hint">在画幅上长按聚气，松手爆发破晓霞光与镜头冲击</span>
+            <span class="scene-hint" data-i18n="actions.lionHint">在画幅上长按聚气，松手爆发破晓霞光与镜头冲击</span>
           </div>
 
           <!-- 贰 · 蜀韵变脸：亲手按住拖拽水袖实时揭面 -->
           <div class="scene-bar" data-bar="1">
             <button type="button" class="cinnabar-btn" id="btn-opera-flip">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>拂袖 · 变脸</span>
+              <span data-i18n="actions.operaBtn">拂袖 · 变脸</span>
             </button>
-            <div class="face-dots" role="group" aria-label="直选川剧脸谱">
-              <button type="button" class="face-dot is-active" data-pick-face="0">赤红</button>
-              <button type="button" class="face-dot" data-pick-face="1">沧澜</button>
-              <button type="button" class="face-dot" data-pick-face="2">霜白</button>
+            <div class="face-dots" role="group" aria-label="直选川剧脸谱" data-i18n-attr="aria-label:actions.faceGroupLabel">
+              <button type="button" class="face-dot is-active" data-pick-face="0" data-i18n="faces.0">赤红</button>
+              <button type="button" class="face-dot" data-pick-face="1" data-i18n="faces.1">沧澜</button>
+              <button type="button" class="face-dot" data-pick-face="2" data-i18n="faces.2">霜白</button>
             </div>
-            <span class="scene-hint">按住画面左右拖拽亲手「揭面」，滑过中线瞬息成变</span>
+            <span class="scene-hint" data-i18n="actions.operaHint">按住画面左右拖拽亲手「揭面」，滑过中线瞬息成变</span>
           </div>
 
           <!-- 叁 · 红棠游鲤：抚水引影双灵鲤太极环游 -->
           <div class="scene-bar" data-bar="2">
             <button type="button" class="cinnabar-btn" id="btn-koi-wave">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>唤鲤 · 太极阵</span>
+              <span data-i18n="actions.koiBtn">唤鲤 · 太极阵</span>
             </button>
-            <span class="scene-hint">轻抚或按住水面，双尾发光灵鲤将循指尖绕行成阵</span>
+            <span class="scene-hint" data-i18n="actions.koiHint">轻抚或按住水面，双尾发光灵鲤将循指尖绕行成阵</span>
           </div>
 
           <!-- 肆 · 飞天流霞：按住画布亲手凌空织绫 -->
           <div class="scene-bar" data-bar="3">
             <button type="button" class="cinnabar-btn" id="btn-feitian-flow">
               <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-              <span>织绫 · 满壁风</span>
+              <span data-i18n="actions.feitianBtn">织绫 · 满壁风</span>
             </button>
-            <span class="scene-hint">按住画面凌空挥笔，亲手编织乘风飘飞的敦煌彩绸</span>
+            <span class="scene-hint" data-i18n="actions.feitianHint">按住画面凌空挥笔，亲手编织乘风飘飞的敦煌彩绸</span>
           </div>
 
           <!-- 伍 · 长安上元：真实升空礼花倒影 + 题愿放灯 -->
@@ -179,12 +180,13 @@
                 placeholder="题写心愿"
                 autocomplete="off"
                 aria-label="在天灯上题写心愿"
+                data-i18n-attr="placeholder:actions.wishPlaceholder,aria-label:actions.wishAria"
               />
               <button type="button" class="cinnabar-btn" id="btn-wish-sky">
                 <span class="cinnabar-btn__dot" aria-hidden="true"></span>
-                <span>放飞天灯</span>
+                <span data-i18n="actions.wishBtn">放飞天灯</span>
               </button>
-              <button type="button" class="minor-btn" id="btn-firework">升空大礼花</button>
+              <button type="button" class="minor-btn" id="btn-firework" data-i18n="actions.fireworkBtn">升空大礼花</button>
             </div>
           </div>
         </div>
@@ -192,33 +194,34 @@
     </section>
 
     <!-- 底部极简：国漫电影五幕朱砂细轴片单轨 -->
-    <nav class="scroll-rail" id="scroll-rail" aria-label="五幕国漫电影剧目切换">
+    <nav class="scroll-rail" id="scroll-rail" aria-label="五幕国漫电影剧目切换" data-i18n-attr="aria-label:rail.ariaLabel">
       <div class="rail-inner">
         <span class="rail-glow" id="rail-glow" aria-hidden="true"></span>
         <button type="button" class="rail-btn is-active" data-act="0">
-          <span class="rail-btn__num">壹</span>
-          <span class="rail-btn__name">雄狮逐日</span>
+          <span class="rail-btn__num" data-i18n="chapters.0.railNum">壹</span>
+          <span class="rail-btn__name" data-i18n="chapters.0.railName">雄狮逐日</span>
         </button>
         <button type="button" class="rail-btn" data-act="1">
-          <span class="rail-btn__num">贰</span>
-          <span class="rail-btn__name">蜀韵变脸</span>
+          <span class="rail-btn__num" data-i18n="chapters.1.railNum">贰</span>
+          <span class="rail-btn__name" data-i18n="chapters.1.railName">蜀韵变脸</span>
         </button>
         <button type="button" class="rail-btn" data-act="2">
-          <span class="rail-btn__num">叁</span>
-          <span class="rail-btn__name">红棠游鲤</span>
+          <span class="rail-btn__num" data-i18n="chapters.2.railNum">叁</span>
+          <span class="rail-btn__name" data-i18n="chapters.2.railName">红棠游鲤</span>
         </button>
         <button type="button" class="rail-btn" data-act="3">
-          <span class="rail-btn__num">肆</span>
-          <span class="rail-btn__name">飞天流霞</span>
+          <span class="rail-btn__num" data-i18n="chapters.3.railNum">肆</span>
+          <span class="rail-btn__name" data-i18n="chapters.3.railName">飞天流霞</span>
         </button>
         <button type="button" class="rail-btn" data-act="4">
-          <span class="rail-btn__num">伍</span>
-          <span class="rail-btn__name">长安上元</span>
+          <span class="rail-btn__num" data-i18n="chapters.4.railNum">伍</span>
+          <span class="rail-btn__name" data-i18n="chapters.4.railName">长安上元</span>
         </button>
       </div>
     </nav>
   </div>
 
+  <script src="./js/i18n.js"></script>
   <script src="./js/sound.js"></script>
   <script src="./js/effects.js"></script>
   <script src="./js/main.js"></script>

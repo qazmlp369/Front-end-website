@@ -1,22 +1,25 @@
-# PIXEL ATELIER · 像素工坊 199X
+# PIXEL ATELIER · Interactive Pixel Playground 199X
 
-> **在线体验地址**：https://pixel-atelier-2026.netlify.app
+*像素工坊 199X — 可玩、可画、可听、可游逛的现代高审美像素风交互游乐场*
+
+> **Live Demo**: https://pixel-atelier-2026.netlify.app
 >
-> 一座可玩、可画、可听、可游逛的现代高审美像素风交互游乐场（零依赖原生前端）。
+> A playable, drawable, and musical modern pixel-art playground crafted with zero-dependency vanilla HTML, CSS, and JavaScript, featuring instant English / Chinese bilingual support.
 
-## 核心交互亮点
+## Highlights
 
-- **三枚复古卡带配色**：一键切换「暖阳微光 / 午夜街机 / 掌机青绿」三套高审美像素色板。
-- **首屏可操控微缩天台**：支持键盘方向键/空格或鼠标点击跑跳、顶开问号箱彩蛋、收集星尘、点天空放像素烟花及切换昼夜天空。
-- **16×16 像素画板 × 实时精灵联动**：支持画笔/橡皮/吸管/镜像/撤销/4 套一键模板，可将作品一键派往首屏天台作为主角跟随宠物，并导出 512×512 高清无锯齿 PNG。
-- **现代精细像素画廊**：3 幅定制 Hi-Bit 像素插画三联展 + JRPG 复古打字机展签弹窗与飘浮爱心点赞。
-- **口袋 8-bit 音乐盒**：8 步 × 5 五声音阶 Web Audio 实时合成器，带 BPM 调速与 2 首预编旋律。
-- **像素邮筒留言墙**：投递像素便利贴并在本地浏览器持久化保留。
+- **Bilingual i18n HUD (`EN` / `中文`)**: Self-contained zero-dependency language engine supporting `?lang=en|zh`, `localStorage('archive-lang')`, and browser locale detection with live re-rendering across all interactive modules.
+- **Three Retro Cartridges**: Switch instantly between **Sunny Cozy**, **Midnight Arcade**, and classic **Pocket DMG** palettes across the entire interface and rooftop canvas.
+- **Playable Rooftop Diorama (`320×200`)**: Move and jump via keyboard (`← →` / `A D` / `Space`) or pointer click, bump `[?]` blocks for design notes, gather stardust, toggle day/night sky, and launch pixel fireworks.
+- **16×16 Live Pixel Studio**: Paint with Draw, Erase, Eyedropper, Mirror symmetry, Undo history, and 4 one-click sprite presets; summon your custom sprite directly onto the rooftop as a floating companion, or export a razor-sharp `512×512` PNG.
+- **Hi-Bit Pixel Art Gallery**: A cohesive triptych of pixel illustrations paired with a retro JRPG typewriter plaque modal and floating heart likes.
+- **Pocket 8-bit Music Box**: Native Web Audio `8-step × 5-note` C-major pentatonic sequencer with adjustable BPM, 2 preset chiptune loops, and randomization.
+- **Pixel Postbox & Sticker Wall**: Post retro sticky notes persisted locally in `localStorage`.
 
-## 本地预览
+## Local Preview
 
 ```bash
 node server.mjs
 ```
 
-启动后访问 `http://127.0.0.1:4174`（独立端口，不与 `sola-showcase` 冲突）。
+Then open `http://127.0.0.1:4174` (or append `?lang=en` / `?lang=zh` to test bilingual routing directly).

@@ -1,27 +1,32 @@
 /**
  * 墨韵 · MÒYÙN — 主交互与诗境编排
- * 涵盖：生宣素昼 / 松烟夜墨双境切换、首屏四色颜料切换、动态 11 骨竹骨折扇开合与三幅扇面切换、
- * 以及与水墨画布、四季长卷、数字篆刻、五声古琴的全局协同。
+ * 涵盖：全站中英双语同步、生宣素昼 / 松烟夜墨双境切换、首屏四色颜料切换、
+ * 动态 11 骨竹骨折扇开合与三幅扇面切换，以及与水墨画布、四季长卷、数字篆刻、五声古琴的全局协同。
  */
 
+import { initI18n, t, onLanguageChange } from './i18n.js';
 import { InkWashCanvas } from './ink-canvas.js';
 import { SeasonsScroll } from './seasons-scroll.js';
 import { SealStudio } from './seal-studio.js';
 import { GuqinStrings } from './guqin.js';
 
+// 折扇扇骨保留经典水墨书法单字作为艺术画作本体；题句与画题名随中英双语即时切换
 const FAN_ARTWORKS = {
   cloud: {
-    name: '云山清远',
+    nameKey: 'fan.artCloud',
+    captionKey: 'fan.captionCloud',
     wash: 'rgba(52, 91, 112, 0.24)',
     chars: ['', '云', '深', '不', '知', '处', '清', '风', '自', '来', ''],
   },
   bamboo: {
-    name: '竹影清风',
+    nameKey: 'fan.artBamboo',
+    captionKey: 'fan.captionBamboo',
     wash: 'rgba(75, 110, 98, 0.26)',
     chars: ['', '竹', '影', '扫', '阶', '尘', '不', '动', '清', '风', ''],
   },
   river: {
-    name: '寒江独钓',
+    nameKey: 'fan.artRiver',
+    captionKey: 'fan.captionRiver',
     wash: 'rgba(184, 59, 42, 0.16)',
     chars: ['', '孤', '舟', '蓑', '笠', '翁', '独', '钓', '寒', '江', ''],
   },
@@ -47,6 +52,12 @@ function initInkMode(inkCanvas, guqin) {
 
   const saved = localStorage.getItem('moyun-mode') === 'night' ? 'night' : 'paper';
 
+  const renderModeLabels = (mode) => {
+    const isNight = mode === 'night';
+    if (toggleBtn) toggleBtn.textContent = t(isNight ? 'mode.btnNight' : 'mode.btnPaper');
+    if (footerMode) footerMode.textContent = t(isNight ? 'mode.footerNight' : 'mode.footerPaper');
+  };
+
   const apply = (mode, announce = false) => {
     html.setAttribute('data-ink-mode', mode);
     localStorage.setItem('moyun-mode', mode);
@@ -54,15 +65,19 @@ function initInkMode(inkCanvas, guqin) {
     guqin?.setMode(mode);
 
     const isNight = mode === 'night';
-    if (toggleBtn) toggleBtn.textContent = isNight ? '夜 · 松烟墨' : '昼 · 生宣纸';
-    if (footerMode) footerMode.textContent = isNight ? '松烟夜墨境' : '生宣素昼境';
-    if (announce) showToast(isNight ? '已切换至 · 松烟夜墨境' : '已切换至 · 生宣素昼境');
+    renderModeLabels(mode);
+    if (announce) showToast(t(isNight ? 'mode.toastNight' : 'mode.toastPaper'));
   };
 
   apply(saved, false);
   toggleBtn?.addEventListener('click', () => {
     const next = html.getAttribute('data-ink-mode') === 'night' ? 'paper' : 'night';
     apply(next, true);
+  });
+
+  onLanguageChange(() => {
+    const cur = html.getAttribute('data-ink-mode') === 'night' ? 'night' : 'paper';
+    renderModeLabels(cur);
   });
 }
 
@@ -73,6 +88,7 @@ function initFoldingFan() {
   const assembly = document.getElementById('fan-assembly');
   const range = document.getElementById('fan-open-range');
   const toggleBtn = document.getElementById('fan-toggle-btn');
+  const captionEl = document.getElementById('fan-caption');
   const artBtns = Array.from(document.querySelectorAll('[data-fan-art]'));
   if (!assembly) return;
 
@@ -89,7 +105,7 @@ function initFoldingFan() {
     rib.innerHTML = `
       <div class="fan-rib__paper">
         <div class="fan-rib__art">
-          <span class="fan-rib__char"></span>
+          <span class="fan-rib__char" aria-hidden="true"></span>
           <span class="fan-rib__wash"></span>
         </div>
       </div>
@@ -98,6 +114,12 @@ function initFoldingFan() {
     assembly.appendChild(rib);
     ribs.push(rib);
   }
+
+  const updateFanTexts = () => {
+    const data = FAN_ARTWORKS[currentArt] || FAN_ARTWORKS.cloud;
+    if (captionEl) captionEl.textContent = t(data.captionKey);
+    if (toggleBtn) toggleBtn.textContent = t(openPct > 45 ? 'fan.foldBtn' : 'fan.unfoldBtn');
+  };
 
   const applyArt = (artKey) => {
     const data = FAN_ARTWORKS[artKey] || FAN_ARTWORKS.cloud;
@@ -113,6 +135,7 @@ function initFoldingFan() {
       }
     });
     artBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.fanArt === artKey));
+    updateFanTexts();
   };
 
   const applyOpen = (pct) => {
@@ -133,7 +156,7 @@ function initFoldingFan() {
     });
 
     if (toggleBtn) {
-      toggleBtn.textContent = openPct > 45 ? '合扇收拢' : '徐徐展扇';
+      toggleBtn.textContent = t(openPct > 45 ? 'fan.foldBtn' : 'fan.unfoldBtn');
     }
   };
 
@@ -146,19 +169,22 @@ function initFoldingFan() {
   artBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetKey = btn.dataset.fanArt;
-      if (targetKey === currentArt) return;
+      if (targetKey === currentArt || !FAN_ARTWORKS[targetKey]) return;
       // 丝滑先微合半扇再重新舒展换画
+      captionEl?.classList.add('is-fading');
       applyOpen(18);
       setTimeout(() => {
         applyArt(targetKey);
         applyOpen(96);
-        showToast(`折扇换境 · 「${FAN_ARTWORKS[targetKey].name}」`);
+        captionEl?.classList.remove('is-fading');
+        showToast(t('fan.toastSwitch', { name: t(FAN_ARTWORKS[targetKey].nameKey) }));
       }, 360);
     });
   });
 
   applyArt(currentArt);
   applyOpen(openPct);
+  onLanguageChange(updateFanTexts);
 }
 
 // ---------------------------------------------------------------------------
@@ -184,6 +210,8 @@ function initNavSync() {
 // 启动入口
 // ---------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  initI18n();
+
   const inkEl = document.getElementById('hero-ink-canvas');
   const inkCanvas = inkEl ? new InkWashCanvas(inkEl) : null;
   const guqin = new GuqinStrings();
@@ -200,12 +228,12 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       pigmentBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
       inkCanvas?.setPigment(btn.dataset.pigment);
-      showToast(`已研新墨 · ${btn.textContent.trim()}`);
+      showToast(t('hero.toastPigment', { name: btn.textContent.trim() }));
     });
   });
 
   document.getElementById('ink-clear-btn')?.addEventListener('click', () => {
     inkCanvas?.clearAndSeed(true);
-    showToast('宣纸已拭净，请随心落笔');
+    showToast(t('hero.toastClear'));
   });
 });

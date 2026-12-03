@@ -6,17 +6,18 @@
  */
 
 import { sfx } from './sfx.js';
+import { t } from './i18n.js';
 
 const W = 320;
 const H = 200;
 const GROUND_Y = 160;
 
-const MYSTERY_QUOTES = [
-  '灵感箱 #01：好的像素风不在像素多少，而在克制配色与轮廓清晰。',
-  '灵感箱 #02：去下面画板画一只小精灵，点击「派往首屏同行」它会来找你！',
-  '灵感箱 #03：试试右上角的 3 枚游戏卡带，每张卡带都会重塑整站氛围。',
-  '灵感箱 #04：点亮几个五声音阶格子，口袋音乐盒怎么点都好听！',
-  '灵感箱 #05：点击这片天空的任意高处，可以放出一朵复古像素烟花。',
+const MYSTERY_QUOTE_KEYS = [
+  'diorama.quote.0',
+  'diorama.quote.1',
+  'diorama.quote.2',
+  'diorama.quote.3',
+  'diorama.quote.4',
 ];
 
 const SKY_THEMES = {
@@ -77,6 +78,7 @@ export class PixelDiorama {
 
     this.onStarCollect = onStarCollect;
     this.onDialogue = onDialogue;
+    this.lastDialogueKey = 'diorama.dialogue.default';
 
     this.cartridge = 'sunny';
     this.isNight = false;
@@ -157,7 +159,7 @@ export class PixelDiorama {
       if (cy < 92) {
         this.spawnFirework(cx, cy);
         sfx.playStar();
-        this.onDialogue?.('你在像素天台的上空点亮了一朵复古烟花！');
+        this.emitDialogue('diorama.dialogue.firework');
         return;
       }
 
@@ -167,6 +169,15 @@ export class PixelDiorama {
         this.jump();
       }
     });
+  }
+
+  emitDialogue(key) {
+    this.lastDialogueKey = key;
+    this.onDialogue?.(t(key));
+  }
+
+  refreshLanguage() {
+    this.onDialogue?.(t(this.lastDialogueKey));
   }
 
   isInView() {
@@ -181,14 +192,14 @@ export class PixelDiorama {
   toggleSky() {
     this.isNight = !this.isNight;
     sfx.playSwitch();
-    this.onDialogue?.(this.isNight ? '天台已切换至星夜灯火模式。' : '清晨阳光重新洒满像素天台！');
+    this.emitDialogue(this.isNight ? 'diorama.dialogue.night' : 'diorama.dialogue.day');
     return this.isNight;
   }
 
   setCustomPet(grid16x16) {
     this.petGrid = grid16x16;
     this.spawnFirework(Math.round(this.pet.x), Math.round(this.pet.y));
-    this.onDialogue?.('你的专属像素精灵已降临天台，正跟着主角一起漫步！');
+    this.emitDialogue('diorama.dialogue.pet');
   }
 
   jump() {
@@ -270,9 +281,9 @@ export class PixelDiorama {
         box.bump = 5;
         sfx.playMystery();
         this.spawnFirework(box.x + 8, box.y - 4);
-        const msg = MYSTERY_QUOTES[this.quoteCursor % MYSTERY_QUOTES.length];
+        const key = MYSTERY_QUOTE_KEYS[this.quoteCursor % MYSTERY_QUOTE_KEYS.length];
         this.quoteCursor++;
-        this.onDialogue?.(msg);
+        this.emitDialogue(key);
         this.onStarCollect?.(1);
       }
     }

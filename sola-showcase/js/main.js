@@ -1,49 +1,56 @@
 /**
  * SOLA · 素境 — 主交互与状态编排引擎
- * 涵盖：双高定主题切换、滚动进度与入场动效、磁吸按钮、精密指针光环、
+ * 涵盖：双语国际化协同、双高定主题切换、滚动进度与入场动效、磁吸按钮、精密指针光环、
  * 材质光感实验室与取色复制、昼夜光影对比滑块、Bento 追光卡片与侧滑详情抽屉、预约反馈。
  */
 
 import { LuminousField } from './canvas-field.js';
+import { initI18n, getLang, onLangChange, t } from './i18n.js';
 
 const MATERIALS = {
   plaster: {
     id: 'plaster',
-    name: '温石石膏',
-    en: 'TRAVERTINE & PLASTER',
+    hudName: {
+      zh: '温石石膏 · TRAVERTINE & PLASTER',
+      en: 'TRAVERTINE & PLASTER',
+    },
     specs: 'ALBEDO 0.88 · ROUGHNESS 0.74 · 3200K',
     tint: 'radial-gradient(circle at 30% 20%, rgba(214, 186, 152, 0.45), transparent 70%)',
     swatches: [
-      { hex: '#F5F3EF', label: '宣纸白' },
-      { hex: '#E3DDD2', label: '石灰暖' },
-      { hex: '#BFA98E', label: '沙丘棕' },
-      { hex: '#3A352F', label: '深岩影' },
+      { hex: '#F5F3EF', label: { zh: '宣纸白', en: 'Alabaster Paper' } },
+      { hex: '#E3DDD2', label: { zh: '石灰暖', en: 'Warm Lime' } },
+      { hex: '#BFA98E', label: { zh: '沙丘棕', en: 'Dune Taupe' } },
+      { hex: '#3A352F', label: { zh: '深岩影', en: 'Deep Basalt' } },
     ],
   },
   titanium: {
     id: 'titanium',
-    name: '拉丝钛金',
-    en: 'BRUSHED TITANIUM',
+    hudName: {
+      zh: '拉丝钛金 · BRUSHED TITANIUM',
+      en: 'BRUSHED TITANIUM',
+    },
     specs: 'METALNESS 0.92 · ANISOTROPY 0.64 · 4600K',
     tint: 'radial-gradient(circle at 70% 30%, rgba(200, 165, 126, 0.38), transparent 68%)',
     swatches: [
-      { hex: '#D8CFC2', label: '原钛亮' },
-      { hex: '#A8947A', label: '香槟金' },
-      { hex: '#4B4845', label: '深石墨' },
-      { hex: '#141416', label: '曜石黑' },
+      { hex: '#D8CFC2', label: { zh: '原钛亮', en: 'Raw Titanium' } },
+      { hex: '#A8947A', label: { zh: '香槟金', en: 'Champagne Bronze' } },
+      { hex: '#4B4845', label: { zh: '深石墨', en: 'Deep Graphite' } },
+      { hex: '#141416', label: { zh: '曜石黑', en: 'Obsidian Ink' } },
     ],
   },
   glass: {
     id: 'glass',
-    name: '长虹琉璃',
-    en: 'FLUTED OPTICAL GLASS',
+    hudName: {
+      zh: '长虹琉璃 · FLUTED OPTICAL GLASS',
+      en: 'FLUTED OPTICAL GLASS',
+    },
     specs: 'IOR 1.52 · TRANSMISSION 0.91 · 3800K',
     tint: 'radial-gradient(circle at 45% 40%, rgba(235, 206, 164, 0.5), transparent 70%)',
     swatches: [
-      { hex: '#FAF8F3', label: '晨雾光' },
-      { hex: '#DFC7A7', label: '琥珀折射' },
-      { hex: '#9D8C78', label: '柔焦灰' },
-      { hex: '#282522', label: '幽深底' },
+      { hex: '#FAF8F3', label: { zh: '晨雾光', en: 'Morning Mist' } },
+      { hex: '#DFC7A7', label: { zh: '琥珀折射', en: 'Amber Caustic' } },
+      { hex: '#9D8C78', label: { zh: '柔焦灰', en: 'Soft Pewter' } },
+      { hex: '#282522', label: { zh: '幽深底', en: 'Shadow Slate' } },
     ],
   },
 };
@@ -51,67 +58,131 @@ const MATERIALS = {
 const CHAPTERS = [
   {
     id: 'vessel',
-    chapter: 'CHAPTER 01 / 器物与空间',
-    title: '石膏与洞石的静物秩序',
-    en: 'Vessel & Architectural Quiet',
-    status: '概念定稿',
     image: './assets/images/material-plaster.jpg',
-    story:
-      '第一条探索线索聚焦于“不喧哗的物理存在”。以天然洞石与哑光石膏的微孔肌理为灵感，在建筑几何比例与温润触感之间建立平衡。当未来真实器物落地时，它不应抢占空间注意力，而应像自然光影般安静融入日常。',
-    specs: [
-      ['美学关键词', '克制几何 / 漫反射 / 温石触感'],
-      ['主体材质构想', '天然洞石、微粒哑光陶瓷、拉丝暖铜'],
-      ['光影响应', '低眩光柔漫反射（Roughness 0.74）'],
-      ['当前阶段', '视觉与比例基准已确立，待器物置入'],
-    ],
+    zh: {
+      chapter: 'CHAPTER 01 / 器物与空间',
+      title: '石膏与洞石的静物秩序',
+      en: 'Vessel & Architectural Quiet',
+      status: '概念定稿',
+      story:
+        '第一条探索线索聚焦于“不喧哗的物理存在”。以天然洞石与哑光石膏的微孔肌理为灵感，在建筑几何比例与温润触感之间建立平衡。当未来真实器物落地时，它不应抢占空间注意力，而应像自然光影般安静融入日常。',
+      specs: [
+        ['美学关键词', '克制几何 / 漫反射 / 温石触感'],
+        ['主体材质构想', '天然洞石、微粒哑光陶瓷、拉丝暖铜'],
+        ['光影响应', '低眩光柔漫反射（Roughness 0.74）'],
+        ['当前阶段', '视觉与比例基准已确立，待器物置入'],
+      ],
+    },
+    en: {
+      chapter: 'CHAPTER 01 / VESSEL & SPACE',
+      title: 'Stillness in Plaster & Travertine',
+      en: 'Architectural Still Life — Edition 01',
+      status: 'CONCEPT LOCKED',
+      story:
+        'Our first inquiry centers on unhurried physical presence. Inspired by the micro-porous grain of natural travertine and matte plaster, it balances architectural proportion with tactile warmth. When the physical vessel arrives, it will never compete for attention—settling into daily life as quietly as daylight.',
+      specs: [
+        ['Aesthetic Axis', 'Restrained Geometry / Diffuse Light / Mineral Tactility'],
+        ['Primary Materials', 'Natural Travertine, Matte Fine Ceramic, Brushed Bronze'],
+        ['Light Response', 'Low-Glare Soft Diffusion (Roughness 0.74)'],
+        ['Current Stage', 'Visual & Proportional Baseline Locked'],
+      ],
+    },
   },
   {
     id: 'acoustic',
-    chapter: 'CHAPTER 02 / 声学与金属',
-    title: '精密切削的静默声场',
-    en: 'Acoustic Monolith Study',
-    status: '声学构想',
     image: './assets/images/material-titanium.jpg',
-    story:
-      '将工业设计的精密感转化为可触摸的雕塑语言。整块 CNC 切削拉丝原色钛金与香槟氧化铝，配合微米级同心圆声学孔阵，剔除一切多余按键与指示灯，让声音在视觉静默中自然流动。',
-    specs: [
-      ['美学关键词', '精密工程 / 各向异性金属光泽'],
-      ['主体材质构想', '五级拉丝钛金属、阳极氧化香槟铝'],
-      ['交互形态', '无级阻尼旋钮与微距光环反馈'],
-      ['当前阶段', '工业设计语言预览阶段'],
-    ],
+    zh: {
+      chapter: 'CHAPTER 02 / 声学与金属',
+      title: '精密切削的静默声场',
+      en: 'Acoustic Monolith Study',
+      status: '声学构想',
+      story:
+        '将工业设计的精密感转化为可触摸的雕塑语言。整块 CNC 切削拉丝原色钛金与香槟氧化铝，配合微米级同心圆声学孔阵，剔除一切多余按键与指示灯，让声音在视觉静默中自然流动。',
+      specs: [
+        ['美学关键词', '精密工程 / 各向异性金属光泽'],
+        ['主体材质构想', '五级拉丝钛金属、阳极氧化香槟铝'],
+        ['交互形态', '无级阻尼旋钮与微距光环反馈'],
+        ['当前阶段', '工业设计语言预览阶段'],
+      ],
+    },
+    en: {
+      chapter: 'CHAPTER 02 / ACOUSTIC MONOLITH',
+      title: 'Precision-Milled Silent Acoustics',
+      en: 'Industrial Form — Edition 02',
+      status: 'ACOUSTIC STUDY',
+      story:
+        'Translating industrial precision into sculptural calm. Milled from solid brushed raw titanium and champagne anodized aluminum with a micron-drilled concentric acoustic matrix, it eliminates extraneous buttons and indicators so sound flows effortlessly from visual silence.',
+      specs: [
+        ['Aesthetic Axis', 'Precision Engineering / Anisotropic Metallic Sheen'],
+        ['Primary Materials', 'Grade 5 Brushed Titanium, Anodized Champagne Aluminum'],
+        ['Interaction Form', 'Stepless Damped Rotary Dial & Micro Halo Feedback'],
+        ['Current Stage', 'Industrial Language Preview'],
+      ],
+    },
   },
   {
     id: 'optics',
-    chapter: 'CHAPTER 03 / 光学与界面',
-    title: '穿过长虹琉璃的柔和边界',
-    en: 'Refraction & Soft Interface',
-    status: '交互原型',
     image: './assets/images/material-glass.jpg',
-    story:
-      '数字界面不必冰冷锐利。我们研究光线穿过长虹磨砂玻璃时的焦散与柔和衰减，把光学的通透层次转译为前端交互中的磨砂玻璃、极细 1px 分隔与温润过渡动效，令每一次点击与滑动都充满呼吸感。',
-    specs: [
-      ['美学关键词', '光学折射 / 柔焦景深 / 轻盈层级'],
-      ['核心特征', '实时双色温自适应与微噪点质感'],
-      ['动效基准', '60fps 物理阻尼与指数缓动曲线'],
-      ['当前阶段', '已直接应用于本站交互体系'],
-    ],
+    zh: {
+      chapter: 'CHAPTER 03 / 光学与界面',
+      title: '穿过长虹琉璃的柔和边界',
+      en: 'Refraction & Soft Interface',
+      status: '交互原型',
+      story:
+        '数字界面不必冰冷锐利。我们研究光线穿过长虹磨砂玻璃时的焦散与柔和衰减，把光学的通透层次转译为前端交互中的磨砂玻璃、极细 1px 分隔与温润过渡动效，令每一次点击与滑动都充满呼吸感。',
+      specs: [
+        ['美学关键词', '光学折射 / 柔焦景深 / 轻盈层级'],
+        ['核心特征', '实时双色温自适应与微噪点质感'],
+        ['动效基准', '60fps 物理阻尼与指数缓动曲线'],
+        ['当前阶段', '已直接应用于本站交互体系'],
+      ],
+    },
+    en: {
+      chapter: 'CHAPTER 03 / REFRACTION OS',
+      title: 'Soft Boundaries Through Fluted Glass',
+      en: 'Optical Interface — Edition 03',
+      status: 'INTERACTION PROTOTYPE',
+      story:
+        'Digital interfaces need not feel cold or sharp. Studying how light refracts and softens through fluted frosted glass, we translate optical depth into translucent surfaces, 1px hairline divisions, and tempered motion—giving every interaction measured breath.',
+      specs: [
+        ['Aesthetic Axis', 'Optical Refraction / Soft Depth / Weightless Layers'],
+        ['Core Signature', 'Dual Color-Temperature Adaptation & Micro-Grain Texture'],
+        ['Motion Standard', '60fps Physical Damping & Exponential Easing'],
+        ['Current Stage', 'Live Across This Digital Gallery'],
+      ],
+    },
   },
   {
     id: 'pavilion',
-    chapter: 'CHAPTER 04 / 素境实体展廊',
-    title: '随时间呼吸的光影空间',
-    en: 'The Pavilion — Light Over Time',
-    status: '空间筹备',
     image: './assets/images/pavilion-day.jpg',
-    story:
-      '展厅本身即是第一件作品。从清晨天窗斜射的温石昼光，到入夜后柔和勾勒建筑轮廓的曜石微光，空间与网站共享同一套昼夜双高定色彩哲学——等待未来真正值得呈现的作品正式入驻。',
-    specs: [
-      ['美学关键词', '昼夜双境 / 建筑单点透视 / 永恒留白'],
-      ['光环境系统', '3200K 晨昼自然光 ↔ 2400K 暮色洗墙光'],
-      ['承载定位', '品牌概念发布与未来产品陈列中枢'],
-      ['当前阶段', '数字空间已先行开放预览'],
-    ],
+    zh: {
+      chapter: 'CHAPTER 04 / 素境实体展廊',
+      title: '随时间呼吸的光影空间',
+      en: 'The Pavilion — Light Over Time',
+      status: '空间筹备',
+      story:
+        '展厅本身即是第一件作品。从清晨天窗斜射的温石昼光，到入夜后柔和勾勒建筑轮廓的曜石微光，空间与网站共享同一套昼夜双高定色彩哲学——等待未来真正值得呈现的作品正式入驻。',
+      specs: [
+        ['美学关键词', '昼夜双境 / 建筑单点透视 / 永恒留白'],
+        ['光环境系统', '3200K 晨昼自然光 ↔ 2400K 暮色洗墙光'],
+        ['承载定位', '品牌概念发布与未来产品陈列中枢'],
+        ['当前阶段', '数字空间已先行开放预览'],
+      ],
+    },
+    en: {
+      chapter: 'CHAPTER 04 / THE PAVILION',
+      title: 'A Space That Breathes With Light',
+      en: 'Architectural Vessel — Edition 04',
+      status: 'SPATIAL PREP',
+      story:
+        'The gallery itself is our inaugural work. From morning skylights grazing warm travertine walls to soft obsidian perimeter washes after dusk, both physical architecture and digital pavilion share one dual-atmosphere palette—awaiting objects worthy of the room.',
+      specs: [
+        ['Aesthetic Axis', 'Dual Atmospheres / One-Point Perspective / Timeless Space'],
+        ['Lighting System', '3200K Morning Daylight ↔ 2400K Evening Wall-Wash'],
+        ['Spatial Role', 'Flagship Concept Showcase & Future Editions Hub'],
+        ['Current Stage', 'Digital Pavilion Open for Preview'],
+      ],
+    },
   },
 ];
 
@@ -140,34 +211,54 @@ function initTheme(field) {
   const heroThemeBtn = document.getElementById('hero-theme-btn');
   const footerThemeLabel = document.getElementById('footer-theme-label');
 
-  const saved = localStorage.getItem('sola-theme');
+  let saved = null;
+  try {
+    saved = localStorage.getItem('sola-theme');
+  } catch {
+    saved = null;
+  }
   let currentTheme = saved === 'obsidian' ? 'obsidian' : 'alabaster';
+
+  const syncThemeLabels = () => {
+    const isObsidian = currentTheme === 'obsidian';
+    if (toggleText) {
+      toggleText.textContent = isObsidian
+        ? t('theme.obsidianToggle')
+        : t('theme.alabasterToggle');
+    }
+    if (heroThemeBtn) {
+      const labelEl = heroThemeBtn.querySelector('.btn__label');
+      if (labelEl) {
+        labelEl.textContent = isObsidian
+          ? t('theme.heroToAlabaster')
+          : t('theme.heroToObsidian');
+      }
+    }
+    if (footerThemeLabel) {
+      footerThemeLabel.textContent = isObsidian
+        ? t('theme.footerObsidian')
+        : t('theme.footerAlabaster');
+    }
+  };
 
   const applyTheme = (theme, announce = false) => {
     currentTheme = theme;
     html.setAttribute('data-theme', theme);
-    localStorage.setItem('sola-theme', theme);
+    try {
+      localStorage.setItem('sola-theme', theme);
+    } catch {
+      // 忽略存储受限异常
+    }
     field?.setTheme(theme);
-
-    const isObsidian = theme === 'obsidian';
-    if (toggleText) toggleText.textContent = isObsidian ? '曜石夜境' : '温石昼境';
-    if (heroThemeBtn) {
-      heroThemeBtn.querySelector('.btn__label').textContent = isObsidian
-        ? '切换温石昼境'
-        : '体验曜石夜境';
-    }
-    if (footerThemeLabel) {
-      footerThemeLabel.textContent = isObsidian
-        ? 'THEME · OBSIDIAN QUIET'
-        : 'THEME · WARM ALABASTER';
-    }
+    syncThemeLabels();
 
     if (announce) {
-      showToast(isObsidian ? '已切换至 · 曜石微光（深色展厅）' : '已切换至 · 温石宣纸（浅色建筑）');
+      showToast(theme === 'obsidian' ? t('theme.toastObsidian') : t('theme.toastAlabaster'));
     }
   };
 
   applyTheme(currentTheme, false);
+  onLangChange(syncThemeLabels);
 
   const toggle = () => {
     applyTheme(currentTheme === 'alabaster' ? 'obsidian' : 'alabaster', true);
@@ -271,6 +362,7 @@ function initTactileControls() {
   let ry = -100;
   let tx = -100;
   let ty = -100;
+  let activeCursorEl = null;
 
   window.addEventListener(
     'pointermove',
@@ -288,12 +380,20 @@ function initTactileControls() {
 
   document.querySelectorAll('[data-cursor]').forEach((el) => {
     el.addEventListener('pointerenter', () => {
+      activeCursorEl = el;
       ringLabel.textContent = el.getAttribute('data-cursor') || '';
       ring.classList.add('is-active');
     });
     el.addEventListener('pointerleave', () => {
+      if (activeCursorEl === el) activeCursorEl = null;
       ring.classList.remove('is-active');
     });
+  });
+
+  onLangChange(() => {
+    if (activeCursorEl) {
+      ringLabel.textContent = activeCursorEl.getAttribute('data-cursor') || '';
+    }
   });
 
   const animateRing = () => {
@@ -343,12 +443,14 @@ function initMaterialLab() {
 
   const renderSwatches = (swatches) => {
     if (!swatchesWrap) return;
+    const lang = getLang();
     swatchesWrap.innerHTML = '';
     swatches.forEach((item) => {
+      const localizedLabel = item.label[lang] || item.label.en;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'swatch';
-      btn.title = `点击复制 ${item.label} (${item.hex})`;
+      btn.title = t('lab.swatchTitle', { label: localizedLabel, hex: item.hex });
       btn.innerHTML = `
         <span class="swatch__chip" style="background-color: ${item.hex}"></span>
         <span class="swatch__hex">${item.hex}</span>
@@ -359,7 +461,8 @@ function initMaterialLab() {
         } catch {
           // 剪贴板不可用时静默回退
         }
-        showToast(`已复制高定色值 ${item.hex} · ${item.label}`);
+        const currentLabel = item.label[getLang()] || item.label.en;
+        showToast(t('lab.swatchCopied', { hex: item.hex, label: currentLabel }));
       });
       swatchesWrap.appendChild(btn);
     });
@@ -369,6 +472,7 @@ function initMaterialLab() {
     const data = MATERIALS[key];
     if (!data) return;
     activeKey = key;
+    const lang = getLang();
 
     options.forEach((btn) => {
       const active = btn.dataset.material === key;
@@ -381,7 +485,7 @@ function initMaterialLab() {
     });
 
     if (stageTint) stageTint.style.background = data.tint;
-    if (hudName) hudName.textContent = `${data.name} · ${data.en}`;
+    if (hudName) hudName.textContent = data.hudName[lang] || data.hudName.en;
     if (hudSpecs) hudSpecs.textContent = data.specs;
 
     renderSwatches(data.swatches);
@@ -394,6 +498,7 @@ function initMaterialLab() {
 
   exposureRange?.addEventListener('input', applyExposure);
   selectMaterial(activeKey);
+  onLangChange(() => selectMaterial(activeKey));
 }
 
 // ---------------------------------------------------------------------------
@@ -408,6 +513,16 @@ function initSplitViewer() {
   let currentPct = 52;
   let dragging = false;
 
+  const updateReadout = () => {
+    if (!readout) return;
+    const dayShare = Math.round(currentPct);
+    const nightShare = 100 - dayShare;
+    readout.textContent = t('lightSpace.readout', {
+      day: String(dayShare).padStart(2, '0'),
+      night: String(nightShare).padStart(2, '0'),
+    });
+  };
+
   const setSplit = (pct, smooth = false) => {
     currentPct = Math.min(96, Math.max(4, pct));
     if (smooth) {
@@ -417,11 +532,7 @@ function initSplitViewer() {
     viewer.style.setProperty('--split', `${currentPct.toFixed(1)}%`);
     viewer.setAttribute('aria-valuenow', String(Math.round(currentPct)));
 
-    if (readout) {
-      const dayShare = Math.round(currentPct);
-      const nightShare = 100 - dayShare;
-      readout.textContent = `DAYLIGHT ${String(dayShare).padStart(2, '0')}% / DUSK ${String(nightShare).padStart(2, '0')}%`;
-    }
+    updateReadout();
 
     presetBtns.forEach((btn) => {
       const target = Number(btn.dataset.splitPreset);
@@ -483,6 +594,7 @@ function initSplitViewer() {
   });
 
   setSplit(currentPct);
+  onLangChange(updateReadout);
 }
 
 // ---------------------------------------------------------------------------
@@ -521,10 +633,13 @@ function initGalleryAndDrawer() {
 
   const renderDrawer = (index) => {
     activeIndex = (index + CHAPTERS.length) % CHAPTERS.length;
-    const item = CHAPTERS[activeIndex];
+    const raw = CHAPTERS[activeIndex];
+    const lang = getLang();
+    const item = raw[lang] || raw.en;
+
     if (elChapter) elChapter.textContent = `${item.chapter} · ${item.status}`;
     if (elImg) {
-      elImg.src = item.image;
+      elImg.src = raw.image;
       elImg.alt = item.title;
     }
     if (elTitle) elTitle.textContent = item.title;
@@ -570,10 +685,14 @@ function initGalleryAndDrawer() {
     if (e.key === 'ArrowLeft') renderDrawer(activeIndex - 1);
     if (e.key === 'ArrowRight') renderDrawer(activeIndex + 1);
   });
+
+  // 初始化即同步一次当前语言内容，且语言切换时实时刷新抽屉
+  renderDrawer(activeIndex);
+  onLangChange(() => renderDrawer(activeIndex));
 }
 
 // ---------------------------------------------------------------------------
-// 8. 预约启幕表单与实时北京/本地时钟
+// 8. 预约启幕表单与实时本地时钟
 // ---------------------------------------------------------------------------
 function initWaitlistAndClock() {
   const form = document.getElementById('waitlist-form');
@@ -584,20 +703,24 @@ function initWaitlistAndClock() {
   const ticketEmail = document.getElementById('waitlist-ticket-email');
   const resetBtn = document.getElementById('waitlist-reset');
 
+  let hasValidationError = false;
+
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const email = (input?.value || '').trim();
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     if (!valid) {
+      hasValidationError = true;
       if (feedback) {
-        feedback.textContent = '请输入有效的电子邮箱地址，例如 name@studio.com';
+        feedback.textContent = t('invitation.invalidEmail');
         feedback.classList.add('is-error');
       }
       input?.focus();
       return;
     }
 
+    hasValidationError = false;
     if (feedback) {
       feedback.textContent = '';
       feedback.classList.remove('is-error');
@@ -609,10 +732,11 @@ function initWaitlistAndClock() {
 
     form.style.display = 'none';
     ticket?.classList.add('is-visible');
-    showToast(`预约席位已保留 · ${serial}`);
+    showToast(t('invitation.reservedToast', { serial }));
   });
 
   resetBtn?.addEventListener('click', () => {
+    hasValidationError = false;
     ticket?.classList.remove('is-visible');
     if (form) form.style.display = 'flex';
     if (input) {
@@ -629,16 +753,29 @@ function initWaitlistAndClock() {
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
     const ss = String(now.getSeconds()).padStart(2, '0');
-    clockEl.textContent = `LOCAL ${hh}:${mm}:${ss}`;
+    clockEl.textContent = t('footer.clock', { time: `${hh}:${mm}:${ss}` });
   };
   updateClock();
   setInterval(updateClock, 1000);
+
+  onLangChange(() => {
+    if (hasValidationError && feedback) {
+      feedback.textContent = t('invitation.invalidEmail');
+    }
+    updateClock();
+  });
 }
 
 // ---------------------------------------------------------------------------
 // 启动总入口
 // ---------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  initI18n({
+    onToggle: () => {
+      showToast(t('langToggle.toast'));
+    },
+  });
+
   const heroCanvas = document.getElementById('hero-canvas');
   const telX = document.getElementById('tel-x');
   const telY = document.getElementById('tel-y');

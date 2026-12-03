@@ -1,9 +1,11 @@
 /**
  * LUMA · 光境空间 — Apple 级空间与微交互主编排引擎
- * 涵盖：全站氛围色域实时同步、顶部吸顶毛玻璃深/浅自适应切换、1:1 滚动逐字点亮、
- * visionOS 3D 空间视差与分层拆解、物理胡克弹簧片、极光呼吸花瓣、实时光学透镜。
+ * 涵盖：双语国际化联动、全站氛围色域实时同步、顶部吸顶毛玻璃深/浅自适应切换、
+ * 1:1 滚动逐字/逐词点亮、visionOS 3D 空间视差与分层拆解、物理胡克弹簧片、
+ * 极光呼吸花瓣、实时光学透镜。
  */
 
+import { initI18n, getLang, getDict, onLangChange, t } from './i18n.js';
 import { MOODS, LiquidOrbStage } from './liquid-orb.js';
 import { MorphingTheater } from './theater.js';
 
@@ -28,6 +30,12 @@ function initMoodSystem(orbStage, theater) {
   const moodNameOut = document.getElementById('palette-active-name');
   const allMoodBtns = Array.from(document.querySelectorAll('[data-mood]'));
 
+  const syncMoodName = () => {
+    if (moodNameOut) {
+      moodNameOut.textContent = t(`mood.${currentKey}.name`);
+    }
+  };
+
   const applyMood = (key, announce = false) => {
     const mood = MOODS[key];
     if (!mood) return;
@@ -47,8 +55,9 @@ function initMoodSystem(orbStage, theater) {
       btn.setAttribute('aria-pressed', String(active));
     });
 
-    if (moodNameOut) moodNameOut.textContent = mood.name;
-    if (announce) showToast(`已切换光境情绪 · ${mood.name}`);
+    const displayName = t(`mood.${key}.name`);
+    if (moodNameOut) moodNameOut.textContent = displayName;
+    if (announce) showToast(t('toast.moodChanged', { name: displayName }));
   };
 
   allMoodBtns.forEach((btn) => {
@@ -56,6 +65,7 @@ function initMoodSystem(orbStage, theater) {
   });
 
   applyMood('aurora', false);
+  onLangChange(syncMoodName);
 
   return {
     cycleMood: () => {
@@ -66,7 +76,8 @@ function initMoodSystem(orbStage, theater) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. 1:1 滚动逐字点亮宣言舞台 (Scroll-Scrubbed Kinetic Typography)
+// 2. 1:1 滚动逐字/逐词点亮宣言舞台 (Scroll-Scrubbed Kinetic Typography)
+//    中文按单字拆分，英文按单词（保留词间空白节点）拆分，切换语言实时重算点亮状态
 // ---------------------------------------------------------------------------
 function initKineticTypography() {
   const section = document.getElementById('kinetic');
@@ -75,29 +86,7 @@ function initKineticTypography() {
   const meterPct = document.getElementById('kinetic-meter-pct');
   if (!section || !container) return;
 
-  const segments = [
-    { text: '光有了重量，', accent: false },
-    { text: '\n界面便有了呼吸。', accent: true },
-    { text: '\n在每一次轻触、滑动与停顿之间，', accent: false },
-    { text: '重新感知丝滑而克制的数字美学。', accent: false },
-  ];
-
-  container.innerHTML = '';
-  const charSpans = [];
-
-  segments.forEach((seg) => {
-    for (const ch of seg.text) {
-      if (ch === '\n') {
-        container.appendChild(document.createElement('br'));
-      } else {
-        const span = document.createElement('span');
-        span.className = seg.accent ? 'kinetic-char is-accent' : 'kinetic-char';
-        span.textContent = ch;
-        container.appendChild(span);
-        charSpans.push(span);
-      }
-    }
-  });
+  let unitSpans = [];
 
   const update = () => {
     const rect = section.getBoundingClientRect();
@@ -105,8 +94,8 @@ function initKineticTypography() {
     const raw = -rect.top / scrollable;
     const progress = Math.max(0, Math.min(1, raw));
 
-    const litCount = Math.round(progress * charSpans.length);
-    charSpans.forEach((span, idx) => {
+    const litCount = Math.round(progress * unitSpans.length);
+    unitSpans.forEach((span, idx) => {
       span.classList.toggle('is-lit', idx < litCount);
     });
 
@@ -114,9 +103,59 @@ function initKineticTypography() {
     if (meterPct) meterPct.textContent = `${String(Math.round(progress * 100)).padStart(3, '0')}%`;
   };
 
+  const renderSegments = (lang) => {
+    const segments = getDict(lang).kinetic.segments || [];
+    container.innerHTML = '';
+    unitSpans = [];
+
+    if (lang === 'zh') {
+      segments.forEach((seg) => {
+        for (const ch of seg.text) {
+          if (ch === '\n') {
+            container.appendChild(document.createElement('br'));
+          } else {
+            const span = document.createElement('span');
+            span.className = seg.accent ? 'kinetic-char is-accent' : 'kinetic-char';
+            span.textContent = ch;
+            container.appendChild(span);
+            unitSpans.push(span);
+          }
+        }
+      });
+    } else {
+      segments.forEach((seg) => {
+        const lines = seg.text.split('\n');
+        lines.forEach((line, lineIdx) => {
+          if (lineIdx > 0) {
+            container.appendChild(document.createElement('br'));
+          }
+          const tokens = line.split(/(\s+)/);
+          tokens.forEach((token) => {
+            if (!token) return;
+            if (/^\s+$/.test(token)) {
+              container.appendChild(document.createTextNode(token));
+            } else {
+              const span = document.createElement('span');
+              span.className = seg.accent
+                ? 'kinetic-char kinetic-word is-accent'
+                : 'kinetic-char kinetic-word';
+              span.textContent = token;
+              container.appendChild(span);
+              unitSpans.push(span);
+            }
+          });
+        });
+      });
+    }
+
+    update();
+  };
+
+  renderSegments(getLang());
+  onLangChange((lang) => renderSegments(lang));
+
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
-  update();
 }
 
 // ---------------------------------------------------------------------------
@@ -270,12 +309,26 @@ function initBentoToys() {
   // 玩具 B：Apple Watch 呼吸极光花瓣节奏切换
   const breatheStage = document.getElementById('breathe-stage');
   const breatheLabel = document.getElementById('breathe-label');
-  breatheStage?.addEventListener('click', () => {
-    const fast = breatheStage.classList.toggle('is-fast');
-    if (breatheLabel) {
-      breatheLabel.textContent = fast ? '轻律动模式 · 4s / 周期（点击切换）' : '深呼吸模式 · 8s / 周期（点击切换）';
+  const syncBreatheLabel = () => {
+    if (!breatheStage || !breatheLabel) return;
+    const fast = breatheStage.classList.contains('is-fast');
+    breatheLabel.textContent = t(fast ? 'toys.breathe.fast' : 'toys.breathe.slow');
+  };
+  const toggleBreathe = () => {
+    if (!breatheStage) return;
+    breatheStage.classList.toggle('is-fast');
+    syncBreatheLabel();
+  };
+
+  breatheStage?.addEventListener('click', toggleBreathe);
+  breatheStage?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleBreathe();
     }
   });
+  syncBreatheLabel();
+  onLangChange(syncBreatheLabel);
 
   // 玩具 C：实时光学玻璃放大透镜
   const loupeArena = document.getElementById('loupe-arena');
@@ -322,6 +375,7 @@ function initAdaptiveNav() {
 
   window.addEventListener('scroll', sync, { passive: true });
   window.addEventListener('resize', sync, { passive: true });
+  onLangChange(() => requestAnimationFrame(sync));
   sync();
 }
 
@@ -329,6 +383,8 @@ function initAdaptiveNav() {
 // 总入口
 // ---------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  initI18n();
+
   const orbCanvas = document.getElementById('hero-orb-canvas');
   let moodController = null;
 

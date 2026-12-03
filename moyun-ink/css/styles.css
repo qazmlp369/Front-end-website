@@ -27,7 +27,8 @@
   --line-strong: rgba(25, 27, 28, 0.28);
   --shadow-ink: 0 24px 56px -28px rgba(25, 27, 28, 0.18);
 
-  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-serif-cjk: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-serif: var(--font-serif-cjk);
   --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, Menlo, Consolas, monospace;
 
@@ -133,7 +134,7 @@ a {
   height: 24px;
   border: 1.5px solid var(--cinnabar);
   color: var(--cinnabar);
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-cjk);
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
@@ -323,6 +324,28 @@ a {
   transform: scaleX(1);
 }
 
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ink-btn--lang {
+  padding: 9px 13px;
+  min-width: 48px;
+  font-family: var(--font-serif-cjk);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  border-color: var(--line-strong);
+  color: var(--ink-mid);
+}
+
+.ink-btn--lang:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+
 /* ==========================================================================
    Section 1 · 首屏生宣水墨晕染画布 (Interactive Ink Canvas Hero)
    ========================================================================== */
@@ -472,6 +495,13 @@ a {
   letter-spacing: 0.06em;
 }
 
+.hero__toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+
 /* ==========================================================================
    Section 2 · 四季动态水墨山水长卷 (Four Seasons Scroll)
    ========================================================================== */
@@ -573,6 +603,7 @@ a {
 }
 
 .season-tab__seal {
+  font-family: var(--font-serif-cjk);
   font-size: 11px;
   padding: 1px 5px;
   border: 1px solid currentColor;
@@ -654,7 +685,7 @@ a {
   border-radius: 8px;
   border: 1px solid var(--line-strong);
   background-color: var(--bg-paper);
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-cjk);
   font-size: 18px;
   letter-spacing: 0.2em;
   outline: none;
@@ -764,11 +795,19 @@ a {
   padding: 14px 20px;
   border-bottom: 1px solid var(--line-fine);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 14px;
   font-family: var(--font-serif);
   font-size: 13px;
   color: var(--ink-mid);
+}
+
+.stamp-sheet__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .stamp-sheet__paper {
@@ -902,12 +941,38 @@ a {
 
 .fan-rib__char {
   writing-mode: vertical-rl;
-  font-family: var(--font-serif);
+  font-family: var(--font-serif-cjk);
   font-size: 16px;
   letter-spacing: 0.22em;
   color: var(--ink-deep);
   opacity: 0.84;
   z-index: 2;
+}
+
+.fan-caption {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mid);
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 280ms ease;
+}
+
+.fan-caption.is-fading {
+  opacity: 0;
+}
+
+.fan-art-group {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .fan-rib__wash {
@@ -1058,8 +1123,203 @@ a {
 }
 
 /* ==========================================================================
+   国际双语英文排版保护 (English Typography & Layout Safeguards)
+   ========================================================================== */
+html[data-lang="en"] {
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[data-lang="en"] .ink-btn {
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+html[data-lang="en"] .ink-btn--lang {
+  letter-spacing: 0.08em;
+}
+
+html[data-lang="en"] .brand__cn {
+  font-size: 18px;
+  letter-spacing: 0.16em;
+}
+
+html[data-lang="en"] .nav-menu {
+  gap: 20px;
+}
+
+html[data-lang="en"] .nav-item {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+html[data-lang="en"] .hero__title {
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+html[data-lang="en"] .hero__subtitle {
+  max-width: 540px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  letter-spacing: 0.01em;
+  line-height: 1.68;
+}
+
+/* 英文模式下将竖排题跋优雅转为横排美术馆边注，避免英文竖排生硬堆叠 */
+html[data-lang="en"] .hero__vertical {
+  writing-mode: horizontal-tb;
+  text-orientation: initial;
+  align-items: flex-start;
+  max-width: 268px;
+  padding: 14px 0 14px 20px;
+  border-right: none;
+  border-left: 1px solid var(--line-fine);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.015em;
+  line-height: 1.6;
+  gap: 10px;
+}
+
+html[data-lang="en"] .hero__vertical .seal-mark {
+  font-style: normal;
+  margin-top: 2px;
+}
+
+html[data-lang="en"] .pigment-bar {
+  flex-wrap: wrap;
+}
+
+html[data-lang="en"] .pigment-bar__label,
+html[data-lang="en"] .pigment-btn {
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .hero__hint {
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .section-title {
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+html[data-lang="en"] .section-title__en {
+  margin-left: 10px;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+}
+
+html[data-lang="en"] .section-desc {
+  max-width: 460px;
+  line-height: 1.72;
+}
+
+/* 四季长卷右上诗笺：英文态优雅横排 */
+html[data-lang="en"] .scroll-poem-box {
+  writing-mode: horizontal-tb;
+  text-orientation: initial;
+  max-width: 316px;
+  padding: 14px 18px;
+  gap: 6px;
+}
+
+html[data-lang="en"] .scroll-poem__title {
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+html[data-lang="en"] .scroll-poem__line {
+  font-size: 14.5px;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+html[data-lang="en"] .season-tab {
+  padding: 8px 15px;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .seal-label {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .seal-text-input {
+  letter-spacing: 0.14em;
+}
+
+html[data-lang="en"] .word-chip {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .toggle-pair button {
+  padding: 6px 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+html[data-lang="en"] .stamp-sheet__head {
+  font-size: 14px;
+}
+
+/* 宣纸试印笺题诗：英文态优雅横排右对齐 */
+html[data-lang="en"] .stamp-sheet__poem {
+  writing-mode: horizontal-tb;
+  text-orientation: initial;
+  top: 22px;
+  right: 26px;
+  max-width: 280px;
+  text-align: right;
+  font-style: italic;
+  font-size: 16.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+
+html[data-lang="en"] .fan-caption {
+  font-style: italic;
+  font-size: 15.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+html[data-lang="en"] .fan-slider-box {
+  font-size: 14px;
+}
+
+html[data-lang="en"] .guqin-note-display {
+  font-size: 16.5px;
+  letter-spacing: 0.04em;
+}
+
+html[data-lang="en"] .footer-inner {
+  letter-spacing: 0.04em;
+}
+
+html[data-lang="en"] .ink-toast {
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
    响应式适配
    ========================================================================== */
+@media (max-width: 1060px) {
+  html[data-lang="en"] .brand__en {
+    display: none;
+  }
+
+  html[data-lang="en"] .nav-menu {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 920px) {
   .nav-menu {
     display: none;
@@ -1079,6 +1339,20 @@ a {
 }
 
 @media (max-width: 600px) {
+  .brand__en {
+    display: none;
+  }
+
+  .nav-actions .ink-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .nav-actions .ink-btn--lang {
+    padding: 7px 10px;
+    min-width: 40px;
+  }
+
   .scroll-poem-box {
     display: none;
   }
@@ -1088,7 +1362,19 @@ a {
   }
 
   .fan-stage {
-    height: 320px;
+    height: 340px;
+    padding-bottom: 30px;
+  }
+
+  .fan-caption {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    font-size: 12px;
+  }
+
+  html[data-lang="en"] .fan-caption {
+    font-size: 13px;
   }
 
   .fan-assembly {

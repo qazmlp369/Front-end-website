@@ -208,19 +208,33 @@
         });
       });
 
-      const soundBtn = document.getElementById('btn-flip-sound');
-      if (soundBtn) {
-        soundBtn.addEventListener('click', () => {
+      this.soundBtn = document.getElementById('btn-flip-sound');
+      if (this.soundBtn) {
+        this.updateSoundLabel();
+        this.soundBtn.addEventListener('click', () => {
           this.soundOn = !this.soundOn;
-          soundBtn.textContent = this.soundOn ? '机械微声：开' : '机械微声：关';
-          soundBtn.classList.toggle('is-active', this.soundOn);
+          this.updateSoundLabel();
+          this.soundBtn.classList.toggle('is-active', this.soundOn);
           if (this.soundOn) this.playTick(1);
         });
+      }
+
+      if (window.KinetaI18n && typeof window.KinetaI18n.onChange === 'function') {
+        window.KinetaI18n.onChange(() => this.updateSoundLabel());
       }
 
       const sweepBtn = document.getElementById('btn-flip-sweep');
       if (sweepBtn) {
         sweepBtn.addEventListener('click', () => this.triggerSweep());
+      }
+    }
+
+    updateSoundLabel() {
+      if (!this.soundBtn) return;
+      if (window.KinetaI18n && typeof window.KinetaI18n.t === 'function') {
+        this.soundBtn.textContent = window.KinetaI18n.t(this.soundOn ? 'act4.soundOn' : 'act4.soundOff');
+      } else {
+        this.soundBtn.textContent = this.soundOn ? 'Audio: On' : 'Audio: Off';
       }
     }
 

@@ -1,18 +1,22 @@
-# KINETA · 动形展馆
+# KINETA · Kinetic Museum (`动形展馆`)
 
-**新瑞士国际主义 × 100vh 横向手风琴五幕动态平面与色彩动力学美术馆**
+**Neo-Swiss Internationalism × 100vh Five-Act Horizontal Accordion Kinetic Graphic & Color Dynamics Museum**  
+*新瑞士国际主义 × 100vh 横向手风琴五幕动态平面与色彩动力学美术馆*
 
-摒弃传统上下滚屏与细衬线模板，采用全视口五根顶天立地撞色手风琴立柱与超粗黑几何排印，点击任意立柱以物理弹簧推拉转场横向展开为独立光学与平面艺术装置展厅。
+**Live Demo:** [https://kineta-studio-2026.netlify.app](https://kineta-studio-2026.netlify.app)
 
-## 五幕动态装置
+Rejecting conventional vertical scrolling and delicate serif templates, **KINETA** locks the entire viewport to `100vh` with five full-height high-contrast accordion pillars and bold geometric Neo-Swiss typography. Clicking any pillar expands it with spring-physics transitions into an independent optical or kinetic graphic installation—complete with live English / Chinese bilingual switching (`EN` / `中文`) in the masthead rail.
 
-1. **01 · ELASTIC GRID（国际朱橙 `#FF3B1D`）** — 阻尼弹簧质点瑞士网格、建筑透视块形变、点击冲击波与三种构图切换。
-2. **02 · KINETIC TYPE（克莱因蓝 `#0038FF`）** — 支持实时输入任意中英文词组的 60fps 先锋动态排印海报（波浪剪切 / 力场斥散 / 透视挤压）。
-3. **03 · MOIRÉ OPTICS（酸性荧柠 `#D9FF00`）** — 高精密欧普艺术多层几何光栅干涉仪，支持点击钉住多层光栅叠加三重干涉。
-4. **04 · FLIP-DOT WALL（丝绒碳黑 `#0E0E11`）** — 3D 机械磁力翻牌矩阵墙，内置触控涟漪、实时机械翻牌钟、立体波浪与自由涂鸦（含可选电磁微声）。
-5. **05 · RISO PRINT LAB（孔版暖白 `#F3F1EC`）** — Risograph 三色半调油墨正片叠底工作台，直接手拖错位套印，支持三套原创版画母版并一键导出高清 PNG 海报。
+## Five Kinetic Acts
 
-## 快捷操作
+1. **01 · ELASTIC GRID (`#FF3B1D` International Vermilion)** — Damped spring-mass Swiss lattice with deforming architectural blocks, radial shockwaves, attract/repel force fields, and three structural layouts (*Ortho Grid / Polar Ring / Swiss Shear*).
+2. **02 · KINETIC TYPE (`#0038FF` Klein Blue)** — Real-time 60fps avant-garde typographic poster generator supporting custom English & Chinese phrases across three motion engines (*Stretch / Wave Slice / Repel*), bilingual Swiss presets, and palette inversion.
+3. **03 · MOIRÉ OPTICS (`#D9FF00` Acid Lime)** — High-precision Op-Art geometric grating interferometer (*Rings / Lines / Sunburst*) with adjustable density and click-to-pin multi-layer wave interference.
+4. **04 · FLIP-DOT WALL (`#0E0E11` Velvet Carbon)** — 3D electromagnetic flip-dot matrix wall with *Live Clock*, *Touch Ripple*, *Kinetic Wave*, *Freehand Draw*, full-screen sweep, and optional Web Audio mechanical click synthesis.
+5. **05 · RISO PRINT LAB (`#F3F1EC` Halftone Paper)** — 3-color Risograph multiply halftone overprint workbench (*Cyan / Magenta / Yellow*). Drag individual ink plates directly on canvas across three Bauhaus editions (*Eclipse / Stairs / Optic*) and export high-resolution PNG posters.
 
-- 点击任意立柱或收折彩色书脊切换展幕
-- 键盘 `←` / `→` 切换相邻展幕，`1`–`5` 直达对应展幕，`Esc` 回归五柱全景总览
+## Navigation & Bilingual Protocol
+
+- Click any pillar cover or collapsed color spine to switch acts; click the top-left Bauhaus mark or `⊞ OVERVIEW` to return to the five-act overview.
+- **Keyboard shortcuts:** `←` / `→` for previous/next act, `1`–`5` to jump directly to an act, and `Esc` to return to overview.
+- **Bilingual i18n (`EN` / `中文`):** Zero-dependency `./js/i18n.js` supporting `?lang=en` / `?lang=zh` URL override, `localStorage('archive-lang')` persistence, and automatic browser language detection (`zh*` → Chinese, all others → English).

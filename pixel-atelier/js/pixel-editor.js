@@ -5,6 +5,7 @@
  */
 
 import { sfx } from './sfx.js';
+import { t } from './i18n.js';
 
 const SIZE = 16;
 
@@ -198,13 +199,16 @@ export class PixelEditor {
   buildPalette() {
     if (!this.paletteEl) return;
     this.paletteEl.innerHTML = '';
-    PALETTE.forEach((hex) => {
+    PALETTE.forEach((hex, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'color-chip';
       btn.style.backgroundColor = hex;
-      btn.title = hex;
       btn.dataset.color = hex;
+      btn.dataset.colorIndex = String(idx);
+      const label = `${t(`editor.color.${idx}`)} (${hex})`;
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
       if (hex === this.currentColor) btn.classList.add('is-selected');
       btn.addEventListener('click', () => {
         this.selectColor(hex);
@@ -212,6 +216,16 @@ export class PixelEditor {
         sfx.playClick();
       });
       this.paletteEl.appendChild(btn);
+    });
+  }
+
+  refreshLanguage() {
+    this.paletteEl?.querySelectorAll('.color-chip').forEach((chip) => {
+      const idx = chip.dataset.colorIndex;
+      const hex = chip.dataset.color;
+      const label = `${t(`editor.color.${idx}`)} (${hex})`;
+      chip.title = label;
+      chip.setAttribute('aria-label', label);
     });
   }
 
@@ -242,7 +256,7 @@ export class PixelEditor {
       if (picked) {
         this.selectColor(picked);
         this.setTool('draw');
-        this.onToast?.(`已吸取色值 ${picked}`);
+        this.onToast?.(t('editor.toast.pick', { hex: picked }));
         sfx.playClick();
       }
       return;
@@ -323,7 +337,7 @@ export class PixelEditor {
     link.href = out.toDataURL('image/png');
     link.click();
     sfx.playMail();
-    this.onToast?.('已导出 512×512 高清无锯齿 PNG 像素作品！');
+    this.onToast?.(t('editor.toast.export'));
   }
 
   bindControls() {
@@ -339,7 +353,7 @@ export class PixelEditor {
       this.mirror = !this.mirror;
       mirrorBtn.classList.toggle('is-active', this.mirror);
       sfx.playClick();
-      this.onToast?.(this.mirror ? '已开启左右镜像对称绘制' : '已关闭镜像对称');
+      this.onToast?.(t(this.mirror ? 'editor.toast.mirrorOn' : 'editor.toast.mirrorOff'));
     });
 
     document.getElementById('editor-undo')?.addEventListener('click', () => {
@@ -354,20 +368,21 @@ export class PixelEditor {
       this.pixels.fill(null);
       this.renderAll();
       sfx.playClick();
-      this.onToast?.('画布已清空');
+      this.onToast?.(t('editor.toast.clear'));
     });
 
     document.querySelectorAll('[data-pixel-preset]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.loadPreset(btn.dataset.pixelPreset);
-        this.onToast?.(`已载入像素模板 · ${btn.textContent.trim()}`);
+        const key = btn.dataset.pixelPreset;
+        this.loadPreset(key);
+        this.onToast?.(t('editor.toast.preset', { name: t(`editor.preset.${key}`) }));
       });
     });
 
     document.getElementById('editor-send-pet')?.addEventListener('click', () => {
       this.onSendToDiorama?.([...this.pixels]);
       sfx.playMystery();
-      this.onToast?.('已派往首屏天台！快回到顶部看你的专属精灵跟着跑吧');
+      this.onToast?.(t('editor.toast.sent'));
       document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' });
     });
 

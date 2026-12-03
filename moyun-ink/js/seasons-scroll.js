@@ -3,10 +3,10 @@
  * 5 层叠加淡墨山峦 + 缓慢流动云岚 + 指针景深视差 + 春雨/夏萤/秋枫/冬雪丝滑流体切换。
  */
 
+import { t, onLanguageChange } from './i18n.js';
+
 const SEASONS = {
   spring: {
-    title: '春 · 烟雨青黛',
-    line: '杏花微雨润远岫，一纸青黛入江南。',
     meta: 'SEASON 01 // SPRING · CELADON & MIST',
     skyTop: [224, 232, 224],
     skyBot: [243, 239, 230],
@@ -15,8 +15,6 @@ const SEASONS = {
     particle: 'rain',
   },
   summer: {
-    title: '夏 · 荷风石绿',
-    line: '翠微深处闻蝉噪，萤火轻点半池烟。',
     meta: 'SEASON 02 // SUMMER · MALACHITE & FIREFLIES',
     skyTop: [212, 226, 224],
     skyBot: [238, 240, 231],
@@ -25,8 +23,6 @@ const SEASONS = {
     particle: 'firefly',
   },
   autumn: {
-    title: '秋 · 霜林赭金',
-    line: '万山渐染霜林醉，孤鸿掠过夕阳迟。',
     meta: 'SEASON 03 // AUTUMN · OCHRE & MAPLE',
     skyTop: [234, 218, 198],
     skyBot: [245, 236, 222],
@@ -35,8 +31,6 @@ const SEASONS = {
     particle: 'leaf',
   },
   winter: {
-    title: '冬 · 踏雪松烟',
-    line: '千山墨色凝寒雪，独留素白照清心。',
     meta: 'SEASON 04 // WINTER · PINE INK & SNOW',
     skyTop: [216, 221, 226],
     skyBot: [244, 243, 240],
@@ -46,11 +40,11 @@ const SEASONS = {
   },
 };
 
-const lerp = (a, b, t) => a + (b - a) * t;
-const lerpRGB = (c, tgt, t) => {
-  c[0] = lerp(c[0], tgt[0], t);
-  c[1] = lerp(c[1], tgt[1], t);
-  c[2] = lerp(c[2], tgt[2], t);
+const lerp = (a, b, tVal) => a + (b - a) * tVal;
+const lerpRGB = (c, tgt, tVal) => {
+  c[0] = lerp(c[0], tgt[0], tVal);
+  c[1] = lerp(c[1], tgt[1], tVal);
+  c[2] = lerp(c[2], tgt[2], tVal);
 };
 
 export class SeasonsScroll {
@@ -80,6 +74,14 @@ export class SeasonsScroll {
     this.particles = [];
 
     this.init();
+  }
+
+  updateSeasonText(key = this.seasonKey) {
+    const data = SEASONS[key];
+    if (!data) return;
+    if (this.poemTitle) this.poemTitle.textContent = t(`seasons.${key}Title`);
+    if (this.poemLine) this.poemLine.textContent = t(`seasons.${key}Line`);
+    if (this.metaEl) this.metaEl.textContent = data.meta;
   }
 
   init() {
@@ -116,6 +118,9 @@ export class SeasonsScroll {
       });
     });
 
+    this.updateSeasonText(this.seasonKey);
+    onLanguageChange(() => this.updateSeasonText(this.seasonKey));
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         this.visible = entries[0]?.isIntersecting ?? true;
@@ -141,12 +146,9 @@ export class SeasonsScroll {
 
   switchSeason(key) {
     this.seasonKey = key;
-    const data = SEASONS[key];
     this.poemBox?.classList.add('is-fading');
     setTimeout(() => {
-      if (this.poemTitle) this.poemTitle.textContent = data.title;
-      if (this.poemLine) this.poemLine.textContent = data.line;
-      if (this.metaEl) this.metaEl.textContent = data.meta;
+      this.updateSeasonText(key);
       this.poemBox?.classList.remove('is-fading');
     }, 240);
   }

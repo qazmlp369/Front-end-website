@@ -193,11 +193,33 @@ button {
 .rail__footer {
   width: 100%;
   border-top: var(--border-w) solid var(--ink-black);
-  padding: 12px 0;
+  padding: 10px 0 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+}
+
+.rail__lang {
+  width: 40px;
+  height: 24px;
+  border: 1.5px solid var(--ink-black);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.rail__lang:hover,
+.rail__lang:focus-visible {
+  background: var(--ink-black);
+  color: #D9FF00;
 }
 
 .rail__counter {
@@ -380,6 +402,7 @@ button {
 
 .cover__visual {
   flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -388,6 +411,7 @@ button {
 
 .glyph-svg {
   width: min(76%, 200px);
+  max-height: 100%;
   height: auto;
   transition: transform 520ms var(--ease-spring);
 }
@@ -566,6 +590,8 @@ button {
 }
 
 .stage-bar__hint {
+  flex: 1;
+  min-width: 0;
   font-size: 12.5px;
   color: var(--p-soft);
   white-space: nowrap;
@@ -586,6 +612,7 @@ button {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
+  white-space: nowrap;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
@@ -773,6 +800,104 @@ button {
 }
 
 /* ==========================================================================
+   英文态国际排印保护 (html[data-lang="en"])
+   针对英文长词与 100vh 锁屏布局精调字号、字距与控台留白，杜绝溢出与折行
+   ========================================================================== */
+html[data-lang="en"] .rail__lang {
+  font-family: "Noto Sans SC", var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+html[data-lang="en"] .rail__brand {
+  font-size: clamp(11px, 1.5vh, 13.5px);
+  letter-spacing: 0.16em;
+  gap: 8px;
+}
+
+html[data-lang="en"] .rail__brand-zh {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(10px, 1.35vh, 12px);
+  letter-spacing: 0.14em;
+}
+
+html[data-lang="en"] .cover__bottom {
+  padding-top: 14px;
+  gap: 8px;
+}
+
+html[data-lang="en"] .cover__en {
+  font-size: clamp(1.12rem, 1.56vw, 1.56rem);
+  line-height: 0.96;
+}
+
+html[data-lang="en"] .cover__zh {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.88vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+html[data-lang="en"] .cover__summary {
+  font-size: clamp(11px, 0.84vw, 12px);
+  line-height: 1.45;
+  max-width: 30ch;
+}
+
+html[data-lang="en"] .cover__cta {
+  margin-top: 4px;
+  padding: 7px 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+html[data-lang="en"] .spine__label {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+html[data-lang="en"] .stage-bar__title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+html[data-lang="en"] .stage-bar__hint {
+  font-size: 12px;
+}
+
+html[data-lang="en"] .swiss-btn {
+  padding: 7px 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+html[data-lang="en"] .dock-cell {
+  padding: 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+html[data-lang="en"] .dock-input-wrap {
+  min-width: 214px;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+html[data-lang="en"] .dock-input {
+  width: 144px;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
    响应式适配（平板与移动端平滑转为纵向手风琴，确保交互丝滑不挤压）
    ========================================================================== */
 @media (max-width: 960px) {
@@ -804,10 +929,17 @@ button {
     flex-direction: row;
   }
 
-  .rail__brand {
+  .rail__brand,
+  html[data-lang="en"] .rail__brand {
     writing-mode: horizontal-tb;
     transform: none;
     font-size: 13px;
+    letter-spacing: 0.14em;
+  }
+
+  html[data-lang="en"] .rail__brand-zh {
+    font-size: 11px;
+    letter-spacing: 0.1em;
   }
 
   .rail__footer {
@@ -815,6 +947,13 @@ button {
     border-top: none;
     padding: 0;
     flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rail__lang {
+    width: 38px;
+    height: 24px;
   }
 
   .rail__keys {
@@ -887,6 +1026,13 @@ button {
   }
 
   .stage-bar__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .rail__brand-sep,
+  .rail__brand-zh {
     display: none;
   }
 }

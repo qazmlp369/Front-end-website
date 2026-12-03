@@ -6,28 +6,24 @@
 
 export const MOODS = {
   aurora: {
-    name: '极光星海 · Aurora',
     css: { a: '#5E8BFF', b: '#A86BFF', c: '#38E4D8', glow: 'rgba(94, 139, 255, 0.36)' },
     c1: [94, 139, 255],
     c2: [168, 107, 255],
     c3: [56, 228, 216],
   },
   solstice: {
-    name: '琥珀暮金 · Solstice',
     css: { a: '#FF8A4C', b: '#FF4F7B', c: '#FFD27A', glow: 'rgba(255, 138, 76, 0.38)' },
     c1: [255, 138, 76],
     c2: [255, 79, 123],
     c3: [255, 210, 122],
   },
   viridian: {
-    name: '翡翠极地 · Viridian',
     css: { a: '#2ED3A7', b: '#2A7FFF', c: '#A3F7D2', glow: 'rgba(46, 211, 167, 0.36)' },
     c1: [46, 211, 167],
     c2: [42, 127, 255],
     c3: [163, 247, 210],
   },
   titanium: {
-    name: '液态钛银 · Prism',
     css: { a: '#C4CDD9', b: '#7C8BA1', c: '#F5F7FA', glow: 'rgba(196, 205, 217, 0.32)' },
     c1: [196, 205, 217],
     c2: [124, 139, 161],

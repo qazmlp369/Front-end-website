@@ -1,64 +1,76 @@
-# Front-End Website · 多风格前端创意展示合集容器
+# Front-End Website · Multi-Style Interactive Showcase Archive
 
-本仓库是一个**可扩展的纯静态前端网站合集容器**，每个一级子目录对应一座完全独立的前端可交互网站，并配备根目录合集总导航门户（`index.html`）。
+<p align="left">
+  <strong>English</strong> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-- **合集总门户公网入口（六站一体）**：https://frontend-archive-2026.netlify.app
-- **GitHub 开源仓库**：https://github.com/qazmlp369/Front-end-website
+A curated, zero-dependency static **multi-site frontend showcase container** featuring **6 distinct interactive web experiences** — from architectural minimalism and cozy pixel art to Apple-style liquid glass, contemporary Chinese ink art, Swiss kinetic typography, and 2D Chinese animated cinema.
+
+- **Unified Live Archive (All 6 Sites + Hub)**: https://frontend-archive-2026.netlify.app
+- **Direct English Entry**: https://frontend-archive-2026.netlify.app/?lang=en
+- **Source Repository**: https://github.com/qazmlp369/Front-end-website
+
+> Every page in this archive supports **automatic browser language detection** (English for international visitors, Chinese for `zh-*` locales), **one-click `EN / 中文` switching**, shared cross-site language memory (`localStorage`), and direct `?lang=en` / `?lang=zh` links.
 
 ---
 
-## 已收录网站列表
+## Included Showcase Sites
 
-| 编号 | 网站名称 | 设计风格与核心交互 | 仓库目录 | 独立线上访问 |
+| No. | Site | Aesthetic & Core Interactions | Directory | Standalone Live URL |
 | :--- | :--- | :--- | :--- | :--- |
-| `01` | **SOLA · 素境** | 现代建筑极简风 · 温石/曜石双高定切换、物理光影场、材质光感实验室、昼夜建筑对比滑块、Bento 策展抽屉 | [`sola-showcase/`](./sola-showcase/) | https://sola-atelier-2026.netlify.app |
-| `02` | **PIXEL ATELIER · 像素工坊** | 现代治愈像素风 · 暖阳/午夜/掌机三卡带换肤、可玩微缩天台、16×16 像素画板精灵联动、Hi-Bit 三联画廊 JRPG 展签、Web Audio 8-bit 音乐盒 | [`pixel-atelier/`](./pixel-atelier/) | https://pixel-atelier-2026.netlify.app |
-| `03` | **LUMA · 光境空间** | Apple 液态空间风 · 深空黑×陶瓷白交替、实时液态虹彩球、1:1 滚动逐字点亮、visionOS 3D 空间拆解、四幕丝滑光幕剧场与物理弹簧微交互 | [`luma-space/`](./luma-space/) | https://luma-space-2026.netlify.app |
-| `04` | **墨韵 · MÒYÙN** | 当代新中式水墨风 · 生宣素昼/松烟夜墨双境、挥毫水墨画布、四季视差长卷、朱砂篆刻落印与 PNG 导出、动态竹骨折扇与五声古琴丝弦 | [`moyun-ink/`](./moyun-ink/) | https://moyun-ink-2026.netlify.app |
-| `05` | **KINETA · 动形展馆** | 新瑞士国际主义动态平面风 · 100vh 五幕撞色手风琴推拉转场、弹性张力网格、可自定义动力学排印、欧普莫尔干涉仪、3D 机械翻牌矩阵墙与可导出 PNG 的 Risograph 三色孔版叠印台 | [`kineta-studio/`](./kineta-studio/) | https://kineta-studio-2026.netlify.app |
-| `06` | **瑞象 · RÙI** | 2D 唯美国漫电影互动影院 · 故宫红釉双开宫门转场、竖排片名题跋与电影字幕、高桩雄狮逐日、同机位三面四川川剧瞬息变脸、红棠游鲤、敦煌飞天流霞与长安上元灯海 | [`rui-heritage/`](./rui-heritage/) | https://rui-heritage-2026.netlify.app |
+| `01` | **SOLA** | Architectural Minimalist Gallery · Warm Alabaster / Obsidian dual themes, interactive caustic light canvas, material light lab, day/night architectural slider, Bento curation drawer | [`sola-showcase/`](./sola-showcase/) | https://sola-atelier-2026.netlify.app |
+| `02` | **PIXEL ATELIER** | Cozy Modern Pixel Playground · Sunny / Midnight / Handheld 3-cartridge palettes, interactive pixel rooftop, 16×16 sprite editor synced to hero pets, Hi-Bit gallery with JRPG plaques, Web Audio 8-bit music box | [`pixel-atelier/`](./pixel-atelier/) | https://pixel-atelier-2026.netlify.app |
+| `03` | **LUMA** | Apple Liquid Glass & Spatial UI · Deep space black × ceramic white cadence, real-time iridescent glass orb, scroll-synced kinetic typography, visionOS 3D layer breakdown, 4-act light theater & spring micro-interactions | [`luma-space/`](./luma-space/) | https://luma-space-2026.netlify.app |
+| `04` | **MÒYÙN (墨韵)** | Contemporary Chinese Ink & Paper · Xuan paper day / pine-soot night modes, live ink-wash brush canvas, 4-season parallax scroll, digital cinnabar seal carving with PNG export, folding bamboo fan & pentatonic guqin strings | [`moyun-ink/`](./moyun-ink/) | https://moyun-ink-2026.netlify.app |
+| `05` | **KINETA** | Neo-Swiss Kinetic Graphic Museum · 100vh 5-act horizontal accordion, elastic spring lattice, customizable kinetic typography, op-art moiré interferometer, 3D mechanical split-flap wall & 3-color Risograph studio with PNG export | [`kineta-studio/`](./kineta-studio/) | https://kineta-studio-2026.netlify.app |
+| `06` | **RÙI (瑞象)** | 2D Chinese Animated Cinema · Palace-red double doors transition, hold-to-charge lion dance drum, drag-to-reveal 3-mask Sichuan opera face-changing, Begonia twin koi, freehand Dunhuang silk ribbons & Chang'an sky lanterns | [`rui-heritage/`](./rui-heritage/) | https://rui-heritage-2026.netlify.app |
 
 ---
 
-## 仓库目录结构
+## Repository Structure
 
 ```text
-front-end-website/
-├── index.html          # 合集总导航门户页（点击卡片直接进入各个子网站）
-├── server.mjs          # 统一本地预览服务器（自动处理子目录尾部斜杠）
-├── netlify.toml        # 整仓静态发布配置
-├── README.md           # 合集总览文档
-├── sola-showcase/      # 网站 01：SOLA · 素境
-├── pixel-atelier/      # 网站 02：PIXEL ATELIER · 像素工坊
-├── luma-space/         # 网站 03：LUMA · 光境空间
-├── moyun-ink/          # 网站 04：墨韵 · MÒYÙN
-├── kineta-studio/      # 网站 05：KINETA · 动形展馆
-└── rui-heritage/       # 网站 06：瑞象 · RÙI
+Front-end-website/
+├── index.html          # Unified archive hub (bilingual EN/ZH, category filters, light/dark themes)
+├── server.mjs          # Zero-dependency local preview server (handles subdirectory trailing slashes)
+├── netlify.toml        # Static deployment configuration
+├── README.md           # English documentation (default)
+├── README.zh-CN.md     # Chinese documentation
+├── sola-showcase/      # Site 01: SOLA
+├── pixel-atelier/      # Site 02: PIXEL ATELIER
+├── luma-space/         # Site 03: LUMA
+├── moyun-ink/          # Site 04: MÒYÙN
+├── kineta-studio/      # Site 05: KINETA
+└── rui-heritage/       # Site 06: RÙI
 ```
 
 ---
 
-## 本地一键预览全部网站
+## Run Locally
 
-在仓库根目录运行：
+Zero build step required — Node.js alone launches the entire archive:
 
 ```bash
 node server.mjs
 ```
 
-打开 http://127.0.0.1:4175 即可进入合集总门户，点击任意卡片即可畅游对应子网站：
-- 总门户：http://127.0.0.1:4175/
-- SOLA · 素境：http://127.0.0.1:4175/sola-showcase/
-- PIXEL ATELIER · 像素工坊：http://127.0.0.1:4175/pixel-atelier/
-- LUMA · 光境空间：http://127.0.0.1:4175/luma-space/
-- 墨韵 · MÒYÙN：http://127.0.0.1:4175/moyun-ink/
-- KINETA · 动形展馆：http://127.0.0.1:4175/kineta-studio/
-- 瑞象 · RÙI：http://127.0.0.1:4175/rui-heritage/
+Open http://127.0.0.1:4175 to browse the unified hub, or visit any site directly:
+- Archive Hub: http://127.0.0.1:4175/
+- SOLA: http://127.0.0.1:4175/sola-showcase/
+- PIXEL ATELIER: http://127.0.0.1:4175/pixel-atelier/
+- LUMA: http://127.0.0.1:4175/luma-space/
+- MÒYÙN: http://127.0.0.1:4175/moyun-ink/
+- KINETA: http://127.0.0.1:4175/kineta-studio/
+- RÙI: http://127.0.0.1:4175/rui-heritage/
 
 ---
 
-## 如何继续添加新网站
+## Adding a New Site
 
-1. 在本仓库根目录新建一个纯英文短横线文件夹（例如 `my-next-site/`），内部确保静态资源使用相对路径（`./css/...`、`./js/...`、`./assets/...`）；
-2. 打开根目录的 `index.html`，在顶部 `SITES` 数组中追加一条新网站的标题、标签、简介、封面图和路径（`./my-next-site/`）；
-3. 执行 `git add . && git commit && git push origin main` 推送至 GitHub 即可完成收录。
+1. Create a new kebab-case directory at the repository root (e.g. `my-next-site/`) using relative asset paths (`./css/...`, `./js/...`, `./assets/...`).
+2. Register its bilingual metadata inside the `SITES` array in `index.html`.
+3. Commit and push to `main`:
+
+```bash
+git add . && git commit -m "feat: add new site" && git push origin main
+```

@@ -1,13 +1,21 @@
-# LUMA · 光境空间
+# LUMA Spatial · 光境空间
 
-> **在线体验地址**：https://luma-space-2026.netlify.app
+> **Live Demo**: https://luma-space-2026.netlify.app
 >
-> 致敬 Apple Liquid Glass 与 visionOS 空间交互美学的纯前端体验站——零虚构产品参数，专注于高级黑白配色布局、60fps 丝滑过渡动画与新奇微交互。
+> A pure native web interactive study inspired by Apple Liquid Glass and visionOS spatial aesthetics — zero fabricated product specs, focused on high-contrast monochrome rhythm, 60fps fluid transitions, and tactile micro-interactions.
+>
+> *致敬 Apple Liquid Glass 与 visionOS 空间交互美学的纯原生中英双语视觉体验站。*
 
-## 五大核心交互体验
+## Five Core Experiences
 
-- **首屏实时液态虹彩玻璃球**：60fps 流体形变与屏幕叠加光学折射，指针牵引跟随、点击激发涟漪并丝滑切换四套情绪色域。
-- **1:1 滚动逐字点亮宣言**：Apple 官网招牌粘性滚动叙事，滚轮驱动文字逐字从幽暗柔灰点亮为纯粹雪白与极光高光。
-- **visionOS 3D 空间分层玻璃视窗**：四层半透明液态玻璃沿真实 Z 轴立体叠放，支持光标景深视差、镜面高光扫过，以及「沉浸平视 / 立体漫游 / 空间拆解」弹性滑块切换。
-- **陶瓷白画廊 × 液态胶囊切换剧场**：黑白双幕视觉反转，在「极光流场 / 磁力秩序 / 空间声环 / 光学棱镜」四幕可触摸视觉场间丝滑形变切换。
-- **新奇微交互 Bento 矩阵**：胡克定律物理弹簧悬浮片、Apple Watch 式极光呼吸花瓣、实时光学放大透镜与全局四重氛围色球。
+- **Real-Time Iridescent Liquid Orb**: 60fps organic harmonic deformation with screen-blended optical layers, cursor attraction, click ripples, and smooth transitions across four ambient spectra (`Aurora`, `Solstice`, `Viridian`, `Prism`).
+- **1:1 Scroll-Scrubbed Manifesto**: Sticky scroll-driven kinetic typography inspired by Apple product stories — illuminates character-by-character in Chinese and word-by-word in English as you scroll.
+- **visionOS 3D Layered Glass Stage**: Four translucent glass planes suspended along a true Z-axis with cursor specular glare, depth parallax, and an elastic segmented switch (`Flat View` / `Spatial Tilt` / `Exploded`).
+- **Ceramic White Light Theater**: Deep-space-black to ceramic-white chapter inversion with a floating glass pill switcher across four touchable live visual fields (`Aurora`, `Magnetic`, `Acoustic`, `Prism`).
+- **Tactile Bento Playground**: Hooke's law damped spring puck, Apple Watch–inspired aurora breathing petals, a live optical glass loupe, and a global four-spectrum atmosphere console.
+
+## Bilingual Support (EN / 中文)
+
+- Self-contained zero-dependency i18n engine (`./js/i18n.js`).
+- Language detection priority: `?lang=en|zh` query parameter → `localStorage('archive-lang')` → browser `navigator.language` (defaults to English for non-Chinese locales).
+- Instant live switching via the adaptive glass toggle in the top 52px navigation bar with zero page reload.

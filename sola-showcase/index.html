@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="alabaster">
+<html lang="zh-CN" data-theme="alabaster" data-lang="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,31 @@
     name="description"
     content="SOLA · 素境 — 现代建筑极简主义概念数字展厅。在器物正式亮相前，先将光影、材质与克制的交互秩序安放于此。"
   />
+
+  <!-- 首帧语言预判，避免跨语言切换时的排版闪烁 -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').trim().toLowerCase();
+        var lang = null;
+        if (q === 'en' || q === 'zh') {
+          lang = q;
+          window.localStorage.setItem('archive-lang', lang);
+        } else {
+          var saved = (window.localStorage.getItem('archive-lang') || '').trim().toLowerCase();
+          if (saved === 'en' || saved === 'zh') {
+            lang = saved;
+          } else {
+            var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            lang = nav.indexOf('zh') === 0 ? 'zh' : 'en';
+          }
+        }
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- 优雅衬线与极简无衬线字库（带本地高质感系统字体无痛回退） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,35 +62,46 @@
   <!-- 顶部极简导航 -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="SOLA 素境 首页">
+      <a href="#top" class="brand" aria-label="SOLA 素境 首页" data-i18n-attr="aria-label:nav.brandAria">
         <span class="brand__mark" aria-hidden="true"></span>
         <span class="brand__name">SOLA</span>
-        <span class="brand__cn">素境展厅</span>
+        <span class="brand__cn" data-i18n="nav.brandSub">素境展厅</span>
       </a>
 
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#principles" class="nav-link">审美基准</a>
-        <a href="#material-lab" class="nav-link">材质实验室</a>
-        <a href="#light-space" class="nav-link">昼夜光影</a>
-        <a href="#chapters" class="nav-link">概念展廊</a>
-        <a href="#invitation" class="nav-link">静候启幕</a>
+      <nav class="nav-links" aria-label="主导航" data-i18n-attr="aria-label:nav.aria">
+        <a href="#principles" class="nav-link" data-i18n="nav.principles">审美基准</a>
+        <a href="#material-lab" class="nav-link" data-i18n="nav.materials">材质实验室</a>
+        <a href="#light-space" class="nav-link" data-i18n="nav.lightSpace">昼夜光影</a>
+        <a href="#chapters" class="nav-link" data-i18n="nav.chapters">概念展廊</a>
+        <a href="#invitation" class="nav-link" data-i18n="nav.invitation">静候启幕</a>
       </nav>
 
-      <button
-        type="button"
-        class="theme-toggle"
-        id="theme-toggle"
-        aria-label="切换昼夜双高定配色主题"
-      >
-        <span class="theme-toggle__orb" aria-hidden="true"></span>
-        <span class="theme-toggle__text" id="theme-toggle-text">温石昼境</span>
-      </button>
+      <div class="header-controls">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="切换昼夜双高定配色主题"
+          data-i18n-attr="aria-label:nav.themeAria"
+        >
+          <span class="theme-toggle__orb" aria-hidden="true"></span>
+          <span class="theme-toggle__text" id="theme-toggle-text">温石昼境</span>
+        </button>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch to English"
+          title="Switch to English"
+        >EN</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Section 1 · 首屏沉浸式物理光影画布 -->
-    <section class="hero" aria-label="展厅序幕">
+    <section class="hero" aria-label="展厅序幕" data-i18n-attr="aria-label:hero.sectionAria">
       <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero__vignette" aria-hidden="true"></div>
 
@@ -73,22 +109,28 @@
         <div class="hero__main">
           <div class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>00 / CONCEPT DIGITAL ATELIER — EST. 2026</span>
+            <span data-i18n="hero.eyebrow">00 / 概念数字展厅 — EST. 2026</span>
           </div>
 
           <h1 class="hero__headline">
-            <span class="hero__headline-line">静候器物落成</span>
-            <span class="hero__headline-en">Form Follows Quiet.</span>
+            <span class="hero__headline-line" data-i18n="hero.headlineLine">静候器物落成</span>
+            <span class="hero__headline-en" data-i18n="hero.headlineSub">Form Follows Quiet.</span>
           </h1>
 
-          <p class="hero__desc">
+          <p class="hero__desc" data-i18n="hero.desc">
             在第一件实体作品正式发布之前，我们先将光、材质与克制的交互秩序安放于此。
             以建筑的留白与精密的触感，构建一处随时可承接未来产品的高级数字展厅。
           </p>
 
           <div class="hero__actions">
-            <a href="#material-lab" class="btn btn--primary" data-magnetic data-cursor="ENTER">
-              <span class="btn__label">步入材质展厅</span>
+            <a
+              href="#material-lab"
+              class="btn btn--primary"
+              data-magnetic
+              data-cursor="步入"
+              data-i18n-attr="data-cursor:cursor.enter"
+            >
+              <span class="btn__label" data-i18n="hero.ctaPrimary">步入材质展厅</span>
               <span class="btn__arrow" aria-hidden="true">→</span>
             </a>
 
@@ -97,7 +139,8 @@
               class="btn btn--ghost"
               id="hero-theme-btn"
               data-magnetic
-              data-cursor="SHIFT"
+              data-cursor="切换"
+              data-i18n-attr="data-cursor:cursor.shift"
             >
               <span class="btn__label">体验曜石夜境</span>
             </button>
@@ -105,72 +148,72 @@
         </div>
 
         <!-- 实时光学交互遥测窗 -->
-        <aside class="hero__telemetry" aria-label="实时光场参数">
+        <aside class="hero__telemetry" aria-label="实时光场参数" data-i18n-attr="aria-label:hero.telemetryAria">
           <div class="telemetry__title">
-            <span>OPTICAL FIELD</span>
-            <span>LIVE · 60FPS</span>
+            <span data-i18n="hero.telemetryTitle">光学力场</span>
+            <span data-i18n="hero.telemetryStatus">实时 · 60FPS</span>
           </div>
           <div class="telemetry__grid">
             <div>
-              <span class="telemetry__item-label">AXIS X</span>
+              <span class="telemetry__item-label" data-i18n="hero.axisX">横轴 X</span>
               <span class="telemetry__item-value" id="tel-x">0.62</span>
             </div>
             <div>
-              <span class="telemetry__item-label">AXIS Y</span>
+              <span class="telemetry__item-label" data-i18n="hero.axisY">纵轴 Y</span>
               <span class="telemetry__item-value" id="tel-y">0.44</span>
             </div>
             <div>
-              <span class="telemetry__item-label">LUMINANCE</span>
+              <span class="telemetry__item-label" data-i18n="hero.luminance">环境照度</span>
               <span class="telemetry__item-value" id="tel-lux">86 lx</span>
             </div>
           </div>
-          <p class="telemetry__hint">
+          <p class="telemetry__hint" data-i18n="hero.telemetryHint">
             移动指针牵引柔和光场丝线，点击空白画布可激发克制的光学涟漪。
           </p>
         </aside>
       </div>
 
       <div class="container hero__footer">
-        <span>ARCHITECTURAL MINIMALISM · DUAL ATELIER PALETTE</span>
+        <span data-i18n="hero.footerNote">建筑极简主义 · 昼夜双高定色系</span>
         <span class="hero__scroll-cue">
-          <span>SCROLL TO EXPLORE</span>
+          <span data-i18n="hero.scrollCue">向下探索</span>
           <span class="hero__scroll-line" aria-hidden="true"></span>
         </span>
       </div>
     </section>
 
     <!-- Section 2 · 瑞士网格审美基准带 -->
-    <section class="principles" id="principles" aria-label="设计哲学与审美基准">
+    <section class="principles" id="principles" aria-label="设计哲学与审美基准" data-i18n-attr="aria-label:principles.sectionAria">
       <div class="container">
         <div class="principles__grid">
           <article class="principle-cell" data-reveal>
-            <div class="principle-cell__num">01 / PROPORTION</div>
-            <h2 class="principle-cell__title">慷慨的留白秩序</h2>
-            <p class="principle-cell__desc">
+            <div class="principle-cell__num" data-i18n="principles.p1Num">01 / 比例秩序</div>
+            <h2 class="principle-cell__title" data-i18n="principles.p1Title">慷慨的留白秩序</h2>
+            <p class="principle-cell__desc" data-i18n="principles.p1Desc">
               拒绝信息堆砌。以瑞士建筑网格与 1px 极细分割线建立呼吸感，让每一个视觉焦点自然浮现。
             </p>
           </article>
 
           <article class="principle-cell" data-reveal data-reveal-delay="1">
-            <div class="principle-cell__num">02 / PALETTE</div>
-            <h2 class="principle-cell__title">温润与深邃并行</h2>
-            <p class="principle-cell__desc">
+            <div class="principle-cell__num" data-i18n="principles.p2Num">02 / 色彩哲学</div>
+            <h2 class="principle-cell__title" data-i18n="principles.p2Title">温润与深邃并行</h2>
+            <p class="principle-cell__desc" data-i18n="principles.p2Desc">
               以暖调宣纸石膏与微温曜石黑取代刺眼纯白与死黑，辅以低饱和拉丝暖铜，呈现普适耐看的高级感。
             </p>
           </article>
 
           <article class="principle-cell" data-reveal data-reveal-delay="2">
-            <div class="principle-cell__num">03 / TACTILITY</div>
-            <h2 class="principle-cell__title">克制的物理反馈</h2>
-            <p class="principle-cell__desc">
+            <div class="principle-cell__num" data-i18n="principles.p3Num">03 / 物理触感</div>
+            <h2 class="principle-cell__title" data-i18n="principles.p3Title">克制的物理反馈</h2>
+            <p class="principle-cell__desc" data-i18n="principles.p3Desc">
               从磁吸阻尼、追光漫反射到昼夜对比视窗，所有动效皆遵循物理惯性，愉悦而不打扰阅读。
             </p>
           </article>
 
           <article class="principle-cell" data-reveal data-reveal-delay="3">
-            <div class="principle-cell__num">04 / READINESS</div>
-            <h2 class="principle-cell__title">为未来器物留位</h2>
-            <p class="principle-cell__desc">
+            <div class="principle-cell__num" data-i18n="principles.p4Num">04 / 预留承接</div>
+            <h2 class="principle-cell__title" data-i18n="principles.p4Title">为未来器物留位</h2>
+            <p class="principle-cell__desc" data-i18n="principles.p4Desc">
               零依赖纯净模块化架构。当您的真实产品诞生之时，只需替换图文素材即可即刻作为品牌官网上线。
             </p>
           </article>
@@ -179,17 +222,17 @@
     </section>
 
     <!-- Section 3 · 交互式材质与光感实验室 -->
-    <section class="section" id="material-lab" aria-label="材质与光感实验室">
+    <section class="section" id="material-lab" aria-label="材质与光感实验室" data-i18n-attr="aria-label:lab.sectionAria">
       <div class="container">
         <header class="section-header" data-reveal>
           <div>
             <div class="eyebrow">
               <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>01 / MATERIAL &amp; LIGHT LAB</span>
+              <span data-i18n="lab.eyebrow">01 / 材质与光感实验室</span>
             </div>
-            <h2 class="section-title">材质实验室 <em>Tactile Study</em></h2>
+            <h2 class="section-title" data-i18n-html="lab.titleHtml">材质实验室 <em>Tactile Study</em></h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="lab.lead">
             切换三种核心实体材质，微调入射光感曝光，并可点击下方色块直接采集对应的高定色值。
           </p>
         </header>
@@ -200,18 +243,21 @@
             <img
               src="./assets/images/material-plaster.jpg"
               alt="温石与哑光石膏建筑静物"
+              data-i18n-attr="alt:lab.plasterAlt"
               class="lab-stage__img is-active"
               data-material-img="plaster"
             />
             <img
               src="./assets/images/material-titanium.jpg"
               alt="拉丝钛金属与香槟氧化铝精密声学静物"
+              data-i18n-attr="alt:lab.titaniumAlt"
               class="lab-stage__img"
               data-material-img="titanium"
             />
             <img
               src="./assets/images/material-glass.jpg"
               alt="长虹磨砂琉璃光学折射静物"
+              data-i18n-attr="alt:lab.glassAlt"
               class="lab-stage__img"
               data-material-img="glass"
             />
@@ -225,24 +271,25 @@
 
           <!-- 右侧交互控制与高定色板 -->
           <div class="lab-controls" data-reveal data-reveal-delay="1">
-            <div class="material-list" role="group" aria-label="材质选择">
+            <div class="material-list" role="group" aria-label="材质选择" data-i18n-attr="aria-label:lab.listAria">
               <button
                 type="button"
                 class="material-option is-active"
                 data-material="plaster"
                 aria-pressed="true"
-                data-cursor="SELECT"
+                data-cursor="选择"
+                data-i18n-attr="data-cursor:cursor.select"
               >
                 <span class="material-option__index">01</span>
                 <div>
                   <div class="material-option__name">
-                    温石石膏<span class="material-option__en">TRAVERTINE</span>
+                    <span data-i18n="lab.plasterName">温石石膏</span><span class="material-option__en" data-i18n="lab.plasterSub">TRAVERTINE</span>
                   </div>
-                  <p class="material-option__desc">
+                  <p class="material-option__desc" data-i18n="lab.plasterDesc">
                     柔和的漫反射表面与自然微孔肌理，在午后斜光中呈现静谧温润的建筑雕塑感。
                   </p>
                 </div>
-                <span class="material-option__tag">哑光 · 3200K</span>
+                <span class="material-option__tag" data-i18n="lab.plasterTag">哑光 · 3200K</span>
               </button>
 
               <button
@@ -250,18 +297,19 @@
                 class="material-option"
                 data-material="titanium"
                 aria-pressed="false"
-                data-cursor="SELECT"
+                data-cursor="选择"
+                data-i18n-attr="data-cursor:cursor.select"
               >
                 <span class="material-option__index">02</span>
                 <div>
                   <div class="material-option__name">
-                    拉丝钛金<span class="material-option__en">TITANIUM</span>
+                    <span data-i18n="lab.titaniumName">拉丝钛金</span><span class="material-option__en" data-i18n="lab.titaniumSub">TITANIUM</span>
                   </div>
-                  <p class="material-option__desc">
+                  <p class="material-option__desc" data-i18n="lab.titaniumDesc">
                     CNC 精密切削配合微米级金属拉丝，冷峻理性中透出一丝香槟暖金的温厚光泽。
                   </p>
                 </div>
-                <span class="material-option__tag">金属 · 4600K</span>
+                <span class="material-option__tag" data-i18n="lab.titaniumTag">金属 · 4600K</span>
               </button>
 
               <button
@@ -269,25 +317,26 @@
                 class="material-option"
                 data-material="glass"
                 aria-pressed="false"
-                data-cursor="SELECT"
+                data-cursor="选择"
+                data-i18n-attr="data-cursor:cursor.select"
               >
                 <span class="material-option__index">03</span>
                 <div>
                   <div class="material-option__name">
-                    长虹琉璃<span class="material-option__en">FLUTED GLASS</span>
+                    <span data-i18n="lab.glassName">长虹琉璃</span><span class="material-option__en" data-i18n="lab.glassSub">FLUTED GLASS</span>
                   </div>
-                  <p class="material-option__desc">
+                  <p class="material-option__desc" data-i18n="lab.glassDesc">
                     有序棱镜将直白的光线打散为柔焦光带，创造朦胧通透、富有层次的空间边界。
                   </p>
                 </div>
-                <span class="material-option__tag">折射 · IOR 1.52</span>
+                <span class="material-option__tag" data-i18n="lab.glassTag">折射 · IOR 1.52</span>
               </button>
             </div>
 
             <div class="lab-panel">
               <div class="lab-slider-row">
                 <div class="lab-slider-head">
-                  <label for="lab-exposure">环境入射光感调节（Exposure）</label>
+                  <label for="lab-exposure" data-i18n="lab.exposureLabel">环境入射光感调节（Exposure）</label>
                   <output id="lab-exposure-val" for="lab-exposure">0.00 EV</output>
                 </div>
                 <input
@@ -303,8 +352,8 @@
 
               <div>
                 <div class="palette-row__label">
-                  <span>材质提取色板</span>
-                  <span class="palette-row__hint">CLICK TO COPY HEX</span>
+                  <span data-i18n="lab.paletteLabel">材质提取色板</span>
+                  <span class="palette-row__hint" data-i18n="lab.paletteHint">点击复制 HEX</span>
                 </div>
                 <div class="swatches" id="lab-swatches"></div>
               </div>
@@ -315,27 +364,27 @@
     </section>
 
     <!-- Section 4 · 昼夜光影对比建筑视窗 -->
-    <section class="section" id="light-space" aria-label="昼夜光影建筑对比">
+    <section class="section" id="light-space" aria-label="昼夜光影建筑对比" data-i18n-attr="aria-label:lightSpace.sectionAria">
       <div class="container">
         <header class="section-header" data-reveal>
           <div>
             <div class="eyebrow">
               <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>02 / LIGHT &amp; TIME CONTINUUM</span>
+              <span data-i18n="lightSpace.eyebrow">02 / 光影与时间连续体</span>
             </div>
-            <h2 class="section-title">同一空间，两种光境 <em>Day to Dusk</em></h2>
+            <h2 class="section-title" data-i18n-html="lightSpace.titleHtml">同一空间，两种光境 <em>Day to Dusk</em></h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="lightSpace.lead">
             按住并左右拖动分割手柄，感受清晨自然天光与暮色低照度暖光在同一建筑体量上的情绪转换。
           </p>
         </header>
 
         <div class="comparison-wrap" data-reveal>
           <div class="comparison-toolbar">
-            <div class="comparison-presets" role="group" aria-label="光境快捷视角">
-              <button type="button" class="preset-btn" data-split-preset="85">晨昼主导 · 09:00</button>
-              <button type="button" class="preset-btn is-active" data-split-preset="52">平衡对比</button>
-              <button type="button" class="preset-btn" data-split-preset="15">暮夜主导 · 21:00</button>
+            <div class="comparison-presets" role="group" aria-label="光境快捷视角" data-i18n-attr="aria-label:lightSpace.presetsAria">
+              <button type="button" class="preset-btn" data-split-preset="85" data-i18n="lightSpace.presetMorning">晨昼主导 · 09:00</button>
+              <button type="button" class="preset-btn is-active" data-split-preset="52" data-i18n="lightSpace.presetBalanced">平衡对比</button>
+              <button type="button" class="preset-btn" data-split-preset="15" data-i18n="lightSpace.presetEvening">暮夜主导 · 21:00</button>
             </div>
             <div class="comparison-readout" id="split-readout">DAYLIGHT 52% / DUSK 48%</div>
           </div>
@@ -346,22 +395,31 @@
             tabindex="0"
             role="slider"
             aria-label="左右拖动对比晨昼与暮夜建筑光影"
+            data-i18n-attr="aria-label:lightSpace.viewerAria"
             aria-valuemin="4"
             aria-valuemax="96"
             aria-valuenow="52"
           >
             <!-- 右侧底层：暮夜微光版 -->
             <div class="split-viewer__layer">
-              <img src="./assets/images/pavilion-night.jpg" alt="暮色暖光中的素境美术馆空间" />
+              <img
+                src="./assets/images/pavilion-night.jpg"
+                alt="暮色暖光中的素境美术馆空间"
+                data-i18n-attr="alt:lightSpace.nightAlt"
+              />
             </div>
 
             <!-- 左侧裁剪层：晨昼日光版 -->
             <div class="split-viewer__layer split-viewer__layer--before">
-              <img src="./assets/images/pavilion-day.jpg" alt="晨光斜射的素境美术馆空间" />
+              <img
+                src="./assets/images/pavilion-day.jpg"
+                alt="晨光斜射的素境美术馆空间"
+                data-i18n-attr="alt:lightSpace.dayAlt"
+              />
             </div>
 
-            <span class="split-viewer__badge split-viewer__badge--left">09:00 · 温石昼光</span>
-            <span class="split-viewer__badge split-viewer__badge--right">21:00 · 曜石暮光</span>
+            <span class="split-viewer__badge split-viewer__badge--left" data-i18n="lightSpace.badgeLeft">09:00 · 温石昼光</span>
+            <span class="split-viewer__badge split-viewer__badge--right" data-i18n="lightSpace.badgeRight">21:00 · 曜石暮光</span>
 
             <div class="split-viewer__divider" aria-hidden="true"></div>
             <div class="split-viewer__handle" aria-hidden="true">‹ ›</div>
@@ -371,17 +429,17 @@
     </section>
 
     <!-- Section 5 · 建筑感 Bento 概念展廊 -->
-    <section class="section" id="chapters" aria-label="未来产品概念展廊">
+    <section class="section" id="chapters" aria-label="未来产品概念展廊" data-i18n-attr="aria-label:chapters.sectionAria">
       <div class="container">
         <header class="section-header" data-reveal>
           <div>
             <div class="eyebrow">
               <span class="eyebrow__dot" aria-hidden="true"></span>
-              <span>03 / CURATED ARCHIVE · COMING SOON</span>
+              <span data-i18n="chapters.eyebrow">03 / 概念策展档案 · 敬请期待</span>
             </div>
-            <h2 class="section-title">概念展廊 <em>Future Editions</em></h2>
+            <h2 class="section-title" data-i18n-html="chapters.titleHtml">概念展廊 <em>Future Editions</em></h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="chapters.lead">
             四处为未来作品预留的策展单元。悬停体验细腻追光，点击任意展品卡片即可滑出完整策展档案。
           </p>
         </header>
@@ -392,11 +450,16 @@
             class="showcase-card showcase-card--wide"
             data-chapter="vessel"
             data-reveal
-            data-cursor="VIEW"
+            data-cursor="查阅"
+            data-i18n-attr="data-cursor:cursor.view"
           >
             <div class="showcase-card__media">
-              <img src="./assets/images/material-plaster.jpg" alt="器物与空间概念展品" />
-              <span class="showcase-card__status">概念定稿</span>
+              <img
+                src="./assets/images/material-plaster.jpg"
+                alt="器物与空间概念展品"
+                data-i18n-attr="alt:chapters.vesselAlt"
+              />
+              <span class="showcase-card__status" data-i18n="chapters.vesselStatus">概念定稿</span>
             </div>
             <div class="showcase-card__body">
               <div>
@@ -404,12 +467,12 @@
                   <span>CHAPTER 01</span>
                   <span>VESSEL &amp; SPACE</span>
                 </div>
-                <h3 class="showcase-card__title">石膏与洞石的静物秩序</h3>
-                <p class="showcase-card__excerpt">
+                <h3 class="showcase-card__title" data-i18n="chapters.vesselTitle">石膏与洞石的静物秩序</h3>
+                <p class="showcase-card__excerpt" data-i18n="chapters.vesselExcerpt">
                   探索生活器物与建筑空间之间的静默关系，以克制几何与天然微孔石材定调首季美学。
                 </p>
               </div>
-              <div class="showcase-card__cta">查阅策展档案 <span aria-hidden="true">→</span></div>
+              <div class="showcase-card__cta"><span data-i18n="chapters.readDossier">查阅策展档案</span> <span class="showcase-card__arrow" aria-hidden="true">→</span></div>
             </div>
           </button>
 
@@ -419,11 +482,16 @@
             data-chapter="acoustic"
             data-reveal
             data-reveal-delay="1"
-            data-cursor="VIEW"
+            data-cursor="查阅"
+            data-i18n-attr="data-cursor:cursor.view"
           >
             <div class="showcase-card__media">
-              <img src="./assets/images/material-titanium.jpg" alt="声学与金属概念展品" />
-              <span class="showcase-card__status">声学构想</span>
+              <img
+                src="./assets/images/material-titanium.jpg"
+                alt="声学与金属概念展品"
+                data-i18n-attr="alt:chapters.acousticAlt"
+              />
+              <span class="showcase-card__status" data-i18n="chapters.acousticStatus">声学构想</span>
             </div>
             <div class="showcase-card__body">
               <div>
@@ -431,12 +499,12 @@
                   <span>CHAPTER 02</span>
                   <span>ACOUSTIC MONOLITH</span>
                 </div>
-                <h3 class="showcase-card__title">精密切削的静默声场</h3>
-                <p class="showcase-card__excerpt">
+                <h3 class="showcase-card__title" data-i18n="chapters.acousticTitle">精密切削的静默声场</h3>
+                <p class="showcase-card__excerpt" data-i18n="chapters.acousticExcerpt">
                   拉丝原色钛金与香槟氧化铝构成极简声学体量，于无形之处释放温润声音张力。
                 </p>
               </div>
-              <div class="showcase-card__cta">查阅策展档案 <span aria-hidden="true">→</span></div>
+              <div class="showcase-card__cta"><span data-i18n="chapters.readDossier">查阅策展档案</span> <span class="showcase-card__arrow" aria-hidden="true">→</span></div>
             </div>
           </button>
 
@@ -445,11 +513,16 @@
             class="showcase-card showcase-card--narrow"
             data-chapter="optics"
             data-reveal
-            data-cursor="VIEW"
+            data-cursor="查阅"
+            data-i18n-attr="data-cursor:cursor.view"
           >
             <div class="showcase-card__media">
-              <img src="./assets/images/material-glass.jpg" alt="光学与界面概念展品" />
-              <span class="showcase-card__status">交互原型</span>
+              <img
+                src="./assets/images/material-glass.jpg"
+                alt="光学与界面概念展品"
+                data-i18n-attr="alt:chapters.opticsAlt"
+              />
+              <span class="showcase-card__status" data-i18n="chapters.opticsStatus">交互原型</span>
             </div>
             <div class="showcase-card__body">
               <div>
@@ -457,12 +530,12 @@
                   <span>CHAPTER 03</span>
                   <span>REFRACTION OS</span>
                 </div>
-                <h3 class="showcase-card__title">穿过长虹琉璃的柔和边界</h3>
-                <p class="showcase-card__excerpt">
+                <h3 class="showcase-card__title" data-i18n="chapters.opticsTitle">穿过长虹琉璃的柔和边界</h3>
+                <p class="showcase-card__excerpt" data-i18n="chapters.opticsExcerpt">
                   从光学焦散与柔焦折射汲取数字界面的呼吸哲学，将质感融入每一次指尖触碰。
                 </p>
               </div>
-              <div class="showcase-card__cta">查阅策展档案 <span aria-hidden="true">→</span></div>
+              <div class="showcase-card__cta"><span data-i18n="chapters.readDossier">查阅策展档案</span> <span class="showcase-card__arrow" aria-hidden="true">→</span></div>
             </div>
           </button>
 
@@ -472,11 +545,16 @@
             data-chapter="pavilion"
             data-reveal
             data-reveal-delay="1"
-            data-cursor="VIEW"
+            data-cursor="查阅"
+            data-i18n-attr="data-cursor:cursor.view"
           >
             <div class="showcase-card__media">
-              <img src="./assets/images/pavilion-day.jpg" alt="素境实体展廊空间概念" />
-              <span class="showcase-card__status">空间筹备</span>
+              <img
+                src="./assets/images/pavilion-day.jpg"
+                alt="素境实体展廊空间概念"
+                data-i18n-attr="alt:chapters.pavilionAlt"
+              />
+              <span class="showcase-card__status" data-i18n="chapters.pavilionStatus">空间筹备</span>
             </div>
             <div class="showcase-card__body">
               <div>
@@ -484,12 +562,12 @@
                   <span>CHAPTER 04</span>
                   <span>THE PAVILION</span>
                 </div>
-                <h3 class="showcase-card__title">随时间呼吸的光影空间</h3>
-                <p class="showcase-card__excerpt">
+                <h3 class="showcase-card__title" data-i18n="chapters.pavilionTitle">随时间呼吸的光影空间</h3>
+                <p class="showcase-card__excerpt" data-i18n="chapters.pavilionExcerpt">
                   一座以自然天光为幕布的现代极简展廊，线上线下同构昼夜双境，静待首批作品正式揭幕。
                 </p>
               </div>
-              <div class="showcase-card__cta">查阅策展档案 <span aria-hidden="true">→</span></div>
+              <div class="showcase-card__cta"><span data-i18n="chapters.readDossier">查阅策展档案</span> <span class="showcase-card__arrow" aria-hidden="true">→</span></div>
             </div>
           </button>
         </div>
@@ -497,16 +575,16 @@
     </section>
 
     <!-- Section 6 · 静候启幕与预约品鉴 -->
-    <section class="closing" id="invitation" aria-label="预约启幕通知">
+    <section class="closing" id="invitation" aria-label="预约启幕通知" data-i18n-attr="aria-label:invitation.sectionAria">
       <div class="container">
         <div class="closing__box" data-reveal>
           <div class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span>04 / PRIVATE PREVIEW INVITATION</span>
+            <span data-i18n="invitation.eyebrow">04 / 私享启幕预览请柬</span>
           </div>
 
-          <h2 class="closing__title">第一件作品，正在光影中成形。</h2>
-          <p class="closing__subtitle">
+          <h2 class="closing__title" data-i18n="invitation.title">第一件作品，正在光影中成形。</h2>
+          <p class="closing__subtitle" data-i18n="invitation.subtitle">
             留下一枚联络信箱。当「SOLA · 素境」的首件正式作品与完整系列准备就绪时，我们将为您寄出第一封不喧哗的启幕请柬。
           </p>
 
@@ -516,6 +594,8 @@
               id="waitlist-email"
               class="waitlist-form__input"
               placeholder="输入您的电子邮箱，例如 hello@atelier.com"
+              aria-label="电子邮箱地址"
+              data-i18n-attr="placeholder:invitation.emailPlaceholder;aria-label:invitation.emailAria"
               autocomplete="email"
               required
             />
@@ -523,7 +603,9 @@
               type="submit"
               class="btn btn--primary waitlist-form__btn"
               data-magnetic
-              data-cursor="JOIN"
+              data-cursor="预约"
+              data-i18n="invitation.submit"
+              data-i18n-attr="data-cursor:cursor.join"
             >
               预约启幕
             </button>
@@ -534,12 +616,12 @@
           <div class="waitlist-ticket" id="waitlist-ticket" aria-live="polite">
             <div class="waitlist-ticket__head">
               <span id="waitlist-ticket-no">INVITE #SOLA-2026</span>
-              <span>RESERVED · 已登记</span>
+              <span data-i18n="invitation.ticketStatus">RESERVED · 已登记</span>
             </div>
             <p class="waitlist-ticket__body">
-              感谢留步。我们已为 <strong id="waitlist-ticket-email"></strong> 预留首场品鉴席位。此期间您可随时切换页面昼夜光境，预览我们的设计基准。
+              <span data-i18n="invitation.ticketPrefix">感谢留步。我们已为 </span><strong id="waitlist-ticket-email"></strong><span data-i18n="invitation.ticketSuffix"> 预留首场品鉴席位。此期间您可随时切换页面昼夜光境，预览我们的设计基准。</span>
             </p>
-            <button type="button" class="waitlist-ticket__reset" id="waitlist-reset">
+            <button type="button" class="waitlist-ticket__reset" id="waitlist-reset" data-i18n="invitation.reset">
               更换其他信箱登记
             </button>
           </div>
@@ -551,10 +633,10 @@
   <!-- 极简页脚 -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 SOLA · 素境 DIGITAL ATELIER</span>
+      <span data-i18n="footer.copyright">© 2026 SOLA · 素境 DIGITAL ATELIER</span>
       <span id="footer-theme-label">THEME · WARM ALABASTER</span>
       <span id="footer-clock">LOCAL --:--:--</span>
-      <a href="#top" class="footer-top-btn">返回序幕 ↑</a>
+      <a href="#top" class="footer-top-btn" data-i18n="footer.backToTop">返回序幕 ↑</a>
     </div>
   </footer>
 
@@ -570,16 +652,22 @@
   >
     <div class="drawer__header">
       <span class="drawer__chapter" id="drawer-chapter">CHAPTER 01</span>
-      <button type="button" class="drawer__close" id="drawer-close" aria-label="关闭详情抽屉">×</button>
+      <button
+        type="button"
+        class="drawer__close"
+        id="drawer-close"
+        aria-label="关闭详情抽屉"
+        data-i18n-attr="aria-label:drawer.closeAria"
+      >×</button>
     </div>
 
     <div class="drawer__content">
       <figure class="drawer__figure">
-        <img id="drawer-img" src="./assets/images/material-plaster.jpg" alt="概念展品预览图" />
+        <img id="drawer-img" src="./assets/images/material-plaster.jpg" alt="Vessel and space architectural concept study" />
       </figure>
 
       <div>
-        <h3 class="drawer__title" id="drawer-title">石膏与洞石的静物秩序</h3>
+        <h3 class="drawer__title" id="drawer-title">Stillness in Plaster &amp; Travertine</h3>
         <div class="drawer__en" id="drawer-en">Vessel &amp; Architectural Quiet</div>
       </div>
 
@@ -589,8 +677,8 @@
     </div>
 
     <div class="drawer__footer">
-      <button type="button" class="drawer__nav-btn" id="drawer-prev">← 上一章节</button>
-      <button type="button" class="drawer__nav-btn" id="drawer-next">下一章节 →</button>
+      <button type="button" class="drawer__nav-btn" id="drawer-prev" data-i18n="drawer.prev">← 上一章节</button>
+      <button type="button" class="drawer__nav-btn" id="drawer-next" data-i18n="drawer.next">下一章节 →</button>
     </div>
   </aside>
 

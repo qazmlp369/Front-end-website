@@ -4,12 +4,14 @@
  * 并由 Web Audio API 实时合成温润空灵的古琴泛音。
  */
 
+import { t, getLang, onLanguageChange } from './i18n.js';
+
 const STRINGS = [
-  { name: '一弦 · 宫', note: 'C4', freq: 261.63 },
-  { name: '二弦 · 商', note: 'D4', freq: 293.66 },
-  { name: '三弦 · 角', note: 'E4', freq: 329.63 },
-  { name: '四弦 · 徵', note: 'G4', freq: 392.0 },
-  { name: '五弦 · 羽', note: 'A4', freq: 440.0 },
+  { note: 'C4', freq: 261.63 },
+  { note: 'D4', freq: 293.66 },
+  { note: 'E4', freq: 329.63 },
+  { note: 'G4', freq: 392.0 },
+  { note: 'A4', freq: 440.0 },
 ];
 
 export class GuqinStrings {
@@ -35,9 +37,29 @@ export class GuqinStrings {
 
     this.ripples = [];
     this.lastY = null;
+    this.lastPluckedIdx = null;
     this.visible = true;
 
     this.init();
+  }
+
+  getStringMeta(idx) {
+    const list = t('guqin.strings');
+    if (Array.isArray(list) && list[idx]) return list[idx];
+    return { display: STRINGS[idx]?.note || '', canvasLabel: STRINGS[idx]?.note || '' };
+  }
+
+  refreshLocale() {
+    if (this.noteDisplay) {
+      if (this.lastPluckedIdx === null) {
+        this.noteDisplay.textContent = t('guqin.idleDisplay');
+      } else {
+        const s = this.strings[this.lastPluckedIdx];
+        const meta = this.getStringMeta(this.lastPluckedIdx);
+        this.noteDisplay.textContent = `${meta.display} · ${s.note} (${Math.round(s.freq)}Hz)`;
+      }
+    }
+    this.render();
   }
 
   setMode(mode) {
@@ -95,10 +117,11 @@ export class GuqinStrings {
     const now = performance.now();
     if (now - s.lastPluck < 140) return;
     s.lastPluck = now;
+    this.lastPluckedIdx = idx;
 
     s.amp = 22 * dir;
     s.vel = 0;
-    s.pluckX = Math.max(0.15, Math.min(0.85, nx));
+    s.pluckX = Math.max(0.18, Math.min(0.88, nx));
     this.playPluckSound(s.freq);
 
     this.ripples.push({
@@ -110,7 +133,8 @@ export class GuqinStrings {
     if (this.ripples.length > 10) this.ripples.shift();
 
     if (this.noteDisplay) {
-      this.noteDisplay.textContent = `${s.name} · ${s.note} (${Math.round(s.freq)}Hz)`;
+      const meta = this.getStringMeta(idx);
+      this.noteDisplay.textContent = `${meta.display} · ${s.note} (${Math.round(s.freq)}Hz)`;
     }
   }
 
@@ -188,6 +212,9 @@ export class GuqinStrings {
       this.playDemoMelody();
     });
 
+    this.refreshLocale();
+    onLanguageChange(() => this.refreshLocale());
+
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         this.visible = entries[0]?.isIntersecting ?? true;
@@ -204,14 +231,18 @@ export class GuqinStrings {
     ctx.clearRect(0, 0, this.w, this.h);
 
     const isNight = this.mode === 'night';
+    const isEn = getLang() === 'en';
     const stringRGB = isNight ? '236, 231, 220' : '25, 27, 28';
     const accentRGB = isNight ? '212, 84, 66' : '184, 59, 42';
+    const leftPad = isEn ? 86 : 30;
+    const rightPad = 28;
+    const spanW = Math.max(40, this.w - leftPad - rightPad);
 
     // 两侧古琴徽位装饰点
     ctx.fillStyle = `rgba(${stringRGB}, 0.22)`;
     [0.2, 0.35, 0.5, 0.65, 0.8].forEach((u) => {
       ctx.beginPath();
-      ctx.arc(u * this.w, 14, 2.2, 0, Math.PI * 2);
+      ctx.arc(leftPad + u * spanW, 14, 2.2, 0, Math.PI * 2);
       ctx.fill();
     });
 
@@ -242,17 +273,24 @@ export class GuqinStrings {
       }
 
       const energy = Math.min(1, Math.abs(s.amp) / 18);
+      const ctrlX = Math.max(leftPad + 12, Math.min(this.w - rightPad - 12, s.pluckX * this.w));
       ctx.beginPath();
-      ctx.moveTo(28, s.y);
-      ctx.quadraticCurveTo(s.pluckX * this.w, s.y + s.amp * 1.9, this.w - 28, s.y);
-      ctx.strokeStyle = energy > 0.08 ? `rgba(${accentRGB}, ${(0.45 + energy * 0.55).toFixed(2)})` : `rgba(${stringRGB}, 0.32)`;
+      ctx.moveTo(leftPad, s.y);
+      ctx.quadraticCurveTo(ctrlX, s.y + s.amp * 1.9, this.w - rightPad, s.y);
+      ctx.strokeStyle =
+        energy > 0.08
+          ? `rgba(${accentRGB}, ${(0.45 + energy * 0.55).toFixed(2)})`
+          : `rgba(${stringRGB}, 0.32)`;
       ctx.lineWidth = 1.1 + i * 0.14 + energy * 1.2;
       ctx.stroke();
 
-      // 左端弦名标
-      ctx.fillStyle = `rgba(${stringRGB}, ${energy > 0.08 ? 0.95 : 0.48})`;
-      ctx.font = '12px "Noto Serif SC", "Songti SC", serif';
-      ctx.fillText(s.name.slice(-1), 10, s.y + 4);
+      // 左端弦名标（中文：宫商角徵羽；英文：Gong · C 等）
+      const meta = this.getStringMeta(i);
+      ctx.fillStyle = `rgba(${stringRGB}, ${energy > 0.08 ? 0.95 : 0.56})`;
+      ctx.font = isEn
+        ? '500 12px "Cormorant Garamond", "Noto Serif SC", Georgia, serif'
+        : '12px "Noto Serif SC", "Songti SC", serif';
+      ctx.fillText(meta.canvasLabel, 12, s.y + 4);
     });
   }
 

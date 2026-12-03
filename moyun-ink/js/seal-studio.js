@@ -1,8 +1,10 @@
 /**
  * 墨韵 · MÒYÙN — 数字朱砂篆刻闲章工坊 (Interactive Seal Stamp Studio)
- * 支持 1~4 字专业传统篆刻排印、朱文/白文切换、方印/椭圆闲章、金石斑驳做旧、
+ * 支持 1~4 字（汉字或字母缩写）专业传统篆刻排印、朱文/白文切换、方印/椭圆闲章、金石斑驳做旧、
  * 点击宣纸画笺任意位置盖章落印，以及一键导出 512×512 高清透明背景 PNG 个人电子印章。
  */
+
+import { t, getLang, onLanguageChange } from './i18n.js';
 
 export class SealStudio {
   constructor({ onToast } = {}) {
@@ -24,7 +26,27 @@ export class SealStudio {
     this.stampCount = 0;
 
     this.bindEvents();
+    this.refreshLocale();
+    onLanguageChange(() => this.refreshLocale());
     this.renderSeal(this.previewCanvas, 240);
+  }
+
+  updateStampCount() {
+    if (!this.stampCountEl) return;
+    if (getLang() === 'en') {
+      const unit = this.stampCount === 1 ? 'imprint' : 'imprints';
+      this.stampCountEl.textContent = t('seal.stampCount', { count: this.stampCount, unit });
+    } else {
+      this.stampCountEl.textContent = t('seal.stampCount', { count: this.stampCount });
+    }
+  }
+
+  refreshLocale() {
+    this.updateStampCount();
+    this.sheetEl?.querySelectorAll('.stamped-imprint').forEach((img) => {
+      const labelText = img.dataset.sealText || this.state.text;
+      img.alt = t('seal.imprintAlt', { text: labelText });
+    });
   }
 
   /** 将印章绘制到指定 Canvas（可复用做预览、落印贴图、高清导出） */
@@ -70,14 +92,16 @@ export class SealStudio {
       ctx.fillStyle = red;
     }
 
-    // 传统篆刻布白排字规则（右起竖排）
+    // 传统篆刻布白排字规则（兼容汉字与拉丁字母缩写）
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const fontFamily = '"Noto Serif SC", "Songti SC", "STSong", "SimSun", serif';
+    const fontFamily = '"Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif';
 
     const drawChar = (ch, cx, cy, px) => {
-      ctx.font = `700 ${Math.round(px)}px ${fontFamily}`;
-      ctx.fillText(ch, cx, cy + px * 0.04);
+      const isAscii = /^[\x20-\x7E]$/.test(ch);
+      const adjPx = isAscii ? px * 0.92 : px;
+      ctx.font = `700 ${Math.round(adjPx)}px ${fontFamily}`;
+      ctx.fillText(ch, cx, cy + adjPx * 0.04);
     };
 
     if (chars.length === 1) {
@@ -87,7 +111,6 @@ export class SealStudio {
         drawChar(chars[0], size / 2, size * 0.34, bw * 0.44);
         drawChar(chars[1], size / 2, size * 0.67, bw * 0.44);
       } else {
-        // 经典方印两字：右一左一或竖排，此处用雅致竖排居中
         drawChar(chars[0], size / 2, size * 0.33, bw * 0.36);
         drawChar(chars[1], size / 2, size * 0.68, bw * 0.36);
       }
@@ -133,7 +156,8 @@ export class SealStudio {
 
     const img = document.createElement('img');
     img.src = dataUrl;
-    img.alt = `朱砂印章：${this.state.text}`;
+    img.dataset.sealText = this.state.text;
+    img.alt = t('seal.imprintAlt', { text: this.state.text });
     img.className = 'stamped-imprint';
     img.style.left = `${x}px`;
     img.style.top = `${y}px`;
@@ -142,19 +166,18 @@ export class SealStudio {
 
     this.sheetEl.appendChild(img);
     this.stampCount += 1;
-    if (this.stampCountEl) {
-      this.stampCountEl.textContent = `已落印 ${this.stampCount} 枚`;
-    }
+    this.updateStampCount();
   }
 
   exportPNG() {
     const out = document.createElement('canvas');
     this.renderSeal(out, 512);
     const link = document.createElement('a');
-    link.download = `moyun-seal-${this.state.text || 'ink'}.png`;
+    const safeName = (this.state.text || 'ink').replace(/[\\/:*?"<>|·\s]+/g, '-');
+    link.download = `moyun-seal-${safeName || 'ink'}.png`;
     link.href = out.toDataURL('image/png');
     link.click();
-    this.onToast?.(`已导出「${this.state.text}」512px 高清透明印章 PNG`);
+    this.onToast?.(t('seal.toastExport', { text: this.state.text }));
   }
 
   bindEvents() {
@@ -165,7 +188,8 @@ export class SealStudio {
 
     document.querySelectorAll('[data-seal-word]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.state.text = btn.dataset.sealWord;
+        const useEn = getLang() === 'en' && btn.dataset.sealWordEn;
+        this.state.text = useEn ? btn.dataset.sealWordEn : btn.dataset.sealWord;
         if (this.inputEl) this.inputEl.value = this.state.text;
         this.renderSeal(this.previewCanvas, 240);
       });
@@ -196,7 +220,7 @@ export class SealStudio {
     this.sheetEl?.addEventListener('pointerdown', (e) => {
       const rect = this.sheetEl.getBoundingClientRect();
       this.stampAt(e.clientX - rect.left, e.clientY - rect.top);
-      this.onToast?.(`朱砂落印 · 「${this.state.text}」`);
+      this.onToast?.(t('seal.toastStamp', { text: this.state.text }));
     });
 
     document.getElementById('seal-stamp-center')?.addEventListener('click', () => {
@@ -205,14 +229,14 @@ export class SealStudio {
       const x = rect.width * (0.28 + Math.random() * 0.42);
       const y = rect.height * (0.35 + Math.random() * 0.4);
       this.stampAt(x, y);
-      this.onToast?.(`朱砂落印 · 「${this.state.text}」`);
+      this.onToast?.(t('seal.toastStamp', { text: this.state.text }));
     });
 
     document.getElementById('seal-clear-sheet')?.addEventListener('click', () => {
       this.sheetEl?.querySelectorAll('.stamped-imprint').forEach((n) => n.remove());
       this.stampCount = 0;
-      if (this.stampCountEl) this.stampCountEl.textContent = '已落印 0 枚';
-      this.onToast?.('已重展素笺');
+      this.updateStampCount();
+      this.onToast?.(t('seal.toastClear'));
     });
 
     document.getElementById('seal-export-png')?.addEventListener('click', () => {

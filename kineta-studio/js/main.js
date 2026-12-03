@@ -168,10 +168,13 @@
     }
   });
 
-  // 4. 自动响应容器与窗口缩放
+  // 4. 自动响应容器、窗口缩放与语言切换重排
   if (typeof ResizeObserver !== 'undefined') {
     const ro = new ResizeObserver(() => syncActiveCanvasSize());
     document.querySelectorAll('.stage-canvas-wrap').forEach((wrap) => ro.observe(wrap));
   }
   window.addEventListener('resize', syncActiveCanvasSize);
+  if (window.KinetaI18n && typeof window.KinetaI18n.onChange === 'function') {
+    window.KinetaI18n.onChange(() => syncActiveCanvasSize());
+  }
 })();

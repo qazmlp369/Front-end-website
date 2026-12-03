@@ -4,10 +4,10 @@
  */
 
 import { sfx } from './sfx.js';
+import { t } from './i18n.js';
 
 const ROWS = 5;
 const STEPS = 8;
-const NOTE_LABELS = ['C5 高音', 'A4 清亮', 'G4 柔和', 'E4 中音', 'C4 低音'];
 
 const MELODIES = {
   breeze: [
@@ -42,10 +42,12 @@ export class PocketSequencer {
 
     this.pads = [];
     this.stepHeaders = [];
+    this.noteLabelEls = [];
 
     this.buildGrid();
     this.bindControls();
     this.syncUI();
+    this.syncPlayBtn();
   }
 
   buildGrid() {
@@ -53,6 +55,7 @@ export class PocketSequencer {
     this.gridEl.innerHTML = '';
     this.pads = [];
     this.stepHeaders = [];
+    this.noteLabelEls = [];
 
     // 顶部表头行
     const corner = document.createElement('div');
@@ -70,10 +73,12 @@ export class PocketSequencer {
 
     // 5 行音阶格子
     for (let r = 0; r < ROWS; r++) {
+      const noteText = t(`seq.note.${r}`);
       const label = document.createElement('div');
       label.className = 'seq-note-label';
-      label.textContent = NOTE_LABELS[r];
+      label.textContent = noteText;
       this.gridEl.appendChild(label);
+      this.noteLabelEls.push(label);
 
       const rowPads = [];
       for (let s = 0; s < STEPS; s++) {
@@ -82,7 +87,7 @@ export class PocketSequencer {
         pad.className = 'seq-pad';
         pad.dataset.row = String(r);
         pad.dataset.step = String(s);
-        pad.setAttribute('aria-label', `${NOTE_LABELS[r]} 第 ${s + 1} 拍`);
+        pad.setAttribute('aria-label', t('seq.padAria', { note: noteText, step: s + 1 }));
 
         pad.addEventListener('click', () => {
           const next = this.matrix[r][s] ? 0 : 1;
@@ -97,6 +102,26 @@ export class PocketSequencer {
       }
       this.pads.push(rowPads);
     }
+  }
+
+  syncPlayBtn() {
+    if (!this.playBtn) return;
+    this.playBtn.textContent = t(this.isPlaying ? 'seq.stop' : 'seq.play');
+    this.playBtn.classList.toggle('is-active', this.isPlaying);
+  }
+
+  refreshLanguage() {
+    for (let r = 0; r < ROWS; r++) {
+      const noteText = t(`seq.note.${r}`);
+      if (this.noteLabelEls[r]) {
+        this.noteLabelEls[r].textContent = noteText;
+      }
+      const rowPads = this.pads[r] || [];
+      for (let s = 0; s < rowPads.length; s++) {
+        rowPads[s].setAttribute('aria-label', t('seq.padAria', { note: noteText, step: s + 1 }));
+      }
+    }
+    this.syncPlayBtn();
   }
 
   syncUI() {
@@ -132,10 +157,7 @@ export class PocketSequencer {
     if (this.isPlaying) return;
     this.isPlaying = true;
     this.currentStep = -1;
-    if (this.playBtn) {
-      this.playBtn.textContent = '■ STOP 停止';
-      this.playBtn.classList.add('is-active');
-    }
+    this.syncPlayBtn();
     this.stepTick();
     this.restartInterval();
   }
@@ -145,10 +167,7 @@ export class PocketSequencer {
     clearInterval(this.timerId);
     this.timerId = null;
     this.currentStep = -1;
-    if (this.playBtn) {
-      this.playBtn.textContent = '▶ PLAY 演奏';
-      this.playBtn.classList.remove('is-active');
-    }
+    this.syncPlayBtn();
     this.stepHeaders.forEach((h) => h.classList.remove('is-current'));
     this.pads.forEach((row) => row.forEach((p) => p.classList.remove('is-playing')));
   }
@@ -179,7 +198,7 @@ export class PocketSequencer {
         this.matrix = MELODIES[key].map((r) => [...r]);
         this.syncUI();
         sfx.playSwitch();
-        this.onToast?.(`已载入预编旋律 · ${btn.textContent.trim()}`);
+        this.onToast?.(t('seq.toast.preset', { name: t(`seq.preset.${key}`) }));
       });
     });
 
@@ -191,7 +210,7 @@ export class PocketSequencer {
       }
       this.syncUI();
       sfx.playMystery();
-      this.onToast?.('已随机生成一段五声音阶像素旋律！');
+      this.onToast?.(t('seq.toast.random'));
     });
 
     document.getElementById('seq-clear')?.addEventListener('click', () => {

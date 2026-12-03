@@ -1,28 +1,33 @@
-# SOLA · 素境 — 概念数字展厅
+# SOLA Atelier — Architectural Digital Gallery
 
-> **在线体验地址**：https://sola-atelier-2026.netlify.app
+*SOLA · 素境 — 现代建筑极简主义概念数字展厅（中英双语版）*
+
+> **Live Demo**: https://sola-atelier-2026.netlify.app
 >
-> 现代建筑极简主义 × 瑞士国际主义网格 × 双高定配色体系的纯前端可交互展示站。
+> A zero-dependency interactive concept gallery crafted with architectural minimalism, Swiss international grid discipline, dual curated lighting atmospheres, and seamless English / Simplified Chinese localization.
 
-## 设计与交互特性
+## Design & Interactive Highlights
 
-- **昼 / 夜双高定主题**：内置「温石宣纸 / Warm Alabaster」浅色建筑风与「曜石微光 / Obsidian Quiet」深色展厅风，支持一键丝滑切换。
-- **首屏物理光影画布**：原生 HTML5 Canvas 驱动柔和焦散光晕与参数化丝线，支持光标弹性牵引、点击涟漪及实时光学遥测。
-- **材质与光感实验室**：3 组定制极简静物视觉（温石石膏 / 拉丝钛金 / 长虹琉璃），支持环境曝光调节与一键复制高定 HEX 色值。
-- **昼夜光影对比视窗**：像素级同构图美术馆昼/夜空间对比，支持鼠标/触控连续拖拽与键盘方向键微调。
-- **Bento 概念展廊与策展抽屉**：光标追光漫反射卡片 + 磨砂玻璃侧滑详情抽屉，随时可替换为真实产品内容。
-- **零依赖纯静态架构**：纯 `HTML5 + CSS3 + ES6 Module`，无构建步骤，开箱即用。
+- **Dual Curated Atmospheres**: Built-in **Warm Alabaster** (light architectural plaster) and **Obsidian Quiet** (low-glare nocturnal gallery) themes with smooth real-time transitions across DOM and Canvas.
+- **Bilingual Localization (EN / 中文)**: Self-contained `js/i18n.js` supporting `?lang=en|zh` query override, `localStorage('archive-lang')` persistence, and automatic browser language detection (defaulting to English for non-Chinese locales), with instant zero-reload updates across all static copy, telemetry labels, custom cursor tags, drawers, and toasts.
+- **Luminous Optical Field Canvas**: Native HTML5 Canvas rendering caustic glows, parametric architectural ribbons, magnetic pointer attraction, click ripples, and live optical telemetry (`AXIS X / Y / LUMINANCE`).
+- **Material & Light Lab**: Three bespoke still-life material studies (**Travertine Plaster**, **Brushed Titanium**, **Fluted Glass**) featuring real-time incident exposure control and one-click curated HEX swatch copy.
+- **Day-to-Dusk Architectural Comparator**: Pixel-aligned morning vs. evening gallery split viewer with pointer/touch dragging, lighting balance presets, and keyboard arrow navigation.
+- **Bento Curated Archive & Slide-Over Dossier**: Pointer-tracking spotlight cards paired with a frosted-glass curatorial drawer ready to be swapped with real product stories.
+- **Zero-Dependency Static Architecture**: Pure `HTML5 + CSS3 + ES6 Modules` with no bundler or build step required.
 
-## 本地预览
+## Local Preview
 
 ```bash
 node server.mjs
 ```
 
-启动后在浏览器访问 `http://127.0.0.1:4173`。
+Open `http://127.0.0.1:4173` in your browser (append `?lang=en` or `?lang=zh` to test explicit language selection).
 
-## 在线静态托管部署
+## Static Deployment
 
-本站点采用纯静态零构建架构，可直接关联 GitHub 仓库至以下任意免费静态托管平台部署（**构建命令留空，输出目录填 `sola-showcase`**）：
+Deploy directly from Git to **Netlify**, **GitHub Pages**, **Cloudflare Pages**, or **Vercel** with no build command and publish directory set to `sola-showcase`.
 
-- **Netlify / GitHub Pages / Cloudflare Pages / Vercel**
+---
+
+**中文简介**：SOLA · 素境是一座纯静态、零依赖的现代建筑极简概念数字展厅，内置「温石宣纸 / 曜石微光」昼夜双高定主题、Canvas 实时光学力场、材质与光感实验室、昼夜光影对比视窗、Bento 策展档案抽屉以及完整中英双语实时切换体验。

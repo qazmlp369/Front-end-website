@@ -1,60 +1,17 @@
 /**
- * 瑞象 · RÙI V4.5 高阶交互电影总控
- * - 东方磁吸流体自定义光标（随当前幕切换微标签 + 悬停磁吸 + 按住聚气）
- * - 真实电影镜头运动引擎（长按推进 Dolly Zoom + 击鼓/变脸瞬时镜头微震 + 环境光闪）
- * - 幕 02 蜀韵变脸：真正支持按住鼠标左右拖拽 clip-path 亲手「水袖揭面」，滑过中线瞬息变脸！
- * - 滚轮轻拨 & 键盘方向键无缝触发故宫红釉双开宫门流金转场
+ * RÙI (瑞象) — Interactive Cinema Master Controller
+ * - Magnetic fluid aura cursor with live bilingual gesture labels
+ * - Real cinema camera rig (parallax, charge dolly zoom, impact shake, ambient flash)
+ * - Act II live drag-to-reveal Sichuan Opera face-changing via clip-path
+ * - Palace double-door transition via scroll wheel, arrow keys, or chapter rail
+ * - Live zero-reload i18n synchronization via window.RuiI18n
  */
 (function () {
-  const CHAPTERS = [
-    {
-      doorEn: 'CHAPTER I',
-      tag: '第 壹 幕',
-      chop: '狮',
-      title: '雄狮逐日',
-      en: 'CHAPTER I · THE LION DANCE',
-      line: '落日熔金上高桩，红绸翻涌少年志。',
-      cursorHint: '长按蓄鼓',
-    },
-    {
-      doorEn: 'CHAPTER II',
-      tag: '第 贰 幕',
-      chop: '变',
-      title: '蜀韵变脸',
-      en: 'CHAPTER II · SICHUAN OPERA',
-      line: '一扇风起，三面惊鸿——瞬息之间，皆是人间百态。',
-      cursorHint: '按住揭面',
-    },
-    {
-      doorEn: 'CHAPTER III',
-      tag: '第 叁 幕',
-      chop: '鲤',
-      title: '红棠游鲤',
-      en: 'CHAPTER III · KOI & BEGONIA',
-      line: '海棠落碧水，双鲤曳清光，一梦入沧溟。',
-      cursorHint: '按住聚鲤',
-    },
-    {
-      doorEn: 'CHAPTER IV',
-      tag: '第 肆 幕',
-      chop: '仙',
-      title: '飞天流霞',
-      en: 'CHAPTER IV · DUNHUANG SKY',
-      line: '天衣飞扬满壁风动，千载盛唐踏云来。',
-      cursorHint: '按住织绫',
-    },
-    {
-      doorEn: 'CHAPTER V',
-      tag: '第 伍 幕',
-      chop: '灯',
-      title: '长安上元',
-      en: 'CHAPTER V · LANTERN NIGHT',
-      line: '东风夜放花千树，手书一愿入星河。',
-      cursorHint: '轻点烟花',
-    },
-  ];
+  const i18n = window.RuiI18n;
+  if (i18n) i18n.init();
 
-  const LION_SCROLLS = ['雄狮破晓', '瑞气盈门', '长风破浪', '锦绣山河', '万事胜意'];
+  const getChapters = () => (i18n ? i18n.getChapters() : []);
+  const getLionScrolls = () => (i18n ? i18n.getLionScrolls() : []);
 
   const appEl = document.getElementById('film-app');
   const cameraRig = document.getElementById('camera-rig');
@@ -89,6 +46,7 @@
 
   const soundBtn = document.getElementById('btn-sound');
   const soundLabel = document.getElementById('sound-label');
+  const wishInput = document.getElementById('wish-input');
 
   function triggerFlash(strength = 0.35) {
     if (!cinemaFlash) return;
@@ -101,29 +59,98 @@
   const fx = new window.RuiCinemaFX(fxCanvas, triggerFlash);
 
   let activeAct = 0;
+  let pendingDoorAct = 0;
   let transitioning = false;
   let lionIdx = 0;
+  let shownLionIdx = 0;
   let currentFace = 0;
   let faceFlipping = false;
   let wheelLockUntil = 0;
+  let soundOn = false;
+  let cursorPressing = false;
 
-  // 真实电影镜头状态（视差 + 蓄力推进 Zoom + 冲击震屏 Shake）
+  // Cinema camera rig state (parallax + charge zoom + impact shake)
   const cam = { x: 0, y: 0, tx: 0, ty: 0, zoom: 1, tZoom: 1, shake: 0 };
 
-  // 自定义流体光标物理状态
+  // Magnetic fluid cursor physics state
   const cur = { x: -100, y: -100, rx: -100, ry: -100, ready: false };
 
-  // 幕 02 亲手按住拖拽实时揭面状态
+  // Act II drag-to-reveal face-changing state
   const dragReveal = {
     active: false,
     startX: 0,
     nextFace: 1,
     progress: 0, // 0 -> 1
-    dir: 1,      // 1 从左往右揭 | -1 从右往左揭
+    dir: 1,      // 1 left-to-right | -1 right-to-left
   };
 
   function triggerCameraShake(amount = 9) {
     cam.shake = Math.max(cam.shake, amount);
+  }
+
+  function syncSoundLabel() {
+    if (!soundLabel || !i18n) return;
+    soundLabel.textContent = i18n.t(soundOn ? 'header.soundOn' : 'header.soundOff');
+  }
+
+  function syncCursorLabel() {
+    if (!cursorLabel) return;
+    const ch = getChapters()[activeAct];
+    if (!ch) return;
+    cursorLabel.textContent = cursorPressing ? ch.cursorActive : ch.cursorIdle;
+  }
+
+  function setCursorPressing(pressing) {
+    cursorPressing = Boolean(pressing);
+    if (auraCursor) auraCursor.classList.toggle('is-pressing', cursorPressing);
+    syncCursorLabel();
+  }
+
+  function syncChapterCopy(idx) {
+    const ch = getChapters()[idx];
+    if (!ch) return;
+    if (chapterTag) chapterTag.textContent = ch.tag;
+    if (chapterChop) chapterChop.textContent = ch.chop;
+    if (verticalTitle) verticalTitle.textContent = ch.title;
+    if (subtitleEn) subtitleEn.textContent = ch.en;
+    if (subtitleLine) subtitleLine.textContent = ch.line;
+    syncCursorLabel();
+
+    const doorCh = getChapters()[transitioning ? pendingDoorAct : idx];
+    if (doorCh) {
+      if (doorNum) doorNum.textContent = doorCh.doorEn;
+      if (doorName) doorName.textContent = doorCh.doorTitle;
+    }
+  }
+
+  function syncLionScrollCopy() {
+    const scrolls = getLionScrolls();
+    if (!scrollText || !scrolls.length) return;
+    scrollText.textContent = scrolls[shownLionIdx % scrolls.length];
+  }
+
+  function syncWishInput() {
+    if (!wishInput || !i18n) return;
+    const pack = i18n.getPack();
+    const defaults = i18n.getAllDefaultWishes();
+    const trimmed = wishInput.value.trim();
+    wishInput.maxLength = pack.actions.wishMaxLength || 12;
+    if (!trimmed || defaults.includes(trimmed)) {
+      wishInput.value = pack.actions.wishDefault;
+    }
+  }
+
+  function syncDynamicLanguage() {
+    syncChapterCopy(activeAct);
+    syncSoundLabel();
+    syncLionScrollCopy();
+    syncWishInput();
+  }
+
+  if (i18n) {
+    i18n.onChange(() => {
+      syncDynamicLanguage();
+    });
   }
 
   function commitOperaFace(nextIdx, withSpark = true, fxX = null, fxY = null) {
@@ -143,19 +170,13 @@
   }
 
   function applyChapter(idx) {
-    const ch = CHAPTERS[idx];
     appEl.setAttribute('data-act', String(idx));
 
     stills.forEach((el) => el.classList.toggle('is-active', Number(el.dataset.still) === idx));
     sceneBars.forEach((el) => el.classList.toggle('is-active', Number(el.dataset.bar) === idx));
     railBtns.forEach((el) => el.classList.toggle('is-active', Number(el.dataset.act) === idx));
 
-    if (chapterTag) chapterTag.textContent = ch.tag;
-    if (chapterChop) chapterChop.textContent = ch.chop;
-    if (verticalTitle) verticalTitle.textContent = ch.title;
-    if (subtitleEn) subtitleEn.textContent = ch.en;
-    if (subtitleLine) subtitleLine.textContent = ch.line;
-    if (cursorLabel) cursorLabel.textContent = ch.cursorHint;
+    syncChapterCopy(idx);
     if (railGlow) railGlow.style.transform = `translateX(${idx * 100}%)`;
 
     if (idx !== 0 && poemScroll) poemScroll.classList.remove('is-visible');
@@ -165,12 +186,14 @@
   }
 
   function switchChapter(nextIdx) {
-    if (nextIdx < 0 || nextIdx >= CHAPTERS.length || nextIdx === activeAct || transitioning) return;
+    const chapters = getChapters();
+    if (nextIdx < 0 || nextIdx >= chapters.length || nextIdx === activeAct || transitioning) return;
     transitioning = true;
+    pendingDoorAct = nextIdx;
 
-    const ch = CHAPTERS[nextIdx];
-    if (doorNum) doorNum.textContent = ch.doorEn;
-    if (doorName) doorName.textContent = ch.title;
+    const ch = chapters[nextIdx];
+    if (doorNum && ch) doorNum.textContent = ch.doorEn;
+    if (doorName && ch) doorName.textContent = ch.doorTitle;
 
     if (doorsEl) doorsEl.classList.add('is-closing');
     if (window.RuiSound) window.RuiSound.playChime(523.25 + nextIdx * 52);
@@ -188,34 +211,48 @@
     }, 430);
   }
 
-  // 导航与滚轮切幕
+  // Rail navigation, header arrows & wheel switching
   railBtns.forEach((btn) => btn.addEventListener('click', () => switchChapter(Number(btn.dataset.act))));
   const prevBtn = document.getElementById('btn-prev');
   const nextBtn = document.getElementById('btn-next');
-  if (prevBtn) prevBtn.addEventListener('click', () => switchChapter((activeAct - 1 + CHAPTERS.length) % CHAPTERS.length));
-  if (nextBtn) nextBtn.addEventListener('click', () => switchChapter((activeAct + 1) % CHAPTERS.length));
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const len = getChapters().length || 5;
+      switchChapter((activeAct - 1 + len) % len);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const len = getChapters().length || 5;
+      switchChapter((activeAct + 1) % len);
+    });
+  }
 
   window.addEventListener('wheel', (e) => {
     const now = performance.now();
     if (now < wheelLockUntil || transitioning || Math.abs(e.deltaY) < 28) return;
     wheelLockUntil = now + 950;
-    if (e.deltaY > 0) switchChapter((activeAct + 1) % CHAPTERS.length);
-    else switchChapter((activeAct - 1 + CHAPTERS.length) % CHAPTERS.length);
+    const len = getChapters().length || 5;
+    if (e.deltaY > 0) switchChapter((activeAct + 1) % len);
+    else switchChapter((activeAct - 1 + len) % len);
   }, { passive: true });
 
   if (soundBtn) {
     soundBtn.addEventListener('click', () => {
-      const on = window.RuiSound ? window.RuiSound.toggle() : false;
-      soundBtn.classList.toggle('is-on', on);
-      if (soundLabel) soundLabel.textContent = on ? '雅乐 · 鸣' : '雅乐 · 静';
+      soundOn = window.RuiSound ? window.RuiSound.toggle() : false;
+      soundBtn.classList.toggle('is-on', soundOn);
+      syncSoundLabel();
     });
   }
 
-  // ---- 五幕专属按钮交互（与手势交互形成丝滑联动） ----
-  // 幕 0：长按按钮蓄力或单击即爆破晓神光
+  // ---- Act-specific button actions ----
+  // Act I: charge drum and unveil fortune scroll
   function showLionScroll() {
-    if (scrollText) scrollText.textContent = LION_SCROLLS[lionIdx];
-    lionIdx = (lionIdx + 1) % LION_SCROLLS.length;
+    const scrolls = getLionScrolls();
+    if (!scrolls.length) return;
+    shownLionIdx = lionIdx % scrolls.length;
+    if (scrollText) scrollText.textContent = scrolls[shownLionIdx];
+    lionIdx = (lionIdx + 1) % scrolls.length;
     if (poemScroll) {
       poemScroll.classList.remove('is-visible');
       void poemScroll.offsetWidth;
@@ -229,7 +266,7 @@
       e.stopPropagation();
       fx.startCharge(fx.width * 0.62, fx.height * 0.36);
       cam.tZoom = 1.055;
-      if (auraCursor) auraCursor.classList.add('is-pressing');
+      setCursorPressing(true);
     });
     const finishBtnCharge = () => {
       if (!fx.charge.active) return;
@@ -237,14 +274,14 @@
       cam.tZoom = 1;
       triggerCameraShake(6 + pwr * 8);
       showLionScroll();
-      if (auraCursor) auraCursor.classList.remove('is-pressing');
+      setCursorPressing(false);
       if (window.RuiSound) window.RuiSound.playLionDrum(pwr);
     };
     lionBtn.addEventListener('pointerup', finishBtnCharge);
     lionBtn.addEventListener('pointerleave', finishBtnCharge);
   }
 
-  // 幕 1：一键拂袖变脸 + 直选脸谱
+  // Act II: quick sleeve sweep & direct mask selection
   function quickSweepFaceChange(targetIdx = null, fxX = null, fxY = null) {
     if (faceFlipping) return;
     const nextFace = targetIdx !== null ? targetIdx : (currentFace + 1) % operaFaces.length;
@@ -270,7 +307,7 @@
   if (operaBtn) operaBtn.addEventListener('click', () => quickSweepFaceChange());
   faceDots.forEach((dot) => dot.addEventListener('click', () => quickSweepFaceChange(Number(dot.dataset.pickFace))));
 
-  // 幕 2：唤鲤太极阵
+  // Act III: summon twin spirit koi Taiji vortex
   const koiBtn = document.getElementById('btn-koi-wave');
   if (koiBtn) {
     koiBtn.addEventListener('click', () => {
@@ -281,7 +318,7 @@
     });
   }
 
-  // 幕 3：一键自动编织飞天彩绫
+  // Act IV: auto-weave Dunhuang silk ribbon
   const feitianBtn = document.getElementById('btn-feitian-flow');
   if (feitianBtn) {
     feitianBtn.addEventListener('click', () => {
@@ -290,13 +327,13 @@
     });
   }
 
-  // 幕 4：放飞天灯 + 真实升空大礼花
-  const wishInput = document.getElementById('wish-input');
+  // Act V: launch sky wish lantern & aerial firework rocket
   const wishBtn = document.getElementById('btn-wish-sky');
   const fwBtn = document.getElementById('btn-firework');
 
   function doLaunchWish() {
-    fx.launchWishLantern(wishInput ? wishInput.value : '岁岁长安');
+    const fallbackWish = i18n ? i18n.getDefaultWish() : 'PEACE';
+    fx.launchWishLantern(wishInput ? wishInput.value : fallbackWish);
     if (window.RuiSound) window.RuiSound.playChime(587.33);
   }
   if (wishBtn) wishBtn.addEventListener('click', doLaunchWish);
@@ -308,7 +345,7 @@
     });
   }
 
-  // ---- 画布级高阶物理手势总调度 ----
+  // ---- Canvas-level physics gesture dispatcher ----
   const getPos = (e) => {
     const rect = fxCanvas.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width || 1, h: rect.height || 1 };
@@ -317,14 +354,12 @@
   fxCanvas.addEventListener('pointerdown', (e) => {
     const p = getPos(e);
     fxCanvas.setPointerCapture(e.pointerId);
-    if (auraCursor) auraCursor.classList.add('is-pressing');
+    setCursorPressing(true);
 
     if (activeAct === 0) {
-      // 长按蓄力聚气，镜头缓缓推进
       fx.startCharge(p.x, p.y);
       cam.tZoom = 1.06;
     } else if (activeAct === 1) {
-      // 幕 02 亲手按住拖拽实时水袖揭面！
       dragReveal.active = true;
       dragReveal.startX = p.x;
       dragReveal.progress = 0;
@@ -335,16 +370,13 @@
         incoming.style.clipPath = 'inset(0 100% 0 0)';
       }
     } else if (activeAct === 2) {
-      // 按住水面：双尾发光灵鲤绕指尖成太极阵！
       fx.koiOrbitMode = true;
       fx.triggerKoiVortex(p.x, p.y);
       if (window.RuiSound) window.RuiSound.playChime(659.25);
     } else if (activeAct === 3) {
-      // 按住敦煌云海：凌空手绘织绫！
       fx.startWeaveRibbon(p.x, p.y);
       if (window.RuiSound) window.RuiSound.playChime(783.99);
     } else if (activeAct === 4) {
-      // 点击夜空：从古桥发射真实流火礼花弹至精确落点绽放！
       fx.launchFireworkRocket(p.x, p.y);
       if (window.RuiSound) window.RuiSound.playChime(880);
     }
@@ -356,7 +388,6 @@
     cam.tx = ((p.x / p.w) - 0.5) * -22;
     cam.ty = ((p.y / p.h) - 0.5) * -12;
 
-    // 幕 02 实时更新水袖揭面 clip-path 进度与刀锋流金光带
     if (activeAct === 1 && dragReveal.active) {
       const dx = p.x - dragReveal.startX;
       const span = Math.max(220, p.w * 0.42);
@@ -381,7 +412,7 @@
   });
 
   const endCanvasGesture = (e) => {
-    if (auraCursor) auraCursor.classList.remove('is-pressing');
+    setCursorPressing(false);
 
     if (activeAct === 0 && fx.charge.active) {
       const pwr = fx.releaseCharge();
@@ -394,15 +425,12 @@
       const prog = dragReveal.progress;
       const target = dragReveal.nextFace;
       if (prog < 0.06) {
-        // 轻点直接一键水袖变脸
         commitOperaFace(currentFace, false);
         const pos = getPos(e);
         quickSweepFaceChange(null, pos.x, pos.y);
       } else if (prog >= 0.32) {
-        // 拖拽过阈值，清锣定格完成变脸！
         commitOperaFace(target, true, fx.width * 0.63, fx.height * 0.36);
       } else {
-        // 未拉过阈值，弹性还原原脸
         commitOperaFace(currentFace, false);
       }
     } else if (activeAct === 2) {
@@ -420,7 +448,7 @@
     cam.ty = 0;
   });
 
-  // 磁吸流体光标全局追踪与控件悬停变形
+  // Global fluid cursor tracking and UI hover morph
   window.addEventListener('pointermove', (e) => {
     cur.x = e.clientX;
     cur.y = e.clientY;
@@ -441,8 +469,9 @@
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key === 'ArrowRight') switchChapter((activeAct + 1) % CHAPTERS.length);
-    else if (e.key === 'ArrowLeft') switchChapter((activeAct - 1 + CHAPTERS.length) % CHAPTERS.length);
+    const len = getChapters().length || 5;
+    if (e.key === 'ArrowRight') switchChapter((activeAct + 1) % len);
+    else if (e.key === 'ArrowLeft') switchChapter((activeAct - 1 + len) % len);
     else if (/^[1-5]$/.test(e.key)) switchChapter(Number(e.key) - 1);
   });
 
@@ -450,13 +479,14 @@
 
   fx.resize();
   applyChapter(0);
+  syncDynamicLanguage();
 
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
 
-    // 电影运镜合成（视差 + 蓄力推进 + 冲击震屏 + 呼吸微动）
+    // Cinema camera synthesis (parallax + charge zoom + shake + organic breathing)
     cam.x += (cam.tx - cam.x) * 0.065;
     cam.y += (cam.ty - cam.y) * 0.065;
     cam.zoom += (cam.tZoom - cam.zoom) * 0.06;
@@ -470,7 +500,7 @@
         `translate3d(${(cam.x + driftX + sx).toFixed(2)}px, ${(cam.y + driftY + sy).toFixed(2)}px, 0) scale(${cam.zoom.toFixed(4)})`;
     }
 
-    // 磁吸流体光标惯性追踪
+    // Inertial tracking for magnetic cursor
     if (cur.ready && cursorDot && cursorRing) {
       cur.rx += (cur.x - cur.rx) * 0.16;
       cur.ry += (cur.y - cur.ry) * 0.16;

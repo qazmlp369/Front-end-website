@@ -15,32 +15,41 @@
   <!-- 顶部 Apple 52px 吸顶液态毛玻璃导航栏（随黑白章节自动反色） -->
   <header class="apple-nav" id="apple-nav">
     <div class="container apple-nav__inner">
-      <a href="#top" class="nav-brand" aria-label="LUMA 光境空间首页">
+      <a href="#top" class="nav-brand" aria-label="LUMA 光境空间首页" data-i18n-attr="aria-label:nav.brandAria">
         <span class="nav-brand__orb" aria-hidden="true"></span>
         <span>LUMA</span>
       </a>
 
-      <nav class="nav-links" aria-label="体验章节">
-        <a href="#top" class="nav-link is-active">液态光球</a>
-        <a href="#kinetic" class="nav-link">光影宣言</a>
-        <a href="#spatial" class="nav-link">3D 空间层</a>
-        <a href="#theater" class="nav-link">光幕剧场</a>
-        <a href="#toys" class="nav-link">丝滑微交互</a>
+      <nav class="nav-links" aria-label="体验章节" data-i18n-attr="aria-label:nav.linksAria">
+        <a href="#top" class="nav-link is-active" data-i18n="nav.orb">液态光球</a>
+        <a href="#kinetic" class="nav-link" data-i18n="nav.kinetic">光影宣言</a>
+        <a href="#spatial" class="nav-link" data-i18n="nav.spatial">3D 空间层</a>
+        <a href="#theater" class="nav-link" data-i18n="nav.theater">光幕剧场</a>
+        <a href="#toys" class="nav-link" data-i18n="nav.toys">丝滑微交互</a>
       </nav>
 
-      <a href="#theater" class="apple-pill-btn">步入剧场</a>
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="nav-lang-btn"
+          id="lang-toggle"
+          aria-label="Switch to English"
+          title="Switch to English"
+        >EN</button>
+        <a href="#theater" class="apple-pill-btn" data-i18n="nav.cta">步入剧场</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Section 1 · 首屏电影级暗幕 × 实时液态虹彩玻璃球 -->
-    <section class="hero" aria-label="液态虹彩玻璃球序幕">
+    <section class="hero" aria-label="液态虹彩玻璃球序幕" data-i18n-attr="aria-label:hero.sectionAria">
       <canvas class="hero__canvas" id="hero-orb-canvas"></canvas>
 
       <div class="container hero__content">
-        <div class="hero__eyebrow">LUMA SPATIAL EXPERIENCE</div>
-        <h1 class="hero__title">重新感知网页的质感。</h1>
-        <p class="hero__sub">
+        <div class="hero__eyebrow" data-i18n="hero.eyebrow">LUMA SPATIAL EXPERIENCE</div>
+        <h1 class="hero__title" data-i18n="hero.title">重新感知网页的质感。</h1>
+        <p class="hero__sub" data-i18n="hero.sub">
           没有冗杂的控件与虚构参数。只有流动的光、真实的物理阻尼、立体空间景深，以及令人愉悦的丝滑过渡。
         </p>
 
@@ -49,13 +58,14 @@
 
         <!-- 底部液态玻璃色域切换胶囊 -->
         <div class="hero__dock">
-          <div class="mood-dock" role="group" aria-label="切换光境情绪色域">
-            <span class="mood-dock__label">光境色域</span>
+          <div class="mood-dock" role="group" aria-label="切换光境情绪色域" data-i18n-attr="aria-label:hero.moodGroupAria">
+            <span class="mood-dock__label" data-i18n="hero.moodLabel">光境色域</span>
             <button
               type="button"
               class="mood-dot is-active"
               data-mood="aurora"
               aria-label="极光星海"
+              data-i18n-attr="aria-label:mood.aurora.label"
               aria-pressed="true"
               style="background: linear-gradient(135deg, #38E4D8, #5E8BFF, #A86BFF)"
             ></button>
@@ -64,6 +74,7 @@
               class="mood-dot"
               data-mood="solstice"
               aria-label="琥珀暮金"
+              data-i18n-attr="aria-label:mood.solstice.label"
               aria-pressed="false"
               style="background: linear-gradient(135deg, #FFD27A, #FF8A4C, #FF4F7B)"
             ></button>
@@ -72,6 +83,7 @@
               class="mood-dot"
               data-mood="viridian"
               aria-label="翡翠极地"
+              data-i18n-attr="aria-label:mood.viridian.label"
               aria-pressed="false"
               style="background: linear-gradient(135deg, #A3F7D2, #2ED3A7, #2A7FFF)"
             ></button>
@@ -80,24 +92,25 @@
               class="mood-dot"
               data-mood="titanium"
               aria-label="液态钛银"
+              data-i18n-attr="aria-label:mood.titanium.label"
               aria-pressed="false"
               style="background: linear-gradient(135deg, #FFFFFF, #C4CDD9, #6E7B8F)"
             ></button>
           </div>
-          <span class="hero__tip">移动光标牵引液态光球 · 点击光球激发极光涟漪并切换情绪色域</span>
+          <span class="hero__tip" data-i18n="hero.tip">移动光标牵引液态光球 · 点击光球激发极光涟漪并切换情绪色域</span>
         </div>
       </div>
     </section>
 
     <!-- Section 2 · 1:1 滚动逐字点亮宣言舞台 -->
-    <section class="kinetic-section" id="kinetic" aria-label="滚动逐字点亮宣言">
+    <section class="kinetic-section" id="kinetic" aria-label="滚动逐字点亮宣言" data-i18n-attr="aria-label:kinetic.sectionAria">
       <div class="kinetic-sticky">
         <div class="kinetic-glow" aria-hidden="true"></div>
         <div class="container kinetic-inner">
-          <div class="kinetic-kicker">01 · SCROLL-DRIVEN MOTION</div>
+          <div class="kinetic-kicker" data-i18n="kinetic.kicker">01 · SCROLL-DRIVEN MOTION</div>
           <p class="kinetic-text" id="kinetic-text"></p>
           <div class="kinetic-meter">
-            <span>SCROLL PROGRESS</span>
+            <span data-i18n="kinetic.meterLabel">SCROLL PROGRESS</span>
             <div class="kinetic-meter__track">
               <div class="kinetic-meter__fill" id="kinetic-meter-fill"></div>
             </div>
@@ -108,12 +121,12 @@
     </section>
 
     <!-- Section 3 · visionOS 3D 空间分层玻璃视窗 -->
-    <section class="spatial-section" id="spatial" aria-label="3D 空间分层玻璃视窗">
+    <section class="spatial-section" id="spatial" aria-label="3D 空间分层玻璃视窗" data-i18n-attr="aria-label:spatial.sectionAria">
       <div class="container">
         <header class="section-intro">
-          <div class="section-intro__kicker">02 · SPATIAL DEPTH</div>
-          <h2 class="section-intro__title">液态玻璃，跃出平面。</h2>
-          <p class="section-intro__desc">
+          <div class="section-intro__kicker" data-i18n="spatial.kicker">02 · SPATIAL DEPTH</div>
+          <h2 class="section-intro__title" data-i18n="spatial.title">液态玻璃，跃出平面。</h2>
+          <p class="section-intro__desc" data-i18n="spatial.desc">
             四层半透明玻璃界面沿真实 Z 轴悬浮排布。移动鼠标感受镜面高光与景深视差，或点击下方弹性开关一键展开「空间分层拆解」。
           </p>
         </header>
@@ -122,28 +135,28 @@
           <div class="spatial-rig" id="spatial-rig" data-spatial-mode="tilt">
             <!-- L0 底层流光画板 -->
             <div class="spatial-layer spatial-layer--0">
-              <span class="layer-badge">L0 · DEPTH Z -50</span>
+              <span class="layer-badge" data-i18n="spatial.layer0">L0 · DEPTH Z -50</span>
             </div>
 
             <!-- L1 中层主毛玻璃视窗 -->
             <div class="spatial-layer spatial-layer--1">
               <div class="spatial-glare" id="spatial-glare" aria-hidden="true"></div>
-              <span class="layer-badge">L1 · GLASS Z +28</span>
+              <span class="layer-badge" data-i18n="spatial.layer1">L1 · GLASS Z +28</span>
 
               <div class="spatial-win-head">
                 <span class="spatial-dots" aria-hidden="true">
                   <span></span><span></span><span></span>
                 </span>
-                <span>LUMA SPATIAL CANVAS</span>
+                <span data-i18n="spatial.winTitle">LUMA SPATIAL CANVAS</span>
               </div>
 
               <div class="spatial-win-grid">
                 <div class="spatial-tile">
-                  <span class="spatial-tile__cap">OPTICAL REFRACTION</span>
+                  <span class="spatial-tile__cap" data-i18n="spatial.tile1Cap">OPTICAL REFRACTION</span>
                   <span class="spatial-tile__num">60 fps</span>
                 </div>
                 <div class="spatial-tile">
-                  <span class="spatial-tile__cap">Z-AXIS LAYERS</span>
+                  <span class="spatial-tile__cap" data-i18n="spatial.tile2Cap">Z-AXIS LAYERS</span>
                   <span class="spatial-tile__num">04</span>
                 </div>
               </div>
@@ -151,38 +164,38 @@
 
             <!-- L2 前景悬浮光学玻璃环 -->
             <div class="spatial-layer spatial-layer--2">
-              <span class="layer-badge">L2 · OPTICS Z +106</span>
+              <span class="layer-badge" data-i18n="spatial.layer2">L2 · OPTICS Z +106</span>
               <div class="spatial-ring-visual" aria-hidden="true"></div>
             </div>
 
             <!-- L3 顶层悬浮空间操作胶囊 -->
             <div class="spatial-layer spatial-layer--3">
-              <span class="layer-badge">L3 · HUD Z +168</span>
-              <span>SPATIAL MODE</span>
-              <span>LIQUID GLASS</span>
+              <span class="layer-badge" data-i18n="spatial.layer3">L3 · HUD Z +168</span>
+              <span data-i18n="spatial.hudLeft">SPATIAL MODE</span>
+              <span data-i18n="spatial.hudRight">LIQUID GLASS</span>
             </div>
           </div>
         </div>
 
         <!-- 弹性滑块分段控制器 -->
         <div class="segmented-wrap">
-          <div class="segmented-control" role="group" aria-label="切换 3D 空间视角模式">
+          <div class="segmented-control" role="group" aria-label="切换 3D 空间视角模式" data-i18n-attr="aria-label:spatial.controlAria">
             <span class="segmented-thumb" id="segmented-thumb" aria-hidden="true"></span>
-            <button type="button" class="segmented-btn" data-spatial-btn="flat" aria-pressed="false">沉浸平视</button>
-            <button type="button" class="segmented-btn is-active" data-spatial-btn="tilt" aria-pressed="true">立体漫游</button>
-            <button type="button" class="segmented-btn" data-spatial-btn="explode" aria-pressed="false">空间拆解</button>
+            <button type="button" class="segmented-btn" data-spatial-btn="flat" aria-pressed="false" data-i18n="spatial.modeFlat">沉浸平视</button>
+            <button type="button" class="segmented-btn is-active" data-spatial-btn="tilt" aria-pressed="true" data-i18n="spatial.modeTilt">立体漫游</button>
+            <button type="button" class="segmented-btn" data-spatial-btn="explode" aria-pressed="false" data-i18n="spatial.modeExplode">空间拆解</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 4 · 陶瓷白画廊反转 × 液态玻璃丝滑切换剧场 -->
-    <section class="light-chapter" id="theater" aria-label="液态玻璃动态艺术剧场">
+    <section class="light-chapter" id="theater" aria-label="液态玻璃动态艺术剧场" data-i18n-attr="aria-label:theater.sectionAria">
       <div class="container">
         <header class="section-intro">
-          <div class="section-intro__kicker">03 · FLUID TRANSITIONS</div>
-          <h2 class="section-intro__title">四种光幕，如丝绸般衔接。</h2>
-          <p class="section-intro__desc">
+          <div class="section-intro__kicker" data-i18n="theater.kicker">03 · FLUID TRANSITIONS</div>
+          <h2 class="section-intro__title" data-i18n="theater.title">四种光幕，如丝绸般衔接。</h2>
+          <p class="section-intro__desc" data-i18n="theater.desc">
             从深空黑跃入纯净陶瓷白。点击下方液态胶囊在四种可触摸实时视觉场之间丝滑切换，指针滑过画布即可实时互动。
           </p>
         </header>
@@ -199,11 +212,11 @@
         </div>
 
         <div class="theater-controls">
-          <div class="theater-pill" role="tablist" aria-label="切换视觉艺术剧场场景">
-            <button type="button" class="theater-tab is-active" data-theater-scene="0" role="tab">极光流场</button>
-            <button type="button" class="theater-tab" data-theater-scene="1" role="tab">磁力秩序</button>
-            <button type="button" class="theater-tab" data-theater-scene="2" role="tab">空间声环</button>
-            <button type="button" class="theater-tab" data-theater-scene="3" role="tab">光学棱镜</button>
+          <div class="theater-pill" role="tablist" aria-label="切换视觉艺术剧场场景" data-i18n-attr="aria-label:theater.tablistAria">
+            <button type="button" class="theater-tab is-active" data-theater-scene="0" role="tab" data-i18n="theater.tabs.aurora">极光流场</button>
+            <button type="button" class="theater-tab" data-theater-scene="1" role="tab" data-i18n="theater.tabs.magnetic">磁力秩序</button>
+            <button type="button" class="theater-tab" data-theater-scene="2" role="tab" data-i18n="theater.tabs.ripples">空间声环</button>
+            <button type="button" class="theater-tab" data-theater-scene="3" role="tab" data-i18n="theater.tabs.prism">光学棱镜</button>
           </div>
 
           <button type="button" class="theater-play-btn" id="theater-play" aria-label="暂停自动轮播">❚❚</button>
@@ -212,12 +225,12 @@
     </section>
 
     <!-- Section 5 · Apple Bento 新奇微交互卡片矩阵 -->
-    <section class="bento-section" id="toys" aria-label="新奇微交互实验卡片">
+    <section class="bento-section" id="toys" aria-label="新奇微交互实验卡片" data-i18n-attr="aria-label:toys.sectionAria">
       <div class="container">
         <header class="section-intro">
-          <div class="section-intro__kicker">04 · TACTILE PLAYGROUND</div>
-          <h2 class="section-intro__title">指尖下的物理与光。</h2>
-          <p class="section-intro__desc">
+          <div class="section-intro__kicker" data-i18n="toys.kicker">04 · TACTILE PLAYGROUND</div>
+          <h2 class="section-intro__title" data-i18n="toys.title">指尖下的物理与光。</h2>
+          <p class="section-intro__desc" data-i18n="toys.desc">
             四枚纯粹为了带来愉悦手感而设计的微交互实验卡——拖拽、轻点、滑过，感受弹簧阻尼与光学折射的细腻回应。
           </p>
         </header>
@@ -226,26 +239,33 @@
           <!-- 玩具 A：物理弹簧悬浮圆片 -->
           <article class="bento-card bento-card--span-7">
             <div>
-              <div class="bento-card__eyebrow">SPRING PHYSICS</div>
-              <h3 class="bento-card__title">胡克弹簧悬浮片</h3>
-              <p class="bento-card__desc">按住中央液态光球向任意方向拉扯再松手，体验真实弹性阻尼回弹。</p>
+              <div class="bento-card__eyebrow" data-i18n="toys.spring.eyebrow">SPRING PHYSICS</div>
+              <h3 class="bento-card__title" data-i18n="toys.spring.title">胡克弹簧悬浮片</h3>
+              <p class="bento-card__desc" data-i18n="toys.spring.desc">按住中央液态光球向任意方向拉扯再松手，体验真实弹性阻尼回弹。</p>
             </div>
             <div class="spring-arena" id="spring-arena">
               <svg class="spring-svg" aria-hidden="true">
                 <line id="spring-line" x1="50%" y1="50%" x2="50%" y2="50%" stroke="rgba(0, 113, 227, 0.36)" stroke-width="2" stroke-dasharray="4 4"></line>
               </svg>
-              <div class="spring-puck" id="spring-puck">DRAG</div>
+              <div class="spring-puck" id="spring-puck" data-i18n="toys.spring.puck">DRAG</div>
             </div>
           </article>
 
           <!-- 玩具 B：Apple Watch 呼吸极光花瓣 -->
           <article class="bento-card bento-card--dark bento-card--span-5">
             <div>
-              <div class="bento-card__eyebrow">MINDFULNESS MOTION</div>
-              <h3 class="bento-card__title">极光呼吸花瓣</h3>
-              <p class="bento-card__desc">多瓣半透明极光随呼吸舒缓绽放。点击画面可切换节奏快慢。</p>
+              <div class="bento-card__eyebrow" data-i18n="toys.breathe.eyebrow">MINDFULNESS MOTION</div>
+              <h3 class="bento-card__title" data-i18n="toys.breathe.title">极光呼吸花瓣</h3>
+              <p class="bento-card__desc" data-i18n="toys.breathe.desc">多瓣半透明极光随呼吸舒缓绽放。点击画面可切换节奏快慢。</p>
             </div>
-            <div class="breathe-stage" id="breathe-stage" role="button" tabindex="0" aria-label="点击切换呼吸节奏">
+            <div
+              class="breathe-stage"
+              id="breathe-stage"
+              role="button"
+              tabindex="0"
+              aria-label="点击切换呼吸节奏"
+              data-i18n-attr="aria-label:toys.breathe.stageAria"
+            >
               <div class="breathe-flower" aria-hidden="true">
                 <span class="breathe-petal"></span>
                 <span class="breathe-petal"></span>
@@ -261,12 +281,12 @@
           <!-- 玩具 C：实时光学玻璃放大透镜 -->
           <article class="bento-card bento-card--dark bento-card--span-6">
             <div>
-              <div class="bento-card__eyebrow">OPTICAL LOUPE</div>
-              <h3 class="bento-card__title">实时光学玻璃透镜</h3>
-              <p class="bento-card__desc">移动指针扫过暗幕点阵，玻璃透镜将柔和提亮并折射经过的每一束微光。</p>
+              <div class="bento-card__eyebrow" data-i18n="toys.loupe.eyebrow">OPTICAL LOUPE</div>
+              <h3 class="bento-card__title" data-i18n="toys.loupe.title">实时光学玻璃透镜</h3>
+              <p class="bento-card__desc" data-i18n="toys.loupe.desc">移动指针扫过暗幕点阵，玻璃透镜将柔和提亮并折射经过的每一束微光。</p>
             </div>
             <div class="loupe-arena" id="loupe-arena">
-              <div class="loupe-pattern">LIQUID GLASS</div>
+              <div class="loupe-pattern" data-i18n="toys.loupe.pattern">LIQUID GLASS</div>
               <div class="loupe-lens" id="loupe-lens">
                 <span class="loupe-lens__mag" id="loupe-mag">50 · 50</span>
               </div>
@@ -276,17 +296,18 @@
           <!-- 玩具 D：全站光影氛围色球控制台 -->
           <article class="bento-card bento-card--span-6">
             <div>
-              <div class="bento-card__eyebrow">GLOBAL ATMOSPHERE</div>
-              <h3 class="bento-card__title">四重情绪色域切换</h3>
-              <p class="bento-card__desc">点击任意双环金属色球，首屏液态球、呼吸花瓣与剧场光幕将同步丝滑变色。</p>
+              <div class="bento-card__eyebrow" data-i18n="toys.palette.eyebrow">GLOBAL ATMOSPHERE</div>
+              <h3 class="bento-card__title" data-i18n="toys.palette.title">四重情绪色域切换</h3>
+              <p class="bento-card__desc" data-i18n="toys.palette.desc">点击任意双环金属色球，首屏液态球、呼吸花瓣与剧场光幕将同步丝滑变色。</p>
             </div>
             <div class="palette-stage">
-              <div class="palette-orbs" role="group" aria-label="切换全站氛围色域">
+              <div class="palette-orbs" role="group" aria-label="切换全站氛围色域" data-i18n-attr="aria-label:toys.palette.groupAria">
                 <button
                   type="button"
                   class="palette-orb-btn is-active"
                   data-mood="aurora"
                   aria-label="极光星海"
+                  data-i18n-attr="aria-label:mood.aurora.label"
                   style="background: linear-gradient(135deg, #38E4D8, #5E8BFF, #A86BFF)"
                 ></button>
                 <button
@@ -294,6 +315,7 @@
                   class="palette-orb-btn"
                   data-mood="solstice"
                   aria-label="琥珀暮金"
+                  data-i18n-attr="aria-label:mood.solstice.label"
                   style="background: linear-gradient(135deg, #FFD27A, #FF8A4C, #FF4F7B)"
                 ></button>
                 <button
@@ -301,6 +323,7 @@
                   class="palette-orb-btn"
                   data-mood="viridian"
                   aria-label="翡翠极地"
+                  data-i18n-attr="aria-label:mood.viridian.label"
                   style="background: linear-gradient(135deg, #A3F7D2, #2ED3A7, #2A7FFF)"
                 ></button>
                 <button
@@ -308,6 +331,7 @@
                   class="palette-orb-btn"
                   data-mood="titanium"
                   aria-label="液态钛银"
+                  data-i18n-attr="aria-label:mood.titanium.label"
                   style="background: linear-gradient(135deg, #FFFFFF, #C4CDD9, #6E7B8F)"
                 ></button>
               </div>
@@ -319,19 +343,19 @@
     </section>
 
     <!-- 收尾暗幕尾声 -->
-    <section class="closing-section" id="closing" aria-label="光境尾声">
+    <section class="closing-section" id="closing" aria-label="光境尾声" data-i18n-attr="aria-label:closing.sectionAria">
       <div class="container">
-        <h2 class="closing-title">好的界面无需喧哗，指尖触碰的瞬间便已有答案。</h2>
-        <p class="closing-desc">LUMA · 光境空间 — 纯原生前端驱动的液态与空间交互实验。</p>
+        <h2 class="closing-title" data-i18n="closing.title">好的界面无需喧哗，指尖触碰的瞬间便已有答案。</h2>
+        <p class="closing-desc" data-i18n="closing.desc">LUMA · 光境空间 — 纯原生前端驱动的液态与空间交互实验。</p>
 
         <div class="closing-actions">
-          <a href="#top" class="apple-pill-btn apple-pill-btn--lg">返回首屏光球 ↑</a>
-          <a href="#spatial" class="apple-pill-btn apple-pill-btn--lg apple-pill-btn--glass">重温 3D 空间拆解</a>
+          <a href="#top" class="apple-pill-btn apple-pill-btn--lg" data-i18n="closing.backTop">返回首屏光球 ↑</a>
+          <a href="#spatial" class="apple-pill-btn apple-pill-btn--lg apple-pill-btn--glass" data-i18n="closing.revisitSpatial">重温 3D 空间拆解</a>
         </div>
 
         <footer class="closing-footer">
-          <span>© 2026 LUMA SPATIAL EXPERIENCE</span>
-          <span>APPLE-INSPIRED LIQUID GLASS &amp; MOTION STUDY</span>
+          <span data-i18n="closing.copyright">© 2026 LUMA SPATIAL EXPERIENCE</span>
+          <span data-i18n="closing.credit">APPLE-INSPIRED LIQUID GLASS &amp; MOTION STUDY</span>
         </footer>
       </div>
     </section>

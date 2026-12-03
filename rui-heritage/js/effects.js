@@ -353,7 +353,8 @@
     }
 
     launchWishLantern(text) {
-      const clean = (text || '').trim() || '岁岁长安';
+      const fallbackWish = window.RuiI18n ? window.RuiI18n.getDefaultWish() : 'PEACE';
+      const clean = (text || '').trim() || fallbackWish;
       this.lanterns.push({
         x: this.width * (0.44 + Math.random() * 0.24),
         y: this.height * 0.82,
@@ -545,18 +546,44 @@
       ctx.arc(0, lh * 0.43, lw * 0.13, 0, Math.PI * 2);
       ctx.fill();
 
-      const chars = Array.from(l.text).slice(0, 4);
-      const count = Math.max(1, chars.length);
-      const fontSize = Math.max(9.5, Math.round(11 * l.scale));
-      const spanH = lh * 0.68;
-      const stepY = spanH / count;
-      const startY = -lh * 0.36 + stepY * 0.5;
-
-      ctx.font = `600 ${fontSize}px "Noto Serif SC", "Songti SC", serif`;
+      const hasCJK = /[\u3000-\u9fff\uf900-\ufaff]/.test(l.text);
       ctx.fillStyle = '#FFF9E8';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      chars.forEach((ch, idx) => ctx.fillText(ch, 0, startY + idx * stepY));
+
+      if (hasCJK) {
+        const chars = Array.from(l.text).slice(0, 4);
+        const count = Math.max(1, chars.length);
+        const fontSize = Math.max(9.5, Math.round(11 * l.scale));
+        const spanH = lh * 0.68;
+        const stepY = spanH / count;
+        const startY = -lh * 0.36 + stepY * 0.5;
+
+        ctx.font = `600 ${fontSize}px "Noto Serif SC", "Songti SC", serif`;
+        chars.forEach((ch, idx) => ctx.fillText(ch, 0, startY + idx * stepY));
+      } else {
+        const raw = l.text.trim().toUpperCase().slice(0, 12);
+        const words = raw.split(/\s+/).filter(Boolean);
+        let lines = [];
+        if (words.length >= 2) {
+          lines = [words[0].slice(0, 6), words.slice(1).join(' ').slice(0, 6)];
+        } else if (raw.length > 6) {
+          const mid = Math.ceil(raw.length / 2);
+          lines = [raw.slice(0, mid), raw.slice(mid)];
+        } else {
+          lines = [raw || 'PEACE'];
+        }
+        const fontSize = Math.max(7.5, Math.round((lines.length > 1 ? 8.2 : 9.2) * l.scale));
+        const maxW = lw * 0.76;
+        ctx.font = `600 ${fontSize}px "Cinzel", Georgia, serif`;
+        if (lines.length === 1) {
+          ctx.fillText(lines[0], 0, -lh * 0.04, maxW);
+        } else {
+          const lineGap = fontSize * 1.35;
+          ctx.fillText(lines[0], 0, -lh * 0.04 - lineGap * 0.5, maxW);
+          ctx.fillText(lines[1], 0, -lh * 0.04 + lineGap * 0.5, maxW);
+        }
+      }
       ctx.restore();
     }
 

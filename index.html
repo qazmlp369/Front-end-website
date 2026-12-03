@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FRONTEND ARCHIVE · 前端创意网站合集</title>
+  <title>FRONTEND ARCHIVE · Multi-Style Interactive Showcase Hub</title>
   <meta
     name="description"
-    content="多风格前端可交互展示网站合集容器：收录 SOLA 素境、PIXEL ATELIER 像素工坊、LUMA 光境空间、墨韵 MÒYÙN、KINETA 动形展馆与 瑞象 RÙI 六座独立风格网站，持续生长中。"
+    content="A curated zero-dependency multi-site frontend showcase container featuring SOLA, PIXEL ATELIER, LUMA, MÒYÙN, KINETA, and RÙI."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -87,6 +87,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -100,6 +101,7 @@
       height: 10px;
       border-radius: 50%;
       background-color: var(--accent);
+      flex-shrink: 0;
     }
 
     .brand__title {
@@ -113,6 +115,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
@@ -124,12 +127,21 @@
       border: 1px solid var(--border-strong);
       background-color: var(--surface);
       font-size: 12px;
+      white-space: nowrap;
       transition: border-color 200ms ease, transform 200ms ease;
     }
 
     .pill-btn:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
+    }
+
+    .pill-btn--lang {
+      font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      min-width: 56px;
+      justify-content: center;
     }
 
     /* 头部标题区 */
@@ -190,6 +202,7 @@
       background-color: var(--surface);
       font-size: 12.5px;
       color: var(--ink-soft);
+      white-space: nowrap;
       transition: all 200ms ease;
     }
 
@@ -279,7 +292,7 @@
     .tag {
       font-family: "JetBrains Mono", monospace;
       font-size: 10px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       padding: 3px 8px;
       border-radius: 6px;
       background-color: var(--surface-alt);
@@ -319,6 +332,7 @@
       color: var(--bg);
       font-size: 12.5px;
       font-weight: 500;
+      white-space: nowrap;
       transition: opacity 180ms ease;
     }
 
@@ -330,7 +344,8 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 11px;
       color: var(--accent);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .action-link:hover {
@@ -378,7 +393,7 @@
       font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.75;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     .placeholder__code {
@@ -424,7 +439,7 @@
     <div class="container topbar__inner">
       <div class="brand">
         <span class="brand__dot" aria-hidden="true"></span>
-        <span class="brand__title">FRONTEND ARCHIVE · 网站合集容器</span>
+        <span class="brand__title" id="brand-title">FRONTEND ARCHIVE · SHOWCASE CONTAINER</span>
       </div>
       <div class="topbar__actions">
         <a
@@ -432,10 +447,12 @@
           target="_blank"
           rel="noopener noreferrer"
           class="pill-btn"
+          id="repo-link"
         >
-          GitHub 仓库 ↗
+          GitHub Repo ↗
         </a>
-        <button type="button" class="pill-btn" id="theme-btn">切换暗色</button>
+        <button type="button" class="pill-btn pill-btn--lang" id="lang-toggle" aria-label="切换至中文">中文</button>
+        <button type="button" class="pill-btn" id="theme-btn">Dark Mode</button>
       </div>
     </div>
   </header>
@@ -443,12 +460,12 @@
   <section class="hero">
     <div class="container">
       <div class="hero__eyebrow" id="site-count-label">COLLECTION / 06 SITES ARCHIVED</div>
-      <h1 class="hero__title">多风格前端展示合集 <em>Digital Showcase Hub</em></h1>
+      <h1 class="hero__title" id="hero-title">Multi-Style Interactive <em>Digital Showcase Hub</em></h1>
       <div class="hero__bottom">
-        <p class="hero__desc">
-          这是一个可持续扩展的纯静态前端网站合集容器。每个子文件夹都是一座完全独立的前端体验站，可一键进入浏览，也可按需单独或整仓部署上线。
+        <p class="hero__desc" id="hero-desc">
+          A growing, zero-dependency static frontend showcase archive. Each subfolder hosts a completely standalone interactive experience — browse directly inside the hub or deploy any site independently.
         </p>
-        <div class="filter-bar" id="filter-bar" role="group" aria-label="按风格筛选网站"></div>
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter sites by style"></div>
       </div>
     </div>
   </section>
@@ -467,70 +484,161 @@
   </footer>
 
   <script>
-    /**
-     * 新增第 3、4... 个网站时，只需把网站文件夹放到根目录，
-     * 并在此 SITES 数组中追加一条配置对象即可自动出现在合集门户中。
-     */
+    const UI = {
+      zh: {
+        pageTitle: 'FRONTEND ARCHIVE · 前端创意网站合集',
+        metaDesc: '多风格前端可交互展示网站合集容器：收录 SOLA 素境、PIXEL ATELIER 像素工坊、LUMA 光境空间、墨韵 MÒYÙN、KINETA 动形展馆与 瑞象 RÙI 六座独立风格网站，持续生长中。',
+        brandTitle: 'FRONTEND ARCHIVE · 网站合集容器',
+        repoLink: 'GitHub 仓库 ↗',
+        langBtn: 'EN',
+        langAria: 'Switch to English',
+        themeDark: '切换暗色',
+        themeLight: '切换浅色',
+        heroTitleHtml: '多风格前端展示合集 <em>Digital Showcase Hub</em>',
+        heroDesc: '这是一个可持续扩展的纯静态前端网站合集容器。每个子文件夹都是一座完全独立的前端体验站，可一键进入浏览，也可按需单独或整仓部署上线。',
+        filterAria: '按风格筛选网站',
+        allCategory: '全部',
+        enterSite: '进入网站 →',
+        liveSite: '独立线上版 ↗',
+        coverAlt: (t) => `${t} 封面预览`,
+        placeholderTitle: (n) => `SITE ${n} · 下一座网站预留位`,
+        placeholderDesc: '将新网站文件夹放入本仓库根目录，并在 <code>index.html</code> 的 <code>SITES</code> 数组中追加一项即可自动收录展示。',
+      },
+      en: {
+        pageTitle: 'FRONTEND ARCHIVE · Multi-Style Interactive Showcase Hub',
+        metaDesc: 'A curated zero-dependency multi-site frontend showcase container featuring SOLA, PIXEL ATELIER, LUMA, MÒYÙN, KINETA, and RÙI.',
+        brandTitle: 'FRONTEND ARCHIVE · SHOWCASE CONTAINER',
+        repoLink: 'GitHub Repo ↗',
+        langBtn: '中文',
+        langAria: '切换至中文',
+        themeDark: 'Dark Mode',
+        themeLight: 'Light Mode',
+        heroTitleHtml: 'Multi-Style Interactive <em>Digital Showcase Hub</em>',
+        heroDesc: 'A growing, zero-dependency static frontend showcase archive. Each subfolder hosts a completely standalone interactive experience — explore right inside this hub or launch any site standalone.',
+        filterAria: 'Filter sites by aesthetic',
+        allCategory: 'All',
+        enterSite: 'Launch Site →',
+        liveSite: 'Standalone ↗',
+        coverAlt: (t) => `${t} cover preview`,
+        placeholderTitle: (n) => `SITE ${n} · Next Showcase Slot`,
+        placeholderDesc: 'Drop a new static folder into the repository root and add an entry to the <code>SITES</code> array in <code>index.html</code> to archive it automatically.',
+      },
+    };
+
     const SITES = [
       {
         num: 'SITE 01',
-        title: 'SOLA · 素境',
-        category: '极简建筑',
-        tags: ['极简高定', '昼夜双主题', 'Canvas 光场', '昼夜对比滑块'],
-        desc: '现代建筑极简主义概念数字展厅。融合温石宣纸/曜石微光双色板、实时物理光影场、材质光感实验室、美术馆昼夜对比视窗与 Bento 策展抽屉。',
+        key: 'minimal',
         path: './sola-showcase/',
         liveUrl: 'https://sola-atelier-2026.netlify.app',
         cover: './sola-showcase/assets/images/pavilion-day.jpg',
+        zh: {
+          title: 'SOLA · 素境',
+          category: '极简建筑',
+          tags: ['极简高定', '昼夜双主题', 'Canvas 光场', '昼夜对比滑块'],
+          desc: '现代建筑极简主义概念数字展厅。融合温石宣纸/曜石微光双色板、实时物理光影场、材质光感实验室、美术馆昼夜对比视窗与 Bento 策展抽屉。',
+        },
+        en: {
+          title: 'SOLA · Architectural Gallery',
+          category: 'Minimalist',
+          tags: ['Architectural Minimal', 'Dual Themes', 'Caustic Canvas', 'Day/Night Slider'],
+          desc: 'A modernist architectural digital atelier pairing Warm Alabaster and Obsidian Quiet palettes with a live physical light canvas, tactile material lab, day/night gallery slider, and Bento curation drawer.',
+        },
       },
       {
         num: 'SITE 02',
-        title: 'PIXEL ATELIER · 像素工坊',
-        category: '像素互动',
-        tags: ['现代像素风', '三卡带换肤', '16×16 画板', '8-bit 音乐盒'],
-        desc: '可玩、可画、可听的现代治愈像素游乐场。内置可操控微缩天台、支持派发首屏宠物的像素画板、精细像素三联画廊 JRPG 展签与 Web Audio 五声音阶音乐盒。',
+        key: 'pixel',
         path: './pixel-atelier/',
         liveUrl: 'https://pixel-atelier-2026.netlify.app',
         cover: './pixel-atelier/assets/images/pixel-study.jpg',
+        zh: {
+          title: 'PIXEL ATELIER · 像素工坊',
+          category: '像素互动',
+          tags: ['现代像素风', '三卡带换肤', '16×16 画板', '8-bit 音乐盒'],
+          desc: '可玩、可画、可听的现代治愈像素游乐场。内置可操控微缩天台、支持派发首屏宠物的像素画板、精细像素三联画廊 JRPG 展签与 Web Audio 五声音阶音乐盒。',
+        },
+        en: {
+          title: 'PIXEL ATELIER · 199X',
+          category: 'Pixel Art',
+          tags: ['Cozy Pixel Art', '3 Cartridges', '16×16 Editor', '8-bit Synth'],
+          desc: 'A playful modern pixel playground you can explore, draw in, and play music on. Features an interactive rooftop diorama, a 16×16 sprite studio synced to hero pets, a Hi-Bit triptych gallery, and a Web Audio chiptune music box.',
+        },
       },
       {
         num: 'SITE 03',
-        title: 'LUMA · 光境空间',
-        category: '液态空间',
-        tags: ['Apple 液态玻璃', '滚动逐字点亮', '3D 空间拆解', '物理弹簧交互'],
-        desc: '致敬 Apple Liquid Glass 与 visionOS 的纯交互视觉体验站。深空黑与陶瓷白交替叙事，融合实时液态虹彩球、3D 空间玻璃分层、四幕光幕剧场与物理弹簧微交互。',
+        key: 'spatial',
         path: './luma-space/',
         liveUrl: 'https://luma-space-2026.netlify.app',
         cover: './luma-space/assets/cover.svg',
+        zh: {
+          title: 'LUMA · 光境空间',
+          category: '液态空间',
+          tags: ['Apple 液态玻璃', '滚动逐字点亮', '3D 空间拆解', '物理弹簧交互'],
+          desc: '致敬 Apple Liquid Glass 与 visionOS 的纯交互视觉体验站。深空黑与陶瓷白交替叙事，融合实时液态虹彩球、3D 空间玻璃分层、四幕光幕剧场与物理弹簧微交互。',
+        },
+        en: {
+          title: 'LUMA · Spatial Light',
+          category: 'Liquid Glass',
+          tags: ['Liquid Glass', 'Scroll Typography', '3D Layer Stack', 'Spring Physics'],
+          desc: 'An interactive tribute to Apple Liquid Glass and visionOS spatial design. Alternating deep-space obsidian and ceramic white chapters showcase a live iridescent glass orb, 3D glass layer explorer, four-act light theater, and tactile spring toys.',
+        },
       },
       {
         num: 'SITE 04',
-        title: '墨韵 · MÒYÙN',
-        category: '东方水墨',
-        tags: ['新中式宣纸', '水墨晕染画布', '朱砂篆刻工坊', '五声古琴丝弦'],
-        desc: '当代新中式美术馆水墨交互诗境。生宣素昼与松烟夜墨双境切换，内置挥毫晕染宣纸、四季视差山水长卷、可盖章导出 PNG 的数字篆刻、动态竹骨折扇与五声古琴弦。',
+        key: 'ink',
         path: './moyun-ink/',
         liveUrl: 'https://moyun-ink-2026.netlify.app',
         cover: './moyun-ink/assets/cover.svg',
+        zh: {
+          title: '墨韵 · MÒYÙN',
+          category: '东方水墨',
+          tags: ['新中式宣纸', '水墨晕染画布', '朱砂篆刻工坊', '五声古琴丝弦'],
+          desc: '当代新中式美术馆水墨交互诗境。生宣素昼与松烟夜墨双境切换，内置挥毫晕染宣纸、四季视差山水长卷、可盖章导出 PNG 的数字篆刻、动态竹骨折扇与五声古琴弦。',
+        },
+        en: {
+          title: 'MÒYÙN · Contemporary Ink',
+          category: 'Ink & Paper',
+          tags: ['Xuan Paper', 'Live Ink Canvas', 'Seal Carving', 'Pentatonic Guqin'],
+          desc: 'A poetic contemporary Chinese ink museum with Xuan Paper day and Pine-Soot night modes. Paint live ink washes, scroll through four-season landscapes, carve & export cinnabar seals, unfold a bamboo fan, and pluck five-tone guqin strings.',
+        },
       },
       {
         num: 'SITE 05',
-        title: 'KINETA · 动形展馆',
-        category: '瑞士动形',
-        tags: ['100vh 手风琴', '瑞士超粗黑排印', '欧普莫尔干涉', '3D 翻牌与孔版'],
-        desc: '新瑞士国际主义 100vh 五幕撞色手风琴动态平面美术馆。点击任意撞色立柱丝滑横向展开：弹性张力网格、可定制动力学排印、欧普莫尔干涉仪、3D 机械翻牌矩阵墙与可导出 PNG 的 Risograph 三色叠印台。',
+        key: 'swiss',
         path: './kineta-studio/',
         liveUrl: 'https://kineta-studio-2026.netlify.app',
         cover: './kineta-studio/assets/cover.svg',
+        zh: {
+          title: 'KINETA · 动形展馆',
+          category: '瑞士动形',
+          tags: ['100vh 手风琴', '瑞士超粗黑排印', '欧普莫尔干涉', '3D 翻牌与孔版'],
+          desc: '新瑞士国际主义 100vh 五幕撞色手风琴动态平面美术馆。点击任意撞色立柱丝滑横向展开：弹性张力网格、可定制动力学排印、欧普莫尔干涉仪、3D 机械翻牌矩阵墙与可导出 PNG 的 Risograph 三色叠印台。',
+        },
+        en: {
+          title: 'KINETA · Kinetic Graphic Museum',
+          category: 'Swiss Kinetic',
+          tags: ['100vh Accordion', 'Swiss Bold Type', 'Op-Art Moiré', 'Split-Flap & Riso'],
+          desc: 'A Neo-Swiss International Style 100vh five-pillar kinetic museum. Expand any high-contrast pillar into an elastic spring lattice, customizable kinetic typography, op-art moiré interferometer, 3D split-flap board, or PNG-exportable Risograph press.',
+        },
       },
       {
         num: 'SITE 06',
-        title: '瑞象 · RÙI',
-        category: '国漫电影',
-        tags: ['2D 国漫美学', '高桩雄狮逐日', '同机位川剧变脸', '红釉宫门转场'],
-        desc: '致敬《雄狮少年》《大鱼海棠》《长安三万里》的 2D 唯美国漫电影互动影院。以故宫红釉双开宫门串联五幕原画：高桩雄狮逐日、同机位水袖扇影瞬息川剧变脸、红棠游鲤、敦煌飞天流霞与长安上元灯海。',
+        key: 'cinema',
         path: './rui-heritage/',
         liveUrl: 'https://rui-heritage-2026.netlify.app',
         cover: './rui-heritage/assets/images/act1-lion.jpg',
+        zh: {
+          title: '瑞象 · RÙI',
+          category: '国漫电影',
+          tags: ['2D 国漫美学', '高桩雄狮逐日', '同机位川剧变脸', '红釉宫门转场'],
+          desc: '致敬《雄狮少年》《大鱼海棠》《长安三万里》的 2D 唯美国漫电影互动影院。以故宫红釉双开宫门串联五幕原画：高桩雄狮逐日、同机位水袖扇影瞬息川剧变脸、红棠游鲤、敦煌飞天流霞与长安上元灯海。',
+        },
+        en: {
+          title: 'RÙI · Animated Heritage Cinema',
+          category: 'Chinese Cinema',
+          tags: ['2D Anime Film', 'Lion Dance Drum', 'Sichuan Face-Shift', 'Palace Doors'],
+          desc: 'An interactive 2D Chinese animated cinema inspired by I Am What I Am, Big Fish & Begonia, and Chang An. Palace-red double doors connect five scenes: hold-to-charge lion drums, drag-to-reveal Sichuan opera masks, twin begonia koi, freehand Dunhuang silk ribbons, and Chang\'an sky lanterns.',
+        },
       },
     ];
 
@@ -538,19 +646,56 @@
     const filterBarEl = document.getElementById('filter-bar');
     const countLabel = document.getElementById('site-count-label');
     const themeBtn = document.getElementById('theme-btn');
+    const langBtn = document.getElementById('lang-toggle');
+    const brandTitleEl = document.getElementById('brand-title');
+    const repoLinkEl = document.getElementById('repo-link');
+    const heroTitleEl = document.getElementById('hero-title');
+    const heroDescEl = document.getElementById('hero-desc');
+    const metaDescEl = document.querySelector('meta[name="description"]');
 
-    let activeCategory = '全部';
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (q === 'en' || q === 'zh') {
+        localStorage.setItem('archive-lang', q);
+        return q;
+      }
+      const saved = localStorage.getItem('archive-lang');
+      if (saved === 'en' || saved === 'zh') return saved;
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      return browserLang.startsWith('zh') ? 'zh' : 'en';
+    }
+
+    let currentLang = detectInitialLang();
+    let activeKey = 'all';
+
+    function updateThemeBtnLabel() {
+      const t = UI[currentLang];
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeBtn.textContent = isDark ? t.themeLight : t.themeDark;
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('archive-theme', t);
+      updateThemeBtnLabel();
+    }
 
     function renderFilters() {
-      const categories = ['全部', ...new Set(SITES.map((s) => s.category))];
+      const t = UI[currentLang];
+      filterBarEl.setAttribute('aria-label', t.filterAria);
+      const items = [
+        { key: 'all', label: t.allCategory },
+        ...SITES.map((s) => ({ key: s.key, label: s[currentLang].category })),
+      ];
       filterBarEl.innerHTML = '';
-      categories.forEach((cat) => {
+      items.forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `filter-btn${cat === activeCategory ? ' is-active' : ''}`;
-        btn.textContent = cat;
+        btn.className = `filter-btn${item.key === activeKey ? ' is-active' : ''}`;
+        btn.textContent = item.label;
         btn.addEventListener('click', () => {
-          activeCategory = cat;
+          activeKey = item.key;
           renderFilters();
           renderSites();
         });
@@ -559,67 +704,85 @@
     }
 
     function renderSites() {
-      const list = activeCategory === '全部' ? SITES : SITES.filter((s) => s.category === activeCategory);
+      const t = UI[currentLang];
+      const list = activeKey === 'all' ? SITES : SITES.filter((s) => s.key === activeKey);
       countLabel.textContent = `COLLECTION / ${String(SITES.length).padStart(2, '0')} SITES ARCHIVED`;
 
       gridEl.innerHTML = list
-        .map(
-          (site) => `
+        .map((site) => {
+          const info = site[currentLang];
+          const liveHref = site.liveUrl ? `${site.liveUrl}?lang=${currentLang}` : '';
+          return `
           <article class="site-card">
             <a href="${site.path}" class="site-card__cover">
-              <img src="${site.cover}" alt="${site.title} 封面预览" />
+              <img src="${site.cover}" alt="${t.coverAlt(info.title)}" />
               <span class="site-card__num">${site.num}</span>
             </a>
             <div class="site-card__body">
               <div class="site-card__tags">
-                ${site.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+                ${info.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
               </div>
-              <h2 class="site-card__title">${site.title}</h2>
-              <p class="site-card__desc">${site.desc}</p>
+              <h2 class="site-card__title">${info.title}</h2>
+              <p class="site-card__desc">${info.desc}</p>
               <div class="site-card__actions">
-                <a href="${site.path}" class="action-primary">进入网站 →</a>
+                <a href="${site.path}" class="action-primary">${t.enterSite}</a>
                 ${
-                  site.liveUrl
-                    ? `<a href="${site.liveUrl}" target="_blank" rel="noopener noreferrer" class="action-link">独立线上版 ↗</a>`
+                  liveHref
+                    ? `<a href="${liveHref}" target="_blank" rel="noopener noreferrer" class="action-link">${t.liveSite}</a>`
                     : ''
                 }
               </div>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join('');
 
-      // 未来扩展占位卡
       const nextNum = String(SITES.length + 1).padStart(2, '0');
       const placeholder = document.createElement('article');
       placeholder.className = 'site-card site-card--placeholder';
       placeholder.innerHTML = `
         <div class="placeholder__plus">+</div>
-        <h2 class="placeholder__title">SITE ${nextNum} · 下一座网站预留位</h2>
-        <p class="placeholder__desc">
-          将新网站文件夹放入本仓库根目录，并在 <code>index.html</code> 的 <code>SITES</code> 数组中追加一项即可自动收录展示。
-        </p>
+        <h2 class="placeholder__title">${t.placeholderTitle(nextNum)}</h2>
+        <p class="placeholder__desc">${t.placeholderDesc}</p>
         <span class="placeholder__code">./your-next-site/index.html</span>
       `;
       gridEl.appendChild(placeholder);
     }
 
-    // 浅/深双模式切换
-    const savedTheme = localStorage.getItem('archive-theme') || 'light';
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('archive-theme', t);
-      themeBtn.textContent = t === 'dark' ? '切换浅色' : '切换暗色';
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('archive-lang', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.documentElement.dataset.lang = lang;
+
+      const t = UI[lang];
+      document.title = t.pageTitle;
+      if (metaDescEl) metaDescEl.setAttribute('content', t.metaDesc);
+      brandTitleEl.textContent = t.brandTitle;
+      repoLinkEl.textContent = t.repoLink;
+      langBtn.textContent = t.langBtn;
+      langBtn.setAttribute('aria-label', t.langAria);
+      heroTitleEl.innerHTML = t.heroTitleHtml;
+      heroDescEl.textContent = t.heroDesc;
+
+      updateThemeBtnLabel();
+      renderFilters();
+      renderSites();
     }
+
+    const savedTheme = localStorage.getItem('archive-theme') || 'light';
     applyTheme(savedTheme);
+    applyLang(currentLang);
+
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
     });
 
-    renderFilters();
-    renderSites();
+    langBtn.addEventListener('click', () => {
+      applyLang(currentLang === 'en' ? 'zh' : 'en');
+    });
   </script>
 </body>
 </html>

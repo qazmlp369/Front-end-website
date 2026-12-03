@@ -1,13 +1,20 @@
-# 墨韵 · MÒYÙN — 当代新中式宣纸水墨交互诗境
+# MÒYÙN (墨韵) — Contemporary Ink & Xuan Paper Interactive Gallery
 
-> **在线体验地址**：https://moyun-ink-2026.netlify.app
+> **Live Demo**: https://moyun-ink-2026.netlify.app
 >
-> 当代新中式美术馆水墨交互体验站（零依赖原生前端），融合生宣素昼/松烟夜墨双境与五项原创东方美学交互。
+> A zero-dependency, contemporary Eastern ink gallery experience featuring **Day · Xuan Paper** & **Night · Pine Soot** dual modes, native English/Chinese bilingual support (`?lang=en` / `?lang=zh`), and five original poetic interactions.
+>
+> *当代新中式宣纸水墨交互诗境（零依赖纯静态前端，支持中英双语即时切换与昼夜宣墨双境）。*
 
-## 五大核心交互体验
+## Five Core Interactive Experiences
 
-- **首屏生宣水墨晕染画布**：速度感应浓淡墨锋与飞白枯笔，点击滴落自然渗墨，支持松烟/青黛/石青/朱砂四色换墨与拭纸留白。
-- **四季动态山水长卷**：五层水墨远山景深视差，春雨、夏萤、秋枫、冬雪四季气韵与竖排宋韵微诗丝滑流转。
-- **数字朱砂篆刻工坊**：支持 1~4 字专业传统布白篆刻、朱文/白文与方圆印式切换、金石残边调节、自由点击宣纸落印，并可导出 512×512 高清透明背景 PNG 个人电子印章。
-- **动态竹骨折扇开合诗笺**：11 根竹骨扇面按真实角度矩阵丝滑展开与收拢，支持三幅画境先合后展丝滑切换。
-- **抚琴听泉 · 五声丝弦**：指针拂过宫商角徵羽五根丝弦即激发真实物理阻尼弦振、淡墨涟漪与 Web Audio 古琴泛音。
+- **Interactive Xuan Paper Ink Canvas**: Velocity-sensitive brush wash with organic ink bloom and dry flying-white (*feibai*) strokes; click anywhere to drop ink and switch among Pine Soot, Celadon, Azurite, and Cinnabar pigments.
+- **Four Seasons Parallax Ink Scroll**: Five layered mountain washes with pointer depth parallax, seamlessly morphing across Spring mist, Summer fireflies, Autumn maple leaves, and Winter snow with bilingual seasonal verses.
+- **Digital Cinnabar Seal Carving Studio**: Carve bespoke seals from 1–4 Chinese characters or Latin initials in real time; toggle Relief (Red) / Intaglio (White) and Square / Oval frames, tune stone weathering, stamp freely on the Xuan sheet, and export 512×512 transparent PNG seals.
+- **Kinetic Bamboo Folding Fan**: Eleven articulated bamboo ribs unfold and fold with smooth damping, switching across three calligraphic fan motifs with paired poetic translations.
+- **Pentatonic Guqin Strings**: Five silk strings tuned to the classical five-tone scale (*Gong · C, Shang · D, Jue · E, Zhi · G, Yu · A*). Glide across or tap any string for physically damped string vibration, ink ripples, and Web Audio guqin harmonics.
+
+## Bilingual Support (EN / 中文)
+
+- Auto-detects language via `?lang=en` / `?lang=zh` → `localStorage('archive-lang')` → browser locale (defaults to English for all non-Chinese locales).
+- Instant in-place switching via the top navigation toggle without page reloads, including live canvas labels, seal studio counters, seasonal poems, fan captions, and audio string readouts.

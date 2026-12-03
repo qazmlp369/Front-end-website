@@ -8,14 +8,24 @@
 (function () {
   window.KinetaEngines = window.KinetaEngines || {};
 
-  const PRESETS = [
-    'KINETA 动形',
-    'SWISS FORM',
-    '光学与结构',
-    'PURE MOTION',
-    '先锋几何 26',
-    'NEW POSTER',
-  ];
+  const PRESETS_BY_LANG = {
+    zh: [
+      'KINETA 动形',
+      'SWISS FORM',
+      '光学与结构',
+      'PURE MOTION',
+      '先锋几何 26',
+      'NEW POSTER',
+    ],
+    en: [
+      'KINETA FORM',
+      'SWISS GRID 26',
+      'PURE MOTION',
+      'BAUHAUS LAB',
+      'OPTIC RHYTHM',
+      'NEW POSTER',
+    ],
+  };
 
   class KineticTypeEngine {
     constructor(canvas, hudEl, pillarEl) {
@@ -30,8 +40,9 @@
       this.active = false;
       this.rafId = null;
 
-      this.text = 'KINETA 动形';
       this.presetIdx = 0;
+      this.usingPreset = true;
+      this.text = this.getPresets()[0];
       this.mode = 'slice'; // slice | wave | repel
       this.inverted = false;
       this.time = 0;
@@ -45,7 +56,27 @@
       // repel 模式粒子字母表
       this.glyphs = [];
 
+      this.inputEl = document.getElementById('type-input');
+      if (this.inputEl) {
+        this.inputEl.value = this.text;
+      }
+
       this.bindEvents();
+    }
+
+    getLang() {
+      return (window.KinetaI18n && window.KinetaI18n.getLang()) || 'en';
+    }
+
+    getPresets() {
+      return PRESETS_BY_LANG[this.getLang()] || PRESETS_BY_LANG.en;
+    }
+
+    isPresetText(str) {
+      const normalized = (str || '').trim().toUpperCase();
+      if (!normalized) return true;
+      return PRESETS_BY_LANG.zh.some((p) => p.toUpperCase() === normalized) ||
+        PRESETS_BY_LANG.en.some((p) => p.toUpperCase() === normalized);
     }
 
     getColors() {
@@ -67,7 +98,8 @@
 
     setText(str) {
       const clean = (str || '').trim();
-      this.text = clean.length ? clean.toUpperCase() : 'KINETA 动形';
+      const fallback = this.getPresets()[0];
+      this.text = clean.length ? clean.toUpperCase() : fallback;
       this.rebuildOffscreen();
       this.rebuildRepelGlyphs();
     }
@@ -188,9 +220,10 @@
         this.pointer.inside = false;
       });
 
-      const inputEl = document.getElementById('type-input');
+      const inputEl = this.inputEl || document.getElementById('type-input');
       if (inputEl) {
         inputEl.addEventListener('input', (e) => {
+          this.usingPreset = false;
           this.setText(e.target.value);
         });
       }
@@ -207,10 +240,26 @@
       const presetBtn = document.getElementById('btn-type-preset');
       if (presetBtn) {
         presetBtn.addEventListener('click', () => {
-          this.presetIdx = (this.presetIdx + 1) % PRESETS.length;
-          const next = PRESETS[this.presetIdx];
+          const presets = this.getPresets();
+          this.presetIdx = (this.presetIdx + 1) % presets.length;
+          const next = presets[this.presetIdx];
+          this.usingPreset = true;
           if (inputEl) inputEl.value = next;
           this.setText(next);
+        });
+      }
+
+      if (window.KinetaI18n && typeof window.KinetaI18n.onChange === 'function') {
+        window.KinetaI18n.onChange(() => {
+          const presets = this.getPresets();
+          const curVal = inputEl ? inputEl.value : this.text;
+          if (this.usingPreset || this.isPresetText(curVal)) {
+            const next = presets[this.presetIdx % presets.length];
+            this.usingPreset = true;
+            if (inputEl) inputEl.value = next;
+            this.setText(next);
+            if (this.active) this.render();
+          }
         });
       }
 

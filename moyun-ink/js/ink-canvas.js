@@ -4,10 +4,10 @@
  */
 
 const PIGMENTS = {
-  pine: { light: [25, 27, 28], dark: [232, 226, 214], name: '松烟墨' },
-  celadon: { light: [56, 98, 86], dark: [120, 174, 158], name: '青黛' },
-  indigo: { light: [48, 88, 112], dark: [104, 160, 190], name: '石青' },
-  cinnabar: { light: [184, 59, 42], dark: [216, 86, 68], name: '朱砂' },
+  pine: { light: [25, 27, 28], dark: [232, 226, 214] },
+  celadon: { light: [56, 98, 86], dark: [120, 174, 158] },
+  indigo: { light: [48, 88, 112], dark: [104, 160, 190] },
+  cinnabar: { light: [184, 59, 42], dark: [216, 86, 68] },
 };
 
 export class InkWashCanvas {

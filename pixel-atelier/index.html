@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-cartridge="sunny">
+<html lang="zh-CN" data-cartridge="sunny" data-lang="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,20 @@
     name="description"
     content="PIXEL ATELIER · 像素工坊 — 一座可玩、可画、可听、可游逛的现代高审美像素风交互游乐场。"
   />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search).get('lang');
+        var q = p && (p.toLowerCase() === 'en' || p.toLowerCase() === 'zh') ? p.toLowerCase() : null;
+        if (q) { try { localStorage.setItem('archive-lang', q); } catch (e) {} }
+        var s = null;
+        try { s = localStorage.getItem('archive-lang'); } catch (e) {}
+        var lang = q || (s === 'en' || s === 'zh' ? s : ((navigator.language || navigator.userLanguage || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.documentElement.dataset.lang = lang;
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- 复古像素英文/数字字体 + 清晰现代中文正文回退 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +38,7 @@
   <!-- 顶部复古 HUD 状态栏 -->
   <header class="hud-header">
     <div class="container hud-inner">
-      <a href="#top" class="logo" aria-label="PIXEL ATELIER 像素工坊首页">
+      <a href="#top" class="logo" aria-label="PIXEL ATELIER 像素工坊首页" data-i18n-attr="aria-label:logo.aria">
         <span class="logo__icon" aria-hidden="true">
           <span></span><span class="is-empty"></span><span></span>
           <span></span><span></span><span></span>
@@ -32,34 +46,35 @@
         </span>
         <span class="logo__text">
           <span class="logo__en">PIXEL ATELIER</span>
-          <span class="logo__cn">像素工坊 · 199X</span>
+          <span class="logo__cn" data-i18n="logo.sub">像素工坊 · 199X</span>
         </span>
       </a>
 
-      <nav class="hud-nav" aria-label="主导航">
-        <a href="#top" class="hud-nav__link is-active">天台游乐场</a>
-        <a href="#editor" class="hud-nav__link">像素画板</a>
-        <a href="#gallery" class="hud-nav__link">像素画廊</a>
-        <a href="#musicbox" class="hud-nav__link">8-bit 音乐盒</a>
-        <a href="#postbox" class="hud-nav__link">像素邮筒</a>
+      <nav class="hud-nav" aria-label="主导航" data-i18n-attr="aria-label:nav.aria">
+        <a href="#top" class="hud-nav__link is-active" data-i18n="nav.rooftop">天台游乐场</a>
+        <a href="#editor" class="hud-nav__link" data-i18n="nav.editor">像素画板</a>
+        <a href="#gallery" class="hud-nav__link" data-i18n="nav.gallery">像素画廊</a>
+        <a href="#musicbox" class="hud-nav__link" data-i18n="nav.musicbox">8-bit 音乐盒</a>
+        <a href="#postbox" class="hud-nav__link" data-i18n="nav.postbox">像素邮筒</a>
       </nav>
 
       <div class="hud-controls">
-        <div class="star-counter" id="star-counter" title="在天台收集的像素星尘数">
+        <div class="star-counter" id="star-counter" title="在天台收集的像素星尘数" data-i18n-attr="title:star.title">
           <span class="star-counter__icon" aria-hidden="true">★</span>
           <span id="star-count">00</span>
         </div>
 
-        <div class="cartridge-group" role="group" aria-label="切换游戏卡带配色">
+        <div class="cartridge-group" role="group" aria-label="切换游戏卡带配色" data-i18n-attr="aria-label:cartridge.groupAria">
           <button
             type="button"
             class="cartridge-btn is-active"
             data-set-cartridge="sunny"
             aria-pressed="true"
             title="暖阳微光卡带"
+            data-i18n-attr="title:cartridge.sunnyTitle"
           >
             <span class="cartridge-btn__swatch" style="background: #E06A3B"></span>
-            <span class="cartridge-btn__label">暖阳</span>
+            <span class="cartridge-btn__label" data-i18n="cartridge.sunny">暖阳</span>
           </button>
           <button
             type="button"
@@ -67,9 +82,10 @@
             data-set-cartridge="midnight"
             aria-pressed="false"
             title="午夜街机卡带"
+            data-i18n-attr="title:cartridge.midnightTitle"
           >
             <span class="cartridge-btn__swatch" style="background: #FF6B9D"></span>
-            <span class="cartridge-btn__label">午夜</span>
+            <span class="cartridge-btn__label" data-i18n="cartridge.midnight">午夜</span>
           </button>
           <button
             type="button"
@@ -77,14 +93,31 @@
             data-set-cartridge="dmg"
             aria-pressed="false"
             title="初代掌机青绿卡带"
+            data-i18n-attr="title:cartridge.dmgTitle"
           >
             <span class="cartridge-btn__swatch" style="background: #6E9828"></span>
-            <span class="cartridge-btn__label">掌机</span>
+            <span class="cartridge-btn__label" data-i18n="cartridge.dmg">掌机</span>
           </button>
         </div>
 
-        <button type="button" class="sfx-toggle is-on" id="sfx-toggle" aria-label="开关 8-bit 音效">
+        <button
+          type="button"
+          class="sfx-toggle is-on"
+          id="sfx-toggle"
+          aria-label="开关 8-bit 音效"
+          data-i18n-attr="aria-label:sfx.aria"
+        >
           ♪ SFX ON
+        </button>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch to English"
+          title="Switch to English"
+        >
+          EN
         </button>
       </div>
     </div>
@@ -92,7 +125,7 @@
 
   <main id="top">
     <!-- Section 1 · 首屏：活着的交互式像素微缩天台 -->
-    <section class="hero" aria-label="交互像素天台序幕">
+    <section class="hero" aria-label="交互像素天台序幕" data-i18n-attr="aria-label:hero.aria">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="section-badge">
@@ -100,26 +133,26 @@
             <span>WORLD 1-1 / PLAYABLE PIXEL SPACE</span>
           </div>
 
-          <h1 class="hero-copy__title">
+          <h1 class="hero-copy__title" data-i18n-html="hero.titleHtml">
             把想象力，装进<br />
             一格格<span class="hero-copy__highlight">会呼吸的像素</span>
           </h1>
           <div class="hero-copy__sub">CRAFT · PLAY · DRAW · LISTEN — EST. 199X</div>
 
-          <p class="hero-copy__desc">
+          <p class="hero-copy__desc" data-i18n="hero.desc">
             这不是一张静态复古海报，而是一座真正活着的微缩像素游乐场。
             你可以在右侧操控角色跳跃收集星尘，在下方亲手绘制专属精灵派往天台同行，甚至用五声音阶编一首 8-bit 小曲。
           </p>
 
           <div class="hero-copy__actions">
-            <a href="#editor" class="px-btn px-btn--primary">✎ 去画一只专属像素精灵</a>
-            <a href="#musicbox" class="px-btn">♪ 弹一首 8-bit 旋律</a>
+            <a href="#editor" class="px-btn px-btn--primary" data-i18n="hero.ctaDraw">✎ 去画一只专属像素精灵</a>
+            <a href="#musicbox" class="px-btn" data-i18n="hero.ctaMusic">♪ 弹一首 8-bit 旋律</a>
           </div>
 
           <div class="hero-keys">
-            <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 走动</span>
-            <span><kbd class="kbd">SPACE</kbd> 跳跃顶箱</span>
-            <span><kbd class="kbd">CLICK</kbd> 点地寻路 · 点天空放烟花</span>
+            <span data-i18n-html="hero.keyMove"><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 走动</span>
+            <span data-i18n-html="hero.keyJump"><kbd class="kbd">SPACE</kbd> 跳跃顶箱</span>
+            <span data-i18n-html="hero.keyClick"><kbd class="kbd">CLICK</kbd> 点地寻路 · 点天空放烟花</span>
           </div>
         </div>
 
@@ -131,18 +164,22 @@
               <span>ROOFTOP DIORAMA · 320×200</span>
             </span>
             <div class="diorama-topbar__btns">
-              <button type="button" class="px-btn px-btn--sm" id="diorama-jump-btn">▲ 跳跃</button>
-              <button type="button" class="px-btn px-btn--sm" id="diorama-sky-btn">☾ 切换星夜</button>
+              <button type="button" class="px-btn px-btn--sm" id="diorama-jump-btn" data-i18n="diorama.jumpBtn">▲ 跳跃</button>
+              <button type="button" class="px-btn px-btn--sm" id="diorama-sky-btn" data-i18n="diorama.skyToNight">☾ 切换星夜</button>
             </div>
           </div>
 
-          <div class="diorama-screen" title="点击天台让角色跑动跳跃，点击高空放像素烟花">
+          <div
+            class="diorama-screen"
+            title="点击天台让角色跑动跳跃，点击高空放像素烟花"
+            data-i18n-attr="title:diorama.screenTitle"
+          >
             <canvas class="diorama-canvas pixelated" id="diorama-canvas"></canvas>
           </div>
 
           <div class="diorama-dialogue" aria-live="polite">
             <span class="diorama-dialogue__tag">TIP</span>
-            <span class="diorama-dialogue__text" id="diorama-dialogue-text">
+            <span class="diorama-dialogue__text" id="diorama-dialogue-text" data-i18n="diorama.dialogue.default">
               试试点击问号箱让小人跳起来顶开彩蛋，或点击高空放一朵像素烟花！
             </span>
           </div>
@@ -151,7 +188,7 @@
     </section>
 
     <!-- Section 2 · 核心创意工坊：16×16 像素画板 × 实时宠物精灵 -->
-    <section class="section section--alt" id="editor" aria-label="16乘16像素画板工坊">
+    <section class="section section--alt" id="editor" aria-label="16乘16像素画板工坊" data-i18n-attr="aria-label:editor.aria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -159,11 +196,11 @@
               <span class="section-badge__dot" aria-hidden="true"></span>
               <span>01 / LIVE PIXEL STUDIO</span>
             </div>
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n-html="editor.titleHtml">
               像素画板工坊 <span class="section-title__en">16×16 SPRITE MAKER</span>
             </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="editor.desc">
             自由涂鸦或一键载入预设图案，点「派往首屏同行」即可把你的画作变成跟随天台主角漫步的像素小精灵，也可直接导出高清 PNG。
           </p>
         </header>
@@ -174,17 +211,17 @@
             <div class="editor-board-head">
               <span class="editor-board-title">CANVAS · 16 × 16 PX</span>
               <div class="editor-tool-row">
-                <button type="button" class="px-btn px-btn--sm is-active" data-editor-tool="draw">画笔</button>
-                <button type="button" class="px-btn px-btn--sm" data-editor-tool="erase">橡皮</button>
-                <button type="button" class="px-btn px-btn--sm" data-editor-tool="pick">吸管</button>
-                <button type="button" class="px-btn px-btn--sm" id="editor-mirror">镜像</button>
-                <button type="button" class="px-btn px-btn--sm" id="editor-undo">撤销</button>
-                <button type="button" class="px-btn px-btn--sm" id="editor-clear">清空</button>
+                <button type="button" class="px-btn px-btn--sm is-active" data-editor-tool="draw" data-i18n="editor.tool.draw">画笔</button>
+                <button type="button" class="px-btn px-btn--sm" data-editor-tool="erase" data-i18n="editor.tool.erase">橡皮</button>
+                <button type="button" class="px-btn px-btn--sm" data-editor-tool="pick" data-i18n="editor.tool.pick">吸管</button>
+                <button type="button" class="px-btn px-btn--sm" id="editor-mirror" data-i18n="editor.tool.mirror">镜像</button>
+                <button type="button" class="px-btn px-btn--sm" id="editor-undo" data-i18n="editor.tool.undo">撤销</button>
+                <button type="button" class="px-btn px-btn--sm" id="editor-clear" data-i18n="editor.tool.clear">清空</button>
               </div>
             </div>
 
             <div class="pixel-grid-frame">
-              <div class="pixel-grid" id="pixel-grid" aria-label="16乘16可绘制像素网格"></div>
+              <div class="pixel-grid" id="pixel-grid" aria-label="16乘16可绘制像素网格" data-i18n-attr="aria-label:editor.gridAria"></div>
             </div>
           </div>
 
@@ -192,7 +229,7 @@
           <div class="editor-sidebar">
             <div class="px-card tool-box">
               <div class="tool-box__label">
-                <span>复古 12 色调色盘</span>
+                <span data-i18n="editor.paletteLabel">复古 12 色调色盘</span>
                 <span class="tool-box__hint">PALETTE</span>
               </div>
               <div class="palette-grid" id="palette-grid"></div>
@@ -200,20 +237,20 @@
 
             <div class="px-card tool-box">
               <div class="tool-box__label">
-                <span>一键灵感模板（点一下即刻成图）</span>
+                <span data-i18n="editor.presetsLabel">一键灵感模板（点一下即刻成图）</span>
                 <span class="tool-box__hint">PRESETS</span>
               </div>
               <div class="preset-row">
-                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="cat">小橘猫</button>
-                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="coffee">热咖啡</button>
-                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="rocket">像素火箭</button>
-                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="heart">红心宝石</button>
+                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="cat" data-i18n="editor.preset.cat">小橘猫</button>
+                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="coffee" data-i18n="editor.preset.coffee">热咖啡</button>
+                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="rocket" data-i18n="editor.preset.rocket">像素火箭</button>
+                <button type="button" class="px-btn px-btn--sm" data-pixel-preset="heart" data-i18n="editor.preset.heart">红心宝石</button>
               </div>
             </div>
 
             <div class="px-card tool-box">
               <div class="tool-box__label">
-                <span>精灵实时预览与联动</span>
+                <span data-i18n="editor.syncLabel">精灵实时预览与联动</span>
                 <span class="tool-box__hint">LIVE SYNC</span>
               </div>
               <div class="preview-strip">
@@ -221,10 +258,10 @@
                   <canvas class="preview-thumb pixelated" id="pixel-preview-canvas"></canvas>
                 </div>
                 <div class="preview-actions">
-                  <button type="button" class="px-btn px-btn--primary" id="editor-send-pet">
+                  <button type="button" class="px-btn px-btn--primary" id="editor-send-pet" data-i18n="editor.sendPet">
                     ★ 派往首屏天台同行
                   </button>
-                  <button type="button" class="px-btn" id="editor-export-png">
+                  <button type="button" class="px-btn" id="editor-export-png" data-i18n="editor.exportPng">
                     ↓ 导出 512px 高清 PNG
                   </button>
                 </div>
@@ -235,8 +272,8 @@
       </div>
     </section>
 
-    <!-- Section 3 · 精细像素艺术画廊 (2×2 规整展廊) -->
-    <section class="section" id="gallery" aria-label="现代精细像素艺术画廊">
+    <!-- Section 3 · 精细像素艺术画廊 (3列规整展廊) -->
+    <section class="section" id="gallery" aria-label="现代精细像素艺术画廊" data-i18n-attr="aria-label:gallery.aria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -244,11 +281,11 @@
               <span class="section-badge__dot" aria-hidden="true"></span>
               <span>02 / HI-BIT EXHIBITION</span>
             </div>
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n-html="gallery.titleHtml">
               微缩像素画廊 <span class="section-title__en">PIXEL GALLERY</span>
             </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="gallery.desc">
             三幅风格统一的现代精细像素艺术插画（晨昏、自然、星海三联展）。点击任意画作即可弹出 JRPG 复古打字机展签，阅读背后的像素世界观故事。
           </p>
         </header>
@@ -256,49 +293,49 @@
         <div class="gallery-grid">
           <button type="button" class="px-card art-card" data-art-id="study">
             <div class="art-card__media">
-              <img src="./assets/images/pixel-study.jpg" alt="暖灯浮空像素书房插画" />
+              <img src="./assets/images/pixel-study.jpg" alt="暖灯浮空像素书房插画" data-i18n-attr="alt:art.study.alt" />
               <span class="art-card__num">ART 01</span>
               <span class="art-card__likes" data-like-count="study">♥ 42</span>
             </div>
             <div class="art-card__body">
               <div class="art-card__title-row">
-                <h3 class="art-card__title">暖灯与落日云海书桌</h3>
+                <h3 class="art-card__title" data-i18n="art.study.title">暖灯与落日云海书桌</h3>
                 <span class="art-card__tag">COZY STUDY</span>
               </div>
-              <p class="art-card__desc">复古显像管微光与热咖啡蒸汽交织，俯瞰金色夕阳云海的微缩灵感工作室。</p>
-              <span class="art-card__cta">▶ 查看 JRPG 展签</span>
+              <p class="art-card__desc" data-i18n="art.study.desc">复古显像管微光与热咖啡蒸汽交织，俯瞰金色夕阳云海的微缩灵感工作室。</p>
+              <span class="art-card__cta" data-i18n="gallery.cta">▶ 查看 JRPG 展签</span>
             </div>
           </button>
 
           <button type="button" class="px-card art-card" data-art-id="greenhouse">
             <div class="art-card__media">
-              <img src="./assets/images/pixel-greenhouse.jpg" alt="玻璃蒸汽像素温室插画" />
+              <img src="./assets/images/pixel-greenhouse.jpg" alt="玻璃蒸汽像素温室插画" data-i18n-attr="alt:art.greenhouse.alt" />
               <span class="art-card__num">ART 02</span>
               <span class="art-card__likes" data-like-count="greenhouse">♥ 58</span>
             </div>
             <div class="art-card__body">
               <div class="art-card__title-row">
-                <h3 class="art-card__title">玻璃穹顶下的慢时光</h3>
+                <h3 class="art-card__title" data-i18n="art.greenhouse.title">玻璃穹顶下的慢时光</h3>
                 <span class="art-card__tag">CONSERVATORY</span>
               </div>
-              <p class="art-card__desc">晨光斜洒维多利亚铁艺玻璃温室，陶盆蕨类、金色浮尘与打盹小猫定格宁静绿意。</p>
-              <span class="art-card__cta">▶ 查看 JRPG 展签</span>
+              <p class="art-card__desc" data-i18n="art.greenhouse.desc">晨光斜洒维多利亚铁艺玻璃温室，陶盆蕨类、金色浮尘与打盹小猫定格宁静绿意。</p>
+              <span class="art-card__cta" data-i18n="gallery.cta">▶ 查看 JRPG 展签</span>
             </div>
           </button>
 
           <button type="button" class="px-card art-card" data-art-id="station">
             <div class="art-card__media">
-              <img src="./assets/images/pixel-station.jpg" alt="银河月台像素列车插画" />
+              <img src="./assets/images/pixel-station.jpg" alt="银河月台像素列车插画" data-i18n-attr="alt:art.station.alt" />
               <span class="art-card__num">ART 03</span>
               <span class="art-card__likes" data-like-count="station">♥ 64</span>
             </div>
             <div class="art-card__body">
               <div class="art-card__title-row">
-                <h3 class="art-card__title">驶向暮色云海的列车</h3>
+                <h3 class="art-card__title" data-i18n="art.station.title">驶向暮色云海的列车</h3>
                 <span class="art-card__tag">STARLIGHT STATION</span>
               </div>
-              <p class="art-card__desc">悬于星夜霞云之上的木质复古月台，青色亮灯电车正静候下一段创意旅程。</p>
-              <span class="art-card__cta">▶ 查看 JRPG 展签</span>
+              <p class="art-card__desc" data-i18n="art.station.desc">悬于星夜霞云之上的木质复古月台，青色亮灯电车正静候下一段创意旅程。</p>
+              <span class="art-card__cta" data-i18n="gallery.cta">▶ 查看 JRPG 展签</span>
             </div>
           </button>
         </div>
@@ -306,7 +343,7 @@
     </section>
 
     <!-- Section 4 · 口袋 8-bit 节奏音序器 -->
-    <section class="section section--alt" id="musicbox" aria-label="8位像素音乐盒">
+    <section class="section section--alt" id="musicbox" aria-label="8位像素音乐盒" data-i18n-attr="aria-label:musicbox.aria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -314,11 +351,11 @@
               <span class="section-badge__dot" aria-hidden="true"></span>
               <span>03 / POCKET CHIPTUNE BOX</span>
             </div>
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n-html="musicbox.titleHtml">
               口袋 8-bit 音乐盒 <span class="section-title__en">SEQUENCER</span>
             </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="musicbox.desc">
             基于浏览器原生 Web Audio 实时合成。采用和谐五声音阶，无论怎么点亮格子都能奏出清脆治愈的复古电子旋律。
           </p>
         </header>
@@ -326,11 +363,11 @@
         <div class="px-card sequencer-card">
           <div class="seq-toolbar">
             <div class="seq-controls">
-              <button type="button" class="px-btn px-btn--primary" id="seq-play">▶ PLAY 演奏</button>
-              <button type="button" class="px-btn px-btn--sm" data-seq-preset="breeze">午后晴风</button>
-              <button type="button" class="px-btn px-btn--sm" data-seq-preset="train">星空电车</button>
-              <button type="button" class="px-btn px-btn--sm" id="seq-random">随机灵感</button>
-              <button type="button" class="px-btn px-btn--sm" id="seq-clear">清空</button>
+              <button type="button" class="px-btn px-btn--primary" id="seq-play" data-i18n="seq.play">▶ PLAY 演奏</button>
+              <button type="button" class="px-btn px-btn--sm" data-seq-preset="breeze" data-i18n="seq.preset.breeze">午后晴风</button>
+              <button type="button" class="px-btn px-btn--sm" data-seq-preset="train" data-i18n="seq.preset.train">星空电车</button>
+              <button type="button" class="px-btn px-btn--sm" id="seq-random" data-i18n="seq.random">随机灵感</button>
+              <button type="button" class="px-btn px-btn--sm" id="seq-clear" data-i18n="seq.clear">清空</button>
             </div>
 
             <label class="seq-bpm">
@@ -341,14 +378,14 @@
           </div>
 
           <div class="seq-grid-wrap">
-            <div class="seq-grid" id="seq-grid" role="grid" aria-label="8步五声音阶音序器"></div>
+            <div class="seq-grid" id="seq-grid" role="grid" aria-label="8步五声音阶音序器" data-i18n-attr="aria-label:seq.gridAria"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 5 · 像素邮筒与贴纸留言墙 -->
-    <section class="section" id="postbox" aria-label="像素邮筒与留言贴纸墙">
+    <section class="section" id="postbox" aria-label="像素邮筒与留言贴纸墙" data-i18n-attr="aria-label:postbox.aria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -356,11 +393,11 @@
               <span class="section-badge__dot" aria-hidden="true"></span>
               <span>04 / PIXEL POSTBOX</span>
             </div>
-            <h2 class="section-title">
+            <h2 class="section-title" data-i18n-html="postbox.titleHtml">
               像素邮筒与留言墙 <span class="section-title__en">GUESTBOOK</span>
             </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="postbox.desc">
             逛完像素工坊，不妨留下一枚复古便利贴。留言会自动保存在本地浏览器中，刷新页面依然保留。
           </p>
         </header>
@@ -369,30 +406,32 @@
           <div class="px-card postbox-form-card">
             <form class="postbox-form" id="postbox-form" novalidate>
               <div class="px-field">
-                <label for="postbox-name">你的像素昵称</label>
+                <label for="postbox-name" data-i18n="postbox.nameLabel">你的像素昵称</label>
                 <input
                   type="text"
                   id="postbox-name"
                   class="px-input"
                   maxlength="20"
                   placeholder="例如：像素旅人 / Player 01"
+                  data-i18n-attr="placeholder:postbox.namePlaceholder"
                 />
               </div>
 
               <div class="px-field">
-                <label for="postbox-msg">想投递的一句话</label>
+                <label for="postbox-msg" data-i18n="postbox.msgLabel">想投递的一句话</label>
                 <textarea
                   id="postbox-msg"
                   class="px-input"
                   rows="3"
                   maxlength="120"
                   placeholder="写下你的奇思妙想，或打个招呼吧..."
+                  data-i18n-attr="placeholder:postbox.msgPlaceholder"
                 ></textarea>
               </div>
 
               <div class="postbox-form__footer">
-                <span class="postbox-status" id="postbox-status">准备就绪 · 点击投递贴上留言墙</span>
-                <button type="submit" class="px-btn px-btn--secondary">✉ 投递像素信封</button>
+                <span class="postbox-status" id="postbox-status" data-i18n="postbox.status.ready">准备就绪 · 点击投递贴上留言墙</span>
+                <button type="submit" class="px-btn px-btn--secondary" data-i18n="postbox.submit">✉ 投递像素信封</button>
               </div>
             </form>
           </div>
@@ -405,9 +444,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 PIXEL ATELIER · 像素工坊 199X</span>
+      <span data-i18n="footer.copy">© 2026 PIXEL ATELIER · 像素工坊 199X</span>
       <span id="footer-cartridge">CARTRIDGE 01 · SUNNY COZY</span>
-      <a href="#top" class="px-btn px-btn--sm">↑ 返回天台</a>
+      <a href="#top" class="px-btn px-btn--sm" data-i18n="footer.backTop">↑ 返回天台</a>
     </div>
   </footer>
 
@@ -416,12 +455,24 @@
     <div class="jrpg-modal" role="dialog" aria-modal="true" aria-labelledby="jrpg-code">
       <div class="jrpg-modal__head">
         <span class="jrpg-modal__code" id="jrpg-code">ART 01</span>
-        <button type="button" class="px-btn px-btn--sm" id="jrpg-close" aria-label="关闭展签">× 关闭</button>
+        <button
+          type="button"
+          class="px-btn px-btn--sm"
+          id="jrpg-close"
+          aria-label="关闭展签"
+          data-i18n="jrpg.close"
+          data-i18n-attr="aria-label:jrpg.closeAria"
+        >× 关闭</button>
       </div>
 
       <div class="jrpg-modal__body">
         <div class="jrpg-modal__img-wrap">
-          <img id="jrpg-img" src="./assets/images/pixel-study.jpg" alt="像素艺术插画详情" />
+          <img
+            id="jrpg-img"
+            src="./assets/images/pixel-study.jpg"
+            alt="像素艺术插画详情"
+            data-i18n-attr="alt:jrpg.imgAlt"
+          />
         </div>
 
         <div class="jrpg-dialog-box">
@@ -431,10 +482,10 @@
       </div>
 
       <div class="jrpg-modal__foot">
-        <button type="button" class="px-btn px-btn--primary" id="jrpg-like">♥ 点亮爱心</button>
+        <button type="button" class="px-btn px-btn--primary" id="jrpg-like" data-i18n="jrpg.like">♥ 点亮爱心</button>
         <div class="editor-tool-row">
-          <button type="button" class="px-btn px-btn--sm" id="jrpg-prev">← 上一幅</button>
-          <button type="button" class="px-btn px-btn--sm" id="jrpg-next">下一幅 →</button>
+          <button type="button" class="px-btn px-btn--sm" id="jrpg-prev" data-i18n="jrpg.prev">← 上一幅</button>
+          <button type="button" class="px-btn px-btn--sm" id="jrpg-next" data-i18n="jrpg.next">下一幅 →</button>
         </div>
       </div>
     </div>

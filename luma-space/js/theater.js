@@ -4,33 +4,9 @@
  */
 
 import { MOODS } from './liquid-orb.js';
+import { getDict, onLangChange, t } from './i18n.js';
 
-const SCENES = [
-  {
-    id: 'aurora',
-    tag: 'EXPERIENCE 01 · AURORA',
-    title: '丝绸极光流场',
-    desc: '多层柔焦光带如高空极光般缓动。滑动指针轻拨光幕，感受近乎零阻力的流体丝滑感。',
-  },
-  {
-    id: 'magnetic',
-    tag: 'EXPERIENCE 02 · MAGNETIC',
-    title: '磁力几何秩序',
-    desc: '精密排布的微光指针矩阵在静默中待命；光标掠过之处，全场如麦浪般顺滑偏转并泛起微光。',
-  },
-  {
-    id: 'ripples',
-    tag: 'EXPERIENCE 03 · ACOUSTIC',
-    title: '空间光学涟漪',
-    desc: '同心透视光环以不同景深频率呼吸扩散，随指尖坐标产生丝滑的立体视差错位。',
-  },
-  {
-    id: 'prism',
-    tag: 'EXPERIENCE 04 · PRISM',
-    title: '液态玻璃棱镜',
-    desc: '多面磨砂光学棱片将纯白光束拆解为细腻柔和的色散光幕，随指针角度实时折射流动。',
-  },
-];
+const SCENE_IDS = ['aurora', 'magnetic', 'ripples', 'prism'];
 
 export class MorphingTheater {
   constructor() {
@@ -109,6 +85,11 @@ export class MorphingTheater {
     this.syncPlayBtn();
     this.restartAuto();
     this.loop();
+
+    onLangChange(() => {
+      this.updateCaption(this.sceneIdx);
+      this.syncPlayBtn();
+    });
   }
 
   setMood(key) {
@@ -117,8 +98,10 @@ export class MorphingTheater {
 
   syncPlayBtn() {
     if (!this.playBtn) return;
+    const label = t(this.autoPlay ? 'theater.pauseAria' : 'theater.playAria');
     this.playBtn.textContent = this.autoPlay ? '❚❚' : '▶';
-    this.playBtn.setAttribute('aria-label', this.autoPlay ? '暂停自动轮播' : '开启自动轮播');
+    this.playBtn.setAttribute('aria-label', label);
+    this.playBtn.setAttribute('title', label);
   }
 
   restartAuto() {
@@ -126,17 +109,23 @@ export class MorphingTheater {
     if (!this.autoPlay) return;
     this.autoTimer = setInterval(() => {
       if (this.visible) {
-        this.switchScene((this.sceneIdx + 1) % SCENES.length);
+        this.switchScene((this.sceneIdx + 1) % SCENE_IDS.length);
       }
     }, 6500);
   }
 
   updateCaption(idx) {
-    const sc = SCENES[idx];
+    const scenes = getDict().theater.scenes;
+    const sc = scenes[idx] || scenes[0];
+    if (!sc) return;
     if (this.tagEl) this.tagEl.textContent = sc.tag;
     if (this.titleEl) this.titleEl.textContent = sc.title;
     if (this.descEl) this.descEl.textContent = sc.desc;
-    this.tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+    this.tabs.forEach((tab, i) => {
+      const active = i === idx;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
   }
 
   switchScene(nextIdx) {
@@ -293,7 +282,7 @@ export class MorphingTheater {
     this.py += (this.ty - this.py) * 0.08;
 
     const m = MOODS[this.moodKey] || MOODS.aurora;
-    const id = SCENES[this.sceneIdx]?.id || 'aurora';
+    const id = SCENE_IDS[this.sceneIdx] || 'aurora';
     if (id === 'aurora') this.drawAurora(m);
     else if (id === 'magnetic') this.drawMagnetic(m);
     else if (id === 'ripples') this.drawRipples(m);

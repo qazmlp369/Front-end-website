@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-ink-mode="paper">
+<html lang="zh-CN" data-ink-mode="paper" data-lang="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -25,29 +25,40 @@
   <!-- 顶部极简导航 -->
   <header class="site-nav">
     <div class="container site-nav__inner">
-      <a href="#top" class="brand" aria-label="墨韵首页">
+      <a href="#top" class="brand" aria-label="墨韵首页" data-i18n-attr="aria-label:nav.homeAria">
         <span class="seal-mark seal-mark--solid" aria-hidden="true">墨</span>
-        <span class="brand__cn">墨韵</span>
-        <span class="brand__en">MÒYÙN GALLERY</span>
+        <span class="brand__cn" data-i18n="nav.brandMain">墨韵</span>
+        <span class="brand__en" data-i18n="nav.brandSub">MÒYÙN GALLERY</span>
       </a>
 
-      <nav class="nav-menu" aria-label="诗境章节">
-        <a href="#top" class="nav-item is-active">挥毫初境</a>
-        <a href="#seasons" class="nav-item">四季长卷</a>
-        <a href="#seal" class="nav-item">朱砂篆刻</a>
-        <a href="#fan" class="nav-item">竹骨折扇</a>
-        <a href="#guqin" class="nav-item">抚琴听泉</a>
+      <nav class="nav-menu" aria-label="诗境章节" data-i18n-attr="aria-label:nav.menuAria">
+        <a href="#top" class="nav-item is-active" data-i18n="nav.ink">挥毫初境</a>
+        <a href="#seasons" class="nav-item" data-i18n="nav.seasons">四季长卷</a>
+        <a href="#seal" class="nav-item" data-i18n="nav.seal">朱砂篆刻</a>
+        <a href="#fan" class="nav-item" data-i18n="nav.fan">竹骨折扇</a>
+        <a href="#guqin" class="nav-item" data-i18n="nav.guqin">抚琴听泉</a>
       </nav>
 
-      <button type="button" class="ink-btn" id="mode-toggle" aria-label="切换生宣素昼与松烟夜墨">
-        昼 · 生宣纸
-      </button>
+      <div class="nav-actions">
+        <button type="button" class="ink-btn ink-btn--lang" id="lang-toggle" aria-label="Switch to English">
+          EN
+        </button>
+        <button
+          type="button"
+          class="ink-btn"
+          id="mode-toggle"
+          aria-label="切换生宣素昼与松烟夜墨"
+          data-i18n-attr="aria-label:nav.modeAria"
+        >
+          昼 · 生宣纸
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Section 1 · 首屏生宣水墨晕染画布 -->
-    <section class="hero" aria-label="生宣水墨晕染首屏">
+    <section class="hero" aria-label="生宣水墨晕染首屏" data-i18n-attr="aria-label:hero.sectionAria">
       <canvas class="hero__canvas" id="hero-ink-canvas"></canvas>
 
       <div class="container hero__body">
@@ -57,50 +68,54 @@
             <span>00 / CONTEMPORARY INK &amp; PAPER</span>
           </div>
 
-          <h1 class="hero__title">一纸素宣，<br />落墨成境。</h1>
-          <p class="hero__subtitle">
+          <h1 class="hero__title" data-i18n-html="hero.titleHtml">一纸素宣，<br />落墨成境。</h1>
+          <p class="hero__subtitle" data-i18n="hero.subtitle">
             在留白与浓淡之间，把东方的纸墨韵味化作指尖可触的丝滑交互。移动指针即可在生宣上行笔晕染，轻点画面可滴落墨珠。
           </p>
 
           <div class="hero__cta">
-            <a href="#seasons" class="ink-btn ink-btn--cinnabar">展卷观四季 →</a>
-            <a href="#seal" class="ink-btn">刻一枚专属闲章</a>
+            <a href="#seasons" class="ink-btn ink-btn--cinnabar" data-i18n="hero.ctaSeasons">展卷观四季 →</a>
+            <a href="#seal" class="ink-btn" data-i18n="hero.ctaSeal">刻一枚专属闲章</a>
           </div>
         </div>
 
         <aside class="hero__vertical" aria-hidden="true">
-          <span>墨分五色 留白见山河</span>
-          <span>缓行浓墨晕 疾掠飞白生</span>
+          <span data-i18n="hero.verticalLine1">墨分五色 留白见山河</span>
+          <span data-i18n="hero.verticalLine2">缓行浓墨晕 疾掠飞白生</span>
           <span class="seal-mark">雅</span>
         </aside>
       </div>
 
       <div class="container hero__toolbar">
-        <div class="pigment-bar" role="group" aria-label="选择国画墨色">
-          <span class="pigment-bar__label">研墨选色</span>
+        <div class="pigment-bar" role="group" aria-label="选择国画墨色" data-i18n-attr="aria-label:hero.pigmentAria">
+          <span class="pigment-bar__label" data-i18n="hero.pigmentLabel">研墨选色</span>
           <button type="button" class="pigment-btn is-active" data-pigment="pine">
-            <span class="pigment-btn__dot" style="background: #191B1C"></span>松烟
+            <span class="pigment-btn__dot" style="background: #191B1C"></span>
+            <span data-i18n="hero.pigmentPine">松烟</span>
           </button>
           <button type="button" class="pigment-btn" data-pigment="celadon">
-            <span class="pigment-btn__dot" style="background: #3E6058"></span>青黛
+            <span class="pigment-btn__dot" style="background: #3E6058"></span>
+            <span data-i18n="hero.pigmentCeladon">青黛</span>
           </button>
           <button type="button" class="pigment-btn" data-pigment="indigo">
-            <span class="pigment-btn__dot" style="background: #345B70"></span>石青
+            <span class="pigment-btn__dot" style="background: #345B70"></span>
+            <span data-i18n="hero.pigmentIndigo">石青</span>
           </button>
           <button type="button" class="pigment-btn" data-pigment="cinnabar">
-            <span class="pigment-btn__dot" style="background: #B83B2A"></span>朱砂
+            <span class="pigment-btn__dot" style="background: #B83B2A"></span>
+            <span data-i18n="hero.pigmentCinnabar">朱砂</span>
           </button>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <span class="hero__hint">滑动挥毫 · 点击滴墨</span>
-          <button type="button" class="ink-btn" id="ink-clear-btn">拭纸留白</button>
+        <div class="hero__toolbar-right">
+          <span class="hero__hint" data-i18n="hero.hint">滑动挥毫 · 点击滴墨</span>
+          <button type="button" class="ink-btn" id="ink-clear-btn" data-i18n="hero.clearBtn">拭纸留白</button>
         </div>
       </div>
     </section>
 
     <!-- Section 2 · 四季动态水墨山水视差长卷 -->
-    <section class="section" id="seasons" aria-label="四季气韵水墨长卷">
+    <section class="section" id="seasons" aria-label="四季气韵水墨长卷" data-i18n-attr="aria-label:seasons.sectionAria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -108,9 +123,11 @@
               <span class="seal-mark" aria-hidden="true">卷</span>
               <span>01 / FOUR SEASONS INK SCROLL</span>
             </div>
-            <h2 class="section-title">四季山水长卷 <span class="section-title__en">Seasonal Wash</span></h2>
+            <h2 class="section-title" data-i18n-html="seasons.titleHtml">
+              四季山水长卷 <span class="section-title__en">Seasonal Wash</span>
+            </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="seasons.desc">
             五层淡墨远山随鼠标产生景深视差。切换春夏秋冬四枚节气印，感受天光山色与烟雨、流萤、红叶、轻雪的丝滑晕染流转。
           </p>
         </header>
@@ -124,18 +141,22 @@
         </div>
 
         <div class="seasons-bar">
-          <div class="seasons-tabs" role="group" aria-label="切换四季水墨意境">
+          <div class="seasons-tabs" role="group" aria-label="切换四季水墨意境" data-i18n-attr="aria-label:seasons.tabsAria">
             <button type="button" class="season-tab is-active" data-season="spring">
-              <span class="season-tab__seal">春</span>烟雨青黛
+              <span class="season-tab__seal" aria-hidden="true">春</span>
+              <span data-i18n="seasons.springTab">烟雨青黛</span>
             </button>
             <button type="button" class="season-tab" data-season="summer">
-              <span class="season-tab__seal">夏</span>荷风石绿
+              <span class="season-tab__seal" aria-hidden="true">夏</span>
+              <span data-i18n="seasons.summerTab">荷风石绿</span>
             </button>
             <button type="button" class="season-tab" data-season="autumn">
-              <span class="season-tab__seal">秋</span>霜林赭金
+              <span class="season-tab__seal" aria-hidden="true">秋</span>
+              <span data-i18n="seasons.autumnTab">霜林赭金</span>
             </button>
             <button type="button" class="season-tab" data-season="winter">
-              <span class="season-tab__seal">冬</span>踏雪松烟
+              <span class="season-tab__seal" aria-hidden="true">冬</span>
+              <span data-i18n="seasons.winterTab">踏雪松烟</span>
             </button>
           </div>
           <span class="season-meta" id="season-meta">SEASON 01 // SPRING · CELADON &amp; MIST</span>
@@ -144,7 +165,7 @@
     </section>
 
     <!-- Section 3 · 数字朱砂篆刻闲章工坊 -->
-    <section class="section" id="seal" aria-label="数字朱砂篆刻闲章工坊">
+    <section class="section" id="seal" aria-label="数字朱砂篆刻闲章工坊" data-i18n-attr="aria-label:seal.sectionAria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -152,9 +173,11 @@
               <span class="seal-mark seal-mark--solid" aria-hidden="true">印</span>
               <span>02 / CINNABAR SEAL STUDIO</span>
             </div>
-            <h2 class="section-title">数字篆刻闲章 <span class="section-title__en">Seal Carving</span></h2>
+            <h2 class="section-title" data-i18n-html="seal.titleHtml">
+              数字篆刻闲章 <span class="section-title__en">Seal Carving</span>
+            </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="seal.desc">
             键入 1 至 4 个汉字即时成印，可切换朱文/白文与方圆印式。轻点右侧宣纸画笺任意处即可亲手落印，亦支持导出透明 PNG 个人电子章。
           </p>
         </header>
@@ -167,7 +190,7 @@
                 <canvas class="seal-preview-canvas" id="seal-preview-canvas"></canvas>
               </div>
               <div class="seal-input-wrap">
-                <label class="seal-label" for="seal-text-input">刻字内容（1~4 汉字）</label>
+                <label class="seal-label" for="seal-text-input" data-i18n="seal.inputLabel">刻字内容（1~4 字或字母缩写）</label>
                 <input
                   type="text"
                   id="seal-text-input"
@@ -175,62 +198,100 @@
                   maxlength="4"
                   value="素心"
                   placeholder="输入 1-4 字"
+                  data-i18n-attr="placeholder:seal.inputPlaceholder"
                 />
                 <div class="word-chips">
-                  <button type="button" class="word-chip" data-seal-word="素心">素心</button>
-                  <button type="button" class="word-chip" data-seal-word="清欢">清欢</button>
-                  <button type="button" class="word-chip" data-seal-word="云游">云游</button>
-                  <button type="button" class="word-chip" data-seal-word="清风徐来">清风徐来</button>
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-seal-word="素心"
+                    data-i18n="seal.chip1"
+                    data-i18n-attr="title:seal.chip1Title"
+                  >素心</button>
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-seal-word="清欢"
+                    data-i18n="seal.chip2"
+                    data-i18n-attr="title:seal.chip2Title"
+                  >清欢</button>
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-seal-word="云游"
+                    data-i18n="seal.chip3"
+                    data-i18n-attr="title:seal.chip3Title"
+                  >云游</button>
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-seal-word="清风徐来"
+                    data-i18n="seal.chip4"
+                    data-i18n-attr="title:seal.chip4Title"
+                  >清风徐来</button>
+                  <button
+                    type="button"
+                    class="word-chip"
+                    data-seal-word="墨韵"
+                    data-seal-word-en="M·Y"
+                    data-i18n="seal.chip5"
+                    data-i18n-attr="title:seal.chip5Title"
+                  >墨韵</button>
                 </div>
               </div>
             </div>
 
             <div class="seal-options-row">
               <div class="seal-option-group">
-                <span class="seal-label">刀法印色</span>
+                <span class="seal-label" data-i18n="seal.carveLabel">刀法印色</span>
                 <div class="toggle-pair">
-                  <button type="button" class="is-active" data-seal-carve="yang">朱文 · 阳刻</button>
-                  <button type="button" data-seal-carve="yin">白文 · 阴刻</button>
+                  <button type="button" class="is-active" data-seal-carve="yang" data-i18n="seal.carveYang">朱文 · 阳刻</button>
+                  <button type="button" data-seal-carve="yin" data-i18n="seal.carveYin">白文 · 阴刻</button>
                 </div>
               </div>
 
               <div class="seal-option-group">
-                <span class="seal-label">印面形制</span>
+                <span class="seal-label" data-i18n="seal.shapeLabel">印面形制</span>
                 <div class="toggle-pair">
-                  <button type="button" class="is-active" data-seal-shape="square">方印</button>
-                  <button type="button" data-seal-shape="oval">椭圆闲章</button>
+                  <button type="button" class="is-active" data-seal-shape="square" data-i18n="seal.shapeSquare">方印</button>
+                  <button type="button" data-seal-shape="oval" data-i18n="seal.shapeOval">椭圆闲章</button>
                 </div>
               </div>
             </div>
 
             <div class="seal-range-wrap">
               <div class="seal-range-head">
-                <label for="seal-weather">金石残边肌理</label>
+                <label for="seal-weather" data-i18n="seal.weatherLabel">金石残边肌理</label>
                 <output id="seal-weather-val">38%</output>
               </div>
               <input type="range" id="seal-weather" class="seal-range" min="0" max="100" value="38" />
             </div>
 
             <div class="seal-actions">
-              <button type="button" class="ink-btn ink-btn--cinnabar" id="seal-stamp-center">蘸泥落印</button>
-              <button type="button" class="ink-btn" id="seal-export-png">导出高清 PNG 印章</button>
+              <button type="button" class="ink-btn ink-btn--cinnabar" id="seal-stamp-center" data-i18n="seal.stampCenter">蘸泥落印</button>
+              <button type="button" class="ink-btn" id="seal-export-png" data-i18n="seal.exportPng">导出高清 PNG 印章</button>
             </div>
           </div>
 
           <!-- 右侧可自由盖章的宣纸题笺 -->
           <div class="stamp-sheet-card">
             <div class="stamp-sheet__head">
-              <span>宣纸落款试印笺 · 点击纸面任意处盖章</span>
-              <div style="display: flex; align-items: center; gap: 12px;">
+              <span data-i18n="seal.sheetTitle">宣纸落款试印笺 · 点击纸面任意处盖章</span>
+              <div class="stamp-sheet__tools">
                 <span id="stamp-count">已落印 0 枚</span>
-                <button type="button" class="word-chip" id="seal-clear-sheet">重展新笺</button>
+                <button type="button" class="word-chip" id="seal-clear-sheet" data-i18n="seal.clearSheet">重展新笺</button>
               </div>
             </div>
-            <div class="stamp-sheet__paper" id="stamp-sheet-paper" title="点击宣纸任意位置盖下你的专属朱砂印章">
-              <div class="stamp-sheet__poem">
+            <div
+              class="stamp-sheet__paper"
+              id="stamp-sheet-paper"
+              title="点击宣纸任意位置盖下你的专属朱砂印章"
+              data-i18n-attr="title:seal.paperTitle"
+            >
+              <div class="stamp-sheet__poem" data-i18n-html="seal.poemHtml">
                 山中何所有<br />岭上多白云
               </div>
-              <span class="stamp-sheet__cue">点击此处空白宣纸，盖下您的朱砂闲章</span>
+              <span class="stamp-sheet__cue" data-i18n="seal.cue">点击此处空白宣纸，盖下您的朱砂闲章</span>
             </div>
           </div>
         </div>
@@ -238,7 +299,7 @@
     </section>
 
     <!-- Section 4 · 动态竹骨折扇开合诗笺 -->
-    <section class="section" id="fan" aria-label="动态竹骨折扇开合诗笺">
+    <section class="section" id="fan" aria-label="动态竹骨折扇开合诗笺" data-i18n-attr="aria-label:fan.sectionAria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -246,15 +307,18 @@
               <span class="seal-mark" aria-hidden="true">扇</span>
               <span>03 / KINETIC FOLDING FAN</span>
             </div>
-            <h2 class="section-title">竹骨折扇诗笺 <span class="section-title__en">Folding Fan</span></h2>
+            <h2 class="section-title" data-i18n-html="fan.titleHtml">
+              竹骨折扇诗笺 <span class="section-title__en">Folding Fan</span>
+            </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="fan.desc">
             十一根竹骨随指尖阻尼徐徐展合。拖动开合滑块感受折扇收放自如的韵律，点击下方画题可观赏合扇换境动画。
           </p>
         </header>
 
         <div class="fan-showcase">
           <div class="fan-stage">
+            <div class="fan-caption" id="fan-caption">题扇 · 「云深不知处，清风自来」</div>
             <div class="fan-assembly" id="fan-assembly">
               <div class="fan-pivot" aria-hidden="true"></div>
             </div>
@@ -262,16 +326,16 @@
 
           <div class="fan-controls">
             <div class="fan-slider-box">
-              <label for="fan-open-range">开合度</label>
+              <label for="fan-open-range" data-i18n="fan.apertureLabel">开合度</label>
               <input type="range" id="fan-open-range" min="0" max="100" value="92" />
             </div>
 
             <button type="button" class="ink-btn ink-btn--cinnabar" id="fan-toggle-btn">合扇收拢</button>
 
-            <div style="display: inline-flex; gap: 8px; flex-wrap: wrap;">
-              <button type="button" class="ink-btn is-active" data-fan-art="cloud">云山清远</button>
-              <button type="button" class="ink-btn" data-fan-art="bamboo">竹影清风</button>
-              <button type="button" class="ink-btn" data-fan-art="river">寒江独钓</button>
+            <div class="fan-art-group">
+              <button type="button" class="ink-btn is-active" data-fan-art="cloud" data-i18n="fan.artCloud">云山清远</button>
+              <button type="button" class="ink-btn" data-fan-art="bamboo" data-i18n="fan.artBamboo">竹影清风</button>
+              <button type="button" class="ink-btn" data-fan-art="river" data-i18n="fan.artRiver">寒江独钓</button>
             </div>
           </div>
         </div>
@@ -279,7 +343,7 @@
     </section>
 
     <!-- Section 5 · 抚琴听泉 · 五声古琴丝弦交互 -->
-    <section class="section" id="guqin" aria-label="抚琴听泉五声丝弦">
+    <section class="section" id="guqin" aria-label="抚琴听泉五声丝弦" data-i18n-attr="aria-label:guqin.sectionAria">
       <div class="container">
         <header class="section-head">
           <div>
@@ -287,9 +351,11 @@
               <span class="seal-mark" aria-hidden="true">琴</span>
               <span>04 / PENTATONIC GUQIN STRINGS</span>
             </div>
-            <h2 class="section-title">抚琴听泉 <span class="section-title__en">Five-Tone Strings</span></h2>
+            <h2 class="section-title" data-i18n-html="guqin.titleHtml">
+              抚琴听泉 <span class="section-title__en">Five-Tone Strings</span>
+            </h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="guqin.desc">
             五根素弦分司宫、商、角、徵、羽。无需按住，指针轻轻拂过琴弦即可引发真实弹性弦振与空灵五声古琴泛音。
           </p>
         </header>
@@ -297,7 +363,7 @@
         <div class="guqin-card">
           <div class="guqin-head">
             <span class="guqin-note-display" id="guqin-note-display">轻拂下方丝弦 · 听五声清音</span>
-            <button type="button" class="ink-btn" id="guqin-demo-btn">♪ 自动抚一曲 · 清风引</button>
+            <button type="button" class="ink-btn" id="guqin-demo-btn" data-i18n="guqin.demoBtn">♪ 自动抚一曲 · 清风引</button>
           </div>
           <div class="guqin-stage">
             <canvas class="guqin-canvas" id="guqin-canvas"></canvas>
@@ -309,9 +375,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 墨韵 · MÒYÙN DIGITAL INK GALLERY</span>
+      <span data-i18n="footer.copyright">© 2026 墨韵 · MÒYÙN DIGITAL INK GALLERY</span>
       <span id="footer-mode">生宣素昼境</span>
-      <a href="#top" class="ink-btn">收卷 · 返初 ↑</a>
+      <a href="#top" class="ink-btn" data-i18n="footer.backTop">收卷 · 返初 ↑</a>
     </div>
   </footer>
 
