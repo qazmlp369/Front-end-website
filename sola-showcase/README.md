@@ -23,7 +23,6 @@ node server.mjs
 
 ## 在线静态托管部署
 
-由于 Gitee Pages 个人免费版已停止服务，若希望他人点击链接直接访问网页，可将本仓库直接关联至以下任意免费静态托管平台（**构建命令留空，输出目录填 `.` 或根目录**）：
+本站点采用纯静态零构建架构，可直接关联 GitHub 仓库至以下任意免费静态托管平台部署（**构建命令留空，输出目录填 `sola-showcase`**）：
 
-- **腾讯云 EdgeOne Pages**（原生支持绑定 Gitee 仓库，国内访问速度快）
-- **Cloudflare Pages / Netlify / Vercel / GitHub Pages**
+- **Netlify / GitHub Pages / Cloudflare Pages / Vercel**

@@ -3,6 +3,7 @@
 本仓库是一个**可扩展的纯静态前端网站合集容器**，每个一级子目录对应一座完全独立的前端可交互网站，并配备根目录合集总导航门户（`index.html`）。
 
 - **合集总门户公网入口（六站一体）**：https://frontend-archive-2026.netlify.app
+- **GitHub 开源仓库**：https://github.com/qazmlp369/Front-end-website
 
 ---
 
@@ -56,8 +57,8 @@ node server.mjs
 
 ---
 
-## 如何继续添加第 3、第 4 个新网站
+## 如何继续添加新网站
 
 1. 在本仓库根目录新建一个纯英文短横线文件夹（例如 `my-next-site/`），内部确保静态资源使用相对路径（`./css/...`、`./js/...`、`./assets/...`）；
 2. 打开根目录的 `index.html`，在顶部 `SITES` 数组中追加一条新网站的标题、标签、简介、封面图和路径（`./my-next-site/`）；
-3. 执行 `git add . && git commit && git push origin master` 推送至 Gitee 即可完成收录。
+3. 执行 `git add . && git commit && git push origin main` 推送至 GitHub 即可完成收录。
